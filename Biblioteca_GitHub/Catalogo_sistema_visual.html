@@ -1,0 +1,770 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo del sistema visual · Biblioteca de diseño</title><style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/fuente-4ca9cbf24e.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/fuente-f856b20107.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:800;font-display:swap;src:url(fuentes/fuente-e9088b1129.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url(fuentes/fuente-0975fef0b1.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/fuente-ee13c26df2.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/fuente-07cb0201d9.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/fuente-3929f4b248.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/fuente-ca60bf2f08.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/fuente-cd29d44979.woff2) format("woff2")}
+@font-face{font-family:"Sora";font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/fuente-db4a3a3d25.woff2) format("woff2")}
+@font-face{font-family:"Sora";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/fuente-1eaa0d0ab8.woff2) format("woff2")}
+@font-face{font-family:"Sora";font-style:normal;font-weight:800;font-display:swap;src:url(fuentes/fuente-067007a0a6.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/fuente-687c9620f7.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-style:italic;font-weight:400;font-display:swap;src:url(fuentes/fuente-48d69aec9f.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/fuente-a8888836bc.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:300 900;font-display:swap;src:url(fuentes/fuente-8dd43fa0f4.woff2) format("woff2")}
+:root{
+  --navy:#0A1D3D; --atlas:#1B4F8F; --acento:#2B6CC4; --turq:#00A885; --oro:#EAAA00; --oro-txt:#9A6A00; --vino:#910048;
+  --marfil:#F8F8FD; --arena:#FBF6EC; --oro-12:rgba(234,170,0,.13); --oro-30:rgba(234,170,0,.34);
+  --turq-10:rgba(0,168,133,.10); --ac-08:rgba(43,108,196,.08); --ink:#0A1D3D; --muted:#46566F; --soft:#7D889A; --line:rgba(10,29,61,.10); --line2:rgba(10,29,61,.18);
+  --f-d:"Playfair Display", Georgia, serif; --f-b:"Inter", system-ui, sans-serif; --f-m:"IBM Plex Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-b);color:var(--ink);background:var(--marfil);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:8px}
+.mono{font-family:var(--f-m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ============ elementos comunes ============ */
+.how-box{border:2px dashed var(--oro-30);background:#fff;border-radius:18px;padding:22px 24px;margin:26px 0}
+.how-box h3{font-family:var(--f-d);font-size:1.15rem;margin-bottom:14px}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.how-grid div{display:flex;gap:10px;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.how-grid div b{color:var(--navy)}
+.how-grid i{flex:none;width:24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.72rem}
+.pdf{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 24px 50px -30px rgba(10,29,61,.45)}
+.pdf svg{flex:none;width:30px;height:30px;color:var(--acento)}
+.pdf div{flex:1}
+.pdf b{display:block;font-size:.95rem}
+.pdf span{font-size:.82rem;color:var(--muted)}
+.btn-oro{display:inline-flex;align-items:center;gap:8px;background:var(--oro);color:var(--navy);border-radius:12px;padding:12px 18px;font-weight:700;font-size:.86rem}
+.btn-n{background:var(--navy);color:#fff;border-radius:11px;padding:11px 18px;font-weight:600;font-size:.86rem}
+.btn-l{background:#fff;border:1px solid var(--line2);color:var(--navy);border-radius:11px;padding:10px 16px;font-weight:600;font-size:.84rem}
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.sh-n{position:relative;flex:none;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;font-family:var(--f-d);font-weight:700;font-size:1.2rem;background:#fff}
+.sh-n span{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--oro);color:var(--navy);font-family:var(--f-m);font-size:.5rem;letter-spacing:.12em;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.sh .mono{color:var(--acento);font-size:.6rem}
+.sh h2{font-family:var(--f-d);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.35rem);line-height:1.12;letter-spacing:-.01em;margin-top:4px}
+.sh h2 em{font-style:italic;font-weight:600;color:var(--oro-txt)}
+.sh-meta{font-size:.78rem;color:var(--soft);margin-top:6px}
+.hint{display:flex;gap:10px;align-items:flex-start;border:2px dashed var(--oro-30);background:#FFFBF2;border-radius:12px;padding:12px 16px;margin:22px 0 16px;font-size:.87rem;line-height:1.6;color:var(--navy)}
+.hint i{font-style:normal}
+.hint b{color:#9A5C00}
+.caja{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 26px 50px -38px rgba(10,29,61,.55)}
+.navy-box{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:18px;padding:24px 28px;margin:28px 0}
+.navy-box::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1px dashed rgba(255,255,255,.16)}
+.navy-box .mono{color:var(--oro)}
+.navy-box p{position:relative;font-family:var(--f-d);font-size:1.18rem;line-height:1.55;margin-top:8px}
+.navy-box p strong,.navy-box p b{color:#FFD15C}
+.alarma{background:#fff;border-left:4px solid var(--vino);border-radius:0 14px 14px 0;padding:16px 20px;margin:22px 0;box-shadow:0 14px 34px -28px rgba(10,29,61,.6)}
+.alarma .mono{color:var(--vino);font-size:.6rem}
+.alarma p{font-size:.95rem;line-height:1.7;color:var(--muted);margin-top:4px}
+.pensar{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pensar summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--navy)}
+.pensar summary::-webkit-details-marker{display:none}
+.pensar summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac-08);color:var(--acento);display:grid;place-items:center;font-style:normal;font-family:var(--f-d);font-weight:700}
+.pensar summary span{flex:1}
+.pensar summary em{flex:none;font-style:normal;font-size:.72rem;font-weight:700;background:var(--navy);color:#fff;padding:4px 10px;border-radius:99px}
+.pensar[open] summary em{background:var(--turq)}
+.pensar-r{padding:0 20px 18px 62px;font-size:.95rem;line-height:1.75;color:var(--muted)}
+.cita{margin:34px 0;text-align:center}
+.cita p{font-family:var(--f-d);font-style:italic;font-size:1.45rem;line-height:1.45;color:var(--navy);max-width:760px;margin:0 auto}
+.cita cite{display:block;margin-top:10px;font-style:normal}
+.tabla{margin:28px 0}
+.tabla h4{font-family:var(--f-d);font-size:1.05rem;margin-bottom:10px}
+.tabla-s{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.55}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:12px 16px}
+td{padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);vertical-align:top}
+td:first-child{font-weight:600;color:var(--navy)}
+.fuente{font-size:.74rem;color:var(--soft);margin-top:8px}
+.fb{font-size:.88rem;line-height:1.6;margin-top:12px;min-height:1em}
+.fb.ok{color:#00805F}.fb.ko{color:#B3263C}
+.fin{display:flex;align-items:center;gap:12px;margin-top:42px;padding-top:22px;border-top:1px dashed var(--line2)}
+.btn-fin{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:12px;padding:11px 18px;font-weight:700;font-size:.86rem;transition:.2s}
+.btn-fin.ok{background:var(--turq);border-color:var(--turq);color:#fff}
+.fin span{font-size:.78rem;color:var(--soft)}
+
+/* ============ actividades ============ */
+/* expediente */
+.carpeta{position:relative;background:#E8DCC4;border-radius:0 22px 22px 22px;padding:24px;margin-top:40px;box-shadow:0 30px 60px -40px rgba(10,29,61,.7)}
+.carpeta::before{content:"Expediente · Caso de apertura";position:absolute;left:0;top:-30px;background:#E8DCC4;border-radius:12px 12px 0 0;padding:7px 16px;font-family:var(--f-m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5B37}
+.hoja{display:grid;grid-template-columns:1.25fr .95fr;gap:26px;background:#FFFDF7;border-radius:14px;padding:28px}
+.hoja h3{font-family:var(--f-d);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.12}
+.hoja h3 em{color:var(--oro-txt)}
+.hoja dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:18px;font-size:.86rem}
+.hoja dt{font-family:var(--f-m);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.hoja dd{font-weight:600}
+.brief{position:relative;background:var(--marfil);border:1px solid var(--line2);border-radius:12px;padding:18px;font-size:.84rem;line-height:1.55}
+.brief .mono{color:#C2410C}
+.brief q{display:block;margin-top:10px;font-family:var(--f-d);font-style:italic;font-size:1.02rem;color:var(--navy);quotes:none}
+.estampa{position:absolute;right:-10px;top:-16px;transform:rotate(9deg);border:2.5px solid #C2410C;color:#C2410C;border-radius:8px;padding:3px 10px;font-family:var(--f-m);font-weight:600;font-size:.7rem;letter-spacing:.18em;background:#FFFDF7}
+.check{list-style:none;display:grid;gap:9px}
+.check button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:.86rem;line-height:1.45;color:var(--navy);transition:.2s}
+.check button::before{content:"";flex:none;width:19px;height:19px;border-radius:6px;border:2px solid var(--line2);margin-top:1px}
+.check button.ok{background:var(--turq-10);border-color:var(--turq)}
+.check button.ok::before{background:var(--turq);border-color:var(--turq);content:"✓";color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center}
+/* opción múltiple */
+.mcq-q{font-family:var(--f-d);font-weight:600;font-size:1.2rem;line-height:1.4;margin-bottom:14px}
+.ops{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:13px 16px;font-size:.94rem;line-height:1.5;color:var(--ink);transition:.18s}
+.op::before{content:attr(data-l);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac-08);color:var(--acento);font-weight:700;font-size:.74rem;display:grid;place-items:center}
+.op:hover{border-color:var(--acento);transform:translateX(3px)}
+.op.ok{border-color:var(--turq);background:var(--turq-10)}.op.ok::before{content:"✓";background:var(--turq);color:#fff}
+.op.ko{border-color:#C0392B;background:#FDECEA;animation:sacudir .35s}.op.ko::before{content:"✕";background:#C0392B;color:#fff}
+@keyframes sacudir{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.resuelta .op:not(.ok){opacity:.45;pointer-events:none}
+.reto .mcq-q{font-family:var(--f-b);font-weight:400;font-size:.98rem;line-height:1.7;color:var(--muted)}
+/* deslizador de épocas */
+.era{background:var(--navy);color:#fff;border-radius:22px;padding:28px}
+.era-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.era-top .mono{color:var(--oro)}
+.era h4{font-family:var(--f-d);font-size:1.6rem;margin:8px 0 6px}
+.era p{font-size:.98rem;line-height:1.7;color:#C9D6EA;min-height:5.2em}
+.era input{width:100%;margin:22px 0 8px;accent-color:var(--oro)}
+.era-marcas{display:flex;justify-content:space-between;font-family:var(--f-m);font-size:.62rem;letter-spacing:.1em;color:#8FA3C4}
+.era-marcas b{color:#fff}
+/* juego de cartas */
+.mesa{background:var(--navy);border-radius:24px;padding:32px 26px 24px;color:#fff}
+.mazo-c{position:relative;height:190px;max-width:420px;margin:0 auto}
+.cartac{position:absolute;inset:0;background:#FBF6EC;color:var(--navy);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 10px 0 -4px #E3D8C2,0 20px 0 -8px #CFC2A6,0 30px 50px -20px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .35s}
+.cartac .mono{color:var(--oro-txt)}
+.cartac b{font-family:var(--f-d);font-size:1.22rem;line-height:1.35;margin-top:8px}
+.cartac.izq{transform:translateX(-140%) rotate(-14deg);opacity:0}.cartac.der{transform:translateX(140%) rotate(14deg);opacity:0}
+.mesa-btns{display:flex;justify-content:center;gap:12px;margin:26px 0 22px;flex-wrap:wrap}
+.mesa-btns button{border-radius:99px;padding:11px 20px;font-weight:700;font-size:.86rem}
+.b-fil{background:#fff;color:var(--vino)}.b-ges{background:var(--turq);color:#fff}
+.pilas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pila{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;min-height:92px}
+.pila .mono{font-size:.56rem;color:#F7A8C9}.pila+.pila .mono{color:#7FE3C9}
+.pila ul{list-style:none;margin-top:8px;display:grid;gap:6px}
+.pila li{font-size:.78rem;line-height:1.4;color:#DDE6F3;padding-left:16px;position:relative}
+.pila li::before{content:"✓";position:absolute;left:0;color:var(--turq)}
+.pila li.mal::before{content:"✕";color:#FF8A8A}
+.mesa-fb{text-align:center;font-size:.88rem;color:#C9D6EA;min-height:1.6em;margin-top:6px}
+.mesa-fin{display:none;text-align:center;padding:10px 0}
+.mesa-fin b{display:block;font-family:var(--f-d);font-size:1.6rem}
+/* pirámide */
+.pir{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+.pir svg{width:100%;height:auto}
+.niv{cursor:pointer;outline:none}
+.niv polygon{fill:#fff;stroke:var(--navy);stroke-width:2;transition:.3s}
+.niv text{font-family:var(--f-b);font-weight:700;font-size:15px;fill:var(--navy);text-anchor:middle;pointer-events:none}
+.niv:hover polygon,.niv:focus polygon{fill:var(--oro-12)}
+.niv.visto polygon{fill:#E4ECF8}
+.niv.on polygon{fill:var(--navy)}.niv.on text{fill:#fff}
+svg.simult .niv polygon{stroke:var(--oro);stroke-width:3.5}
+svg.escalera .niv{opacity:.3;transition:opacity .4s}svg.escalera .niv.paso{opacity:1}
+.pir-nota{font-size:.74rem;color:var(--soft);text-align:center;margin-top:8px}
+.pir-nota i{display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--oro);vertical-align:middle;margin-right:6px}
+.pir-t{font-family:var(--f-d);font-weight:700;font-size:1.45rem}
+.pir-d{font-size:.95rem;line-height:1.65;color:var(--muted);margin:6px 0 18px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--ac-08);border-radius:12px;padding:4px}
+.seg button{border-radius:9px;padding:8px 14px;font-weight:600;font-size:.8rem;color:var(--atlas)}
+.seg button.on{background:var(--navy);color:#fff}
+.seg-d{font-size:.9rem;line-height:1.6;color:var(--muted);margin-top:10px}
+/* tarjetas que giran */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1200px}
+.flip{position:relative;min-height:380px;text-align:left}
+.flip-in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.flip-f{background:var(--navy);color:#fff;background-image:radial-gradient(circle at 80% 15%,rgba(234,170,0,.25),transparent 45%)}
+.flip:nth-child(2) .flip-f{background-color:var(--atlas)}
+.flip:nth-child(3) .flip-f{background-color:#123B6E}
+.flip-f .mono{color:var(--oro)}
+.flip-t{font-family:var(--f-d);font-weight:700;font-size:1.45rem;line-height:1.2;margin-top:auto}
+.flip-h{font-size:.74rem;opacity:.7;margin-top:12px}
+.flip-b{background:#fff;border:1.5px solid var(--line2);transform:rotateY(180deg);font-size:.9rem;line-height:1.65;color:var(--muted);overflow:auto}
+.flip-b b{font-family:var(--f-d);color:var(--navy);font-size:1.05rem;margin-bottom:8px}
+/* lupa */
+.empaque{background:linear-gradient(160deg,#FFF4DE,#FBE6C2);border:1px solid #EBCB91;border-radius:22px;padding:28px 30px;position:relative}
+.empaque p.mono{color:#C2410C;font-family:var(--f-m);font-size:.6rem;line-height:1.4}
+.empaque p.empaque-t{font-family:var(--f-d);font-weight:800;font-size:1.75rem;line-height:1.2;color:#7A3B00;margin:8px 0 10px}
+.empaque p{font-family:var(--f-d);font-size:1.18rem;line-height:1.7;color:#5A3A12}
+mark{background:transparent;color:inherit;border-radius:4px;padding:0 2px;transition:.35s;cursor:default}
+.lupa-on mark{background:rgba(234,170,0,.38);box-shadow:0 0 0 2px var(--oro);cursor:pointer}
+.lupa-on mark.visto{background:rgba(0,168,133,.25);box-shadow:0 0 0 2px var(--turq)}
+.lupa-pie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.lupa-d{background:#fff;border-left:4px solid var(--oro);border-radius:0 14px 14px 0;padding:14px 18px;margin-top:16px;font-size:.92rem;line-height:1.65;color:var(--muted);min-height:3.4em}
+.lupa-d b{color:var(--navy)}
+/* pares */
+.par{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.par .seg{min-width:280px}.par .seg button{flex:1}
+.par-k{display:block;font-weight:700;font-size:.74rem;color:var(--soft);margin-bottom:6px}
+.par-txt .mono{color:var(--oro-txt);font-size:.56rem}
+.par-txt p{font-size:.94rem;line-height:1.55;color:var(--muted);margin-top:3px;transition:opacity .2s}
+.par-txt p.fuera{opacity:0}
+/* balanza */
+.bal{position:relative;height:230px;max-width:560px;margin:6px auto}
+.bal-brazo{position:absolute;left:8%;right:8%;top:40px;height:8px;background:var(--navy);border-radius:6px;transition:transform .9s cubic-bezier(.3,1.5,.5,1);z-index:2}
+.colg{position:absolute;top:4px;width:46%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.colg.izq{left:-23%}.colg.der{right:-23%}
+.colg::before{content:"";width:2px;height:40px;background:var(--navy)}
+.plato{width:100%;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 12px;text-align:center;font-weight:700;font-size:.86rem}
+.plato small{display:block;font-weight:400;font-size:.74rem;color:var(--soft)}
+.bal-eje{position:absolute;left:50%;top:34px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--oro);z-index:3}
+.bal-pie{position:absolute;left:50%;top:44px;transform:translateX(-50%);border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:150px solid #CBD6E8}
+.bal.fuerte .bal-brazo{transform:rotate(-9deg)}.bal.fuerte .colg{transform:rotate(9deg)}
+.bal-v{background:var(--ac-08);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.92rem;line-height:1.6;color:var(--navy)}
+/* bucle */
+.loop{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
+.anillo{position:relative;width:280px;height:280px;margin:0 auto}
+.anillo::before{content:"";position:absolute;inset:26px;border:2px dashed var(--line2);border-radius:50%}
+.anillo-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--f-d);font-weight:700;font-size:1.05rem;line-height:1.25}
+.anillo-c small{font-family:var(--f-b);font-weight:400;font-size:.72rem;color:var(--soft)}
+.nodo{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;border:2px solid var(--line2);display:grid;place-items:center;font-weight:700;color:var(--soft);transition:.35s}
+.nodo.on{background:var(--oro);border-color:var(--oro);color:var(--navy);transform:scale(1.18);box-shadow:0 0 0 8px var(--oro-12)}
+.nodo.visto{border-color:var(--navy);color:var(--navy)}
+.loop-card .mono{color:var(--oro-txt)}
+.loop-card h4{font-family:var(--f-d);font-size:1.4rem;margin:4px 0 8px}
+.loop-card p{font-size:.95rem;line-height:1.65;color:var(--muted)}
+.loop-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+/* pilares, ESG, línea de tiempo */
+.pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-top:18px}
+.pilar{background:#fff;border-radius:14px;border-top:5px solid var(--navy);padding:18px 14px;text-align:center;box-shadow:0 18px 36px -30px rgba(10,29,61,.6)}
+.pilar:nth-child(even){border-top-color:var(--oro);margin-bottom:12px}
+.pilar i{font-style:normal;font-size:1.5rem}
+.pilar b{display:block;font-family:var(--f-d);font-size:1.02rem;margin:6px 0 4px}
+.pilar span{display:block;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.base{height:8px;background:var(--navy);border-radius:4px;margin-top:-2px}
+.esg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.esg div{background:var(--navy);border-radius:16px;padding:18px 20px;color:#fff}
+.esg b{display:block;font-family:var(--f-d);font-size:2.6rem;line-height:1;color:var(--oro)}
+.esg span{font-size:.86rem;color:#C9D6EA}
+.tl{display:flex;overflow-x:auto;position:relative;padding:22px 0 6px}
+.tl::before{content:"";position:absolute;left:20px;right:20px;top:36px;height:3px;background:var(--line2)}
+.hito{position:relative;flex:1 0 118px;padding:30px 6px 0;text-align:center}
+.hito::before{content:"";position:absolute;left:50%;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--navy);transition:.25s}
+.hito.on::before{background:var(--oro);border-color:var(--oro);transform:scale(1.35)}
+.hito b{display:block;font-family:var(--f-d);font-size:1.2rem}
+.hito span{display:block;font-size:.72rem;line-height:1.3;color:var(--soft)}
+.tl-d{background:var(--ac-08);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.95rem;line-height:1.6;color:var(--navy)}
+/* nota para el directorio */
+.nota{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:22px;align-items:start}
+.nota-hoja{background:#fff;border-radius:6px 22px 22px 6px;padding:22px 24px 20px 46px;border:1px solid var(--line);box-shadow:0 26px 50px -34px rgba(10,29,61,.6);background-image:linear-gradient(90deg,transparent 30px,rgba(234,170,0,.45) 30px,rgba(234,170,0,.45) 32px,transparent 32px)}
+.nota-head{display:flex;justify-content:space-between;color:var(--acento)}
+.nota-hoja h4{font-family:var(--f-d);font-size:1.15rem;margin:10px 0 12px}
+.nota-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nota-cols p{font-weight:700;font-size:.84rem;margin-bottom:6px}
+.nota-cols p.v{color:#00805F}.nota-cols p.r{color:var(--vino)}
+.nota-cols label{display:flex;gap:8px;align-items:center;font-family:var(--f-d);color:var(--soft);font-size:.9rem}
+.nota-cols input{flex:1;border:0;border-bottom:1px solid var(--line2);padding:8px 2px;font:inherit;font-family:var(--f-b);font-size:.86rem;color:var(--ink);background:transparent}
+.nota-cols input:focus{outline:none;border-bottom-color:var(--oro)}
+.nota-side{display:grid;gap:10px}
+.nota-side .tip{background:#fff;border-left:4px solid var(--oro);border-radius:0 12px 12px 0;padding:12px 14px;font-size:.84rem;line-height:1.55;color:var(--muted)}
+/* autochequeo */
+.crit{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 20px 16px}
+.crit label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line2);font-size:.95rem;line-height:1.55;cursor:pointer}
+.crit input{width:22px;height:22px;accent-color:var(--turq);flex:none;margin-top:1px}
+.crit-p{margin-top:12px;font-size:.8rem;color:var(--soft)}
+.crit-p i{display:block;height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.crit-p i em{display:block;height:100%;width:0;background:var(--turq);transition:width .4s}
+/* mazo de ideas */
+.carta{display:block;width:100%;min-height:200px;text-align:left;background:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 10px 0 -4px #E1E6EF,0 20px 0 -8px #ECEFF5,0 30px 50px -30px rgba(10,29,61,.5);position:relative}
+.carta .mono{color:var(--oro-txt)}
+.carta-t{display:block;font-family:var(--f-d);font-weight:700;font-size:1.45rem;margin:6px 0 10px}
+.carta-b{display:block;font-size:1rem;line-height:1.7;color:var(--muted);transition:filter .3s}
+.carta:not(.on) .carta-b{filter:blur(6px);user-select:none}
+.carta:not(.on)::after{content:"Toca para revelar";position:absolute;right:22px;bottom:16px;font-size:.72rem;color:var(--soft)}
+.mazo-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:.84rem;color:var(--soft)}
+/* desafío */
+.quiz{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start}
+.ring{position:relative;width:140px;height:140px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--turq);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-size:2.2rem}
+.ring small{position:absolute;left:0;right:0;bottom:-26px;text-align:center}
+.qz-barra{display:flex;gap:6px;margin-bottom:18px}
+.qz-barra i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.qz-barra i.ok{background:var(--turq)}.qz-barra i.ko{background:#C0392B}.qz-barra i.act{background:var(--navy)}
+.qz-res{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.qz-res h4{font-family:var(--f-d);font-size:1.5rem}.qz-res p{font-size:.92rem;color:var(--muted);margin:6px 0 16px}
+/* tarjeta final */
+.sig{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;padding:36px 40px;margin-top:44px}
+.sig::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px dashed rgba(255,255,255,.18)}
+.sig .mono{color:var(--oro)}
+.sig h3{font-family:var(--f-d);font-size:clamp(1.8rem,3.4vw,2.6rem);margin:8px 0}
+.sig h3 em{color:#FFD15C}
+.sig p{color:#C9D6EA;font-size:.95rem}
+.sig .trofeo{display:none;margin-top:18px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px 18px;font-size:.9rem}
+.sig.on .trofeo{display:block}
+footer{background:#06132A;color:#8FA3C4;font-size:.76rem;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:var(--oro);font-family:var(--f-m);font-weight:500}
+/* copiloto, avisos, confeti */
+.copi{position:fixed;right:22px;bottom:22px;z-index:70}
+.copi-btn{position:relative;width:62px;height:62px;border-radius:50%;background:var(--navy);border:3px solid var(--oro);box-shadow:0 14px 30px -10px rgba(10,29,61,.7);display:grid;place-items:center}
+.copi-btn svg{width:38px;height:38px}
+.copi-btn::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--turq);border:2px solid #fff}
+.copi-bur{position:absolute;right:0;bottom:76px;width:300px;background:#fff;border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:16px 18px;box-shadow:0 24px 50px -20px rgba(10,29,61,.5);font-size:.84rem;line-height:1.6;color:var(--muted);opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s}
+.copi-bur.on{opacity:1;transform:none;pointer-events:auto}
+.copi-bur .mono{color:var(--acento);font-size:.56rem}
+.copi-bur b{display:block;font-family:var(--f-d);color:var(--navy);font-size:1rem;margin:2px 0 4px}
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:grid;gap:8px;justify-items:center}
+.toast{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px 10px 10px;font-size:.84rem;box-shadow:0 18px 40px rgba(10,29,61,.35);animation:entra .45s cubic-bezier(.2,.9,.3,1.3);transition:opacity .3s}
+.toast i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--oro);display:grid;place-items:center;font-size:1.1rem}
+.toast b{display:block}
+@keyframes entra{from{transform:translateY(16px) scale(.94);opacity:0}}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:95}
+
+
+/* ---------- portada y barra del catálogo ---------- */
+.cab{background:var(--navy);color:#fff;padding:56px 0 46px;position:relative;overflow:hidden}
+.cab::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px dashed rgba(255,255,255,.15)}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+.cab .mono{color:var(--oro)}
+.cab h1{font-family:var(--f-d);font-weight:800;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.06;margin:14px 0 14px}
+.cab h1 em{color:#FFD15C;font-weight:600}
+.cab p.lead{max-width:760px;color:#C9D6EA;font-size:1.02rem;line-height:1.75}
+.cab-st{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cab-st div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 18px}
+.cab-st b{display:block;font-family:var(--f-d);font-size:1.7rem;color:#FFD15C}
+.cab-st span{font-size:.78rem;color:#C9D6EA}
+.barra{position:sticky;top:0;z-index:50;background:rgba(248,248,253,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.barra .w{display:flex;gap:14px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.barra input{flex:1 1 220px;border:1.5px solid var(--line2);border-radius:12px;padding:10px 14px;font:inherit;font-size:.9rem;background:#fff}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.filtros button{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:7px 12px;font-size:.76rem;font-weight:600;color:var(--atlas)}
+.filtros button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.mi-xp{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:99px;padding:5px 12px 5px 5px;font-weight:700;font-size:.8rem}
+.mi-xp b{width:24px;height:24px;border-radius:50%;background:var(--oro);color:var(--navy);display:grid;place-items:center;font-size:.55rem}
+.reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}
+.regla{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.regla b{display:block;font-family:var(--f-d);font-size:1.02rem;margin-bottom:4px}
+.regla p{font-size:.82rem;line-height:1.55;color:var(--muted)}
+.aviso-canvas{margin-top:14px;background:#FFFBF2;border:2px dashed var(--oro-30);border-radius:14px;padding:12px 16px;font-size:.86rem;line-height:1.6}
+/* ---------- categorías y tarjetas ---------- */
+.cat{padding:54px 0 10px}
+.cat-h{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--navy)}
+.cat-l{flex:none;width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--oro);display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:1.5rem}
+.cat-h h2{font-family:var(--f-d);font-size:1.7rem}
+.cat-h p{font-size:.88rem;color:var(--muted)}
+.cat-n{margin-left:auto;font-family:var(--f-m);font-size:.8rem;color:var(--soft)}
+.item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:16px;box-shadow:0 20px 40px -36px rgba(10,29,61,.6)}
+.item header{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.cod{flex:none;font-family:var(--f-m);font-weight:500;font-size:.8rem;background:var(--oro-12);color:var(--oro-txt);border:1px solid var(--oro-30);border-radius:8px;padding:4px 8px}
+.item h3{font-family:var(--f-d);font-size:1.3rem;line-height:1.2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:.68rem;font-weight:600;border-radius:99px;padding:3px 9px;background:var(--ac-08);color:var(--atlas)}
+.tag.tA{background:rgba(0,168,133,.1);color:#00785F}.tag.tP{background:var(--oro-12);color:var(--oro-txt)}
+.tag.esf{background:#F1F2F6;color:var(--soft)}
+.item-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.item-t p{font-size:.9rem;line-height:1.65;color:var(--muted);margin-bottom:10px}
+.item-t b{color:var(--navy)}
+.demo{background:var(--marfil);border:1px dashed var(--line2);border-radius:16px;padding:18px;min-width:0}
+.oculto{display:none!important}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.nota-demo{font-size:.76rem;color:var(--soft);margin-top:8px}
+.panel-demo{background:#fff;border-left:4px solid var(--oro);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:12px;font-size:.88rem;line-height:1.6;color:var(--muted);min-height:2.6em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:600;color:var(--navy);transition:.2s}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button.visto{border-color:var(--oro);box-shadow:inset 0 0 0 1px var(--oro)}
+.chips button.ok{background:var(--turq-10);border-color:var(--turq)}.chips button.ko{background:#FDECEA;border-color:#C0392B}
+/* mini piezas */
+.mini-hero{background:linear-gradient(110deg,#FDF3E4,#DCE7F3);border-radius:16px;padding:20px}
+.mini-hero h3{font-family:var(--f-d);font-size:1.5rem;line-height:1.1;margin:12px 0 6px}.mini-hero h3 em{color:var(--acento)}
+.mh-sub{font-family:var(--f-d);font-style:italic;color:var(--navy);margin-bottom:12px}
+.mini-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-m);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#8A5C00;background:rgba(255,255,255,.8);border:1px solid var(--oro-30);padding:6px 12px;border-radius:99px}
+.mini-hero .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--oro)}
+.mini-hero .hstats{display:inline-flex;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px}
+.mini-hero .hstats div{padding:8px 14px;border-right:1px solid var(--line)}.mini-hero .hstats div:last-child{border:0}
+.mini-hero .hstats b{display:block;font-family:var(--f-d);font-size:1.2rem}.mini-hero .hstats span{font-family:var(--f-m);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.mini-rumbo{display:flex;align-items:center;gap:4px;background:var(--navy);border-radius:12px;padding:0 10px;overflow-x:auto}
+.mini-rumbo .mono{color:var(--oro);margin-right:6px}
+.mini-rumbo button{position:relative;color:#AFC0DA;font-size:.76rem;padding:13px 9px;white-space:nowrap}
+.mini-rumbo button b{font-family:var(--f-m);font-size:.6rem;color:#6F84A8;margin-right:4px;font-weight:500}
+.mini-rumbo button.act{color:#fff}.mini-rumbo button.act::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;background:var(--oro)}
+.mini-rumbo button.ok b{color:var(--turq)}.mini-rumbo button.ok b::before{content:"✓ "}
+.lectura-box{position:relative;height:170px;overflow:auto;background:#fff;border-radius:12px;padding:14px 16px 0;font-size:.86rem;line-height:1.7;color:var(--muted)}
+.lectura-barra{position:sticky;top:-14px;display:block;height:4px;width:0;background:var(--turq);margin:-14px -16px 10px;border-radius:2px}
+.xp-demo{background:var(--navy);color:#fff;border-radius:16px;padding:16px}
+.xp-top{display:flex;justify-content:space-between;align-items:center}
+.xp-top .mono{color:#AFC0DA}.xp-top .mono b{color:#fff}
+.xp-num{display:flex;align-items:center;gap:6px;font-weight:700}.xp-num b{width:24px;height:24px;border-radius:50%;background:var(--oro);color:var(--navy);display:grid;place-items:center;font-size:.55rem}
+.xp-barra{display:block;height:7px;border-radius:7px;background:rgba(255,255,255,.14);margin:10px 0 4px;overflow:hidden}
+.xp-barra em{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),#FFD15C);transition:width .5s}
+.xp-demo .btn-l{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.sellos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sello{text-align:center;font-size:.72rem;color:var(--soft)}
+.sello i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 6px;border-radius:50%;border:2px dashed var(--line2);font-style:normal;font-size:1.5rem;filter:grayscale(1);opacity:.4;transition:.45s cubic-bezier(.3,1.5,.5,1)}
+.sello.ok{color:var(--navy);font-weight:700}.sello.ok i{filter:none;opacity:1;border:2px solid var(--oro);background:var(--oro-12);transform:rotate(-10deg) scale(1.05)}
+.copi-demo{position:relative;min-height:150px}
+.copi-demo .copi-bur{position:static;opacity:1;transform:none;width:auto;margin-right:76px}
+.copi-demo .copi-btn{position:absolute;right:0;bottom:0}
+.copi-btn{width:62px;height:62px;border-radius:50%;background:var(--navy);border:3px solid var(--oro);display:grid;place-items:center}
+.copi-btn svg{width:38px;height:38px}
+.copi-bur{background:#fff;border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:14px 16px;font-size:.84rem;line-height:1.6;color:var(--muted)}
+.copi-bur .mono{color:var(--acento);font-size:.55rem}.copi-bur b{display:block;font-family:var(--f-d);color:var(--navy);font-size:1rem}
+.ring{position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--turq);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-size:1.9rem}
+.contador{margin-top:12px;color:var(--soft)}.contador b{color:var(--oro-txt);font-size:.9rem}
+.trofeo-demo{display:none;margin-top:12px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;font-size:.9rem}
+.trofeo-demo.on{display:block;animation:entra .4s}
+.brujula{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+.brj-t{font-family:var(--f-d);font-weight:700;font-size:1.05rem;margin:6px 0 10px}
+.brj-dial svg{width:100%;max-width:200px;display:block;margin:0 auto}
+.aguja{transform-origin:100px 100px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.brj-r{text-align:center;font-size:.8rem;color:var(--muted);margin-top:6px}
+.tabs{display:grid;grid-template-columns:200px 1fr;gap:12px}
+.tabs-l{display:grid;gap:6px;align-content:start}
+.tabs-l button{text-align:left;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:.82rem;font-weight:600}
+.tabs-l button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs-p{background:#fff;border-radius:14px;padding:16px;box-shadow:0 14px 30px -24px rgba(10,29,61,.5)}
+.tabs-p .mono{color:var(--acento)}.tabs-p h4{font-family:var(--f-d);font-size:1.15rem;margin:4px 0 6px}.tabs-p p{font-size:.88rem;line-height:1.6;color:var(--muted)}
+.hs-demo svg{width:100%;height:auto;display:block}
+.hs{cursor:pointer}.hs circle{fill:var(--navy);stroke:#fff;stroke-width:3;transition:.25s}.hs text{fill:#fff;font-family:Inter;font-weight:700;font-size:13px;text-anchor:middle;pointer-events:none}
+.hs:hover circle{fill:var(--acento)}.hs.visto circle{fill:var(--oro)}.hs.visto text{fill:var(--navy)}
+.hs circle{animation:latido 2s infinite}@keyframes latido{50%{stroke-width:7}}
+.radar{position:relative;width:220px;height:220px;margin:0 auto;border-radius:50%;background:repeating-radial-gradient(circle,#fff 0 30px,#EEF2F8 30px 31px)}
+.radar-c{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;color:var(--navy)}
+.radar button{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;transition:.25s}
+.radar button.visto{background:#fff;color:var(--navy);box-shadow:0 0 0 3px var(--oro)}
+.rosa{position:relative;width:220px;height:220px;margin:0 auto}
+.rosa svg{width:100%;height:100%}
+.rosa-ag{transform-origin:100px 100px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.rosa button{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--oro);font-weight:800;font-size:.78rem}
+.rosa button.on{background:var(--oro);color:var(--navy)}
+.rollos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rollo{background:linear-gradient(180deg,#F3E7CF,#E8D6B1);border-radius:12px;padding:12px;text-align:left;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.rollo .mono{color:#6E5B37}
+.rollo-in{display:block;max-height:0;overflow:hidden;transition:max-height .5s;font-size:.8rem;line-height:1.5;color:#5A3A12}
+.rollo-in b{display:block;font-family:var(--f-d);font-size:1.8rem;color:#7A3B00;margin-top:6px}
+.rollo.on .rollo-in{max-height:140px}
+.estante{display:flex;align-items:flex-end;gap:8px;border-bottom:8px solid #8B5E34;padding:0 10px;min-height:140px;position:relative}
+.tomo{width:44px;height:var(--h);border-radius:4px 4px 0 0;background:linear-gradient(90deg,#1B4F8F,#0A1D3D);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;font-weight:600;transition:.3s}
+.tomo.abierto{transform:rotate(180deg) translateY(10px)}
+.tomo.oro{background:linear-gradient(90deg,#F5C842,#C98F00);color:var(--navy)}
+.tabla-estante{flex:1}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.cifras div{background:#fff;border-radius:14px;padding:14px;text-align:center}
+.cifras b{display:block;font-family:var(--f-d);font-size:2rem;color:var(--navy)}.cifras span{font-size:.74rem;color:var(--muted)}
+.esc .barras{display:flex;align-items:flex-end;gap:6px;height:120px;margin:16px 0 0;border-bottom:2px solid var(--navy);padding:0 8px}
+.esc .barras i{flex:1;height:var(--a);background:var(--c);border-radius:4px 4px 0 0;opacity:.85;transition:height .6s}
+.esc .barras i:nth-child(4){margin-right:28px}
+.esc.estres .barras i{height:var(--b)}
+.esc.estres .barras i:nth-child(4){margin-right:70px}
+.venn svg{width:100%;max-width:320px;display:block;margin:0 auto 8px}
+.venn-x{opacity:0;transition:.5s}.venn.on .venn-x{opacity:.0}.venn.on circle:first-child{fill:rgba(43,108,196,.35)}
+.ad p{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-family:var(--f-d);font-size:1.02rem;line-height:1.6}
+.ad .mono{display:block;font-size:.55rem;margin-bottom:4px}.ad-mal .mono{color:#C0392B}.ad-bien{background:var(--navy)!important;color:#fff}.ad-bien .mono{color:var(--oro)}
+.ad span[class^="c"]{border-radius:4px;transition:.4s}
+.ad.on .c1,.leyenda .c1{background:rgba(43,108,196,.45)}.ad.on .c2,.leyenda .c2{background:rgba(234,170,0,.5)}.ad.on .c3,.leyenda .c3{background:rgba(0,168,133,.45)}
+.leyenda{display:flex;gap:6px;flex-wrap:wrap;font-size:.72rem}.leyenda i{font-style:normal;padding:2px 8px;border-radius:6px}
+.dial-esc{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:var(--soft)}
+.dial input{width:100%;accent-color:var(--oro);margin:8px 0}
+.cadena ol{list-style:none;display:grid;gap:8px;counter-reset:c}
+.cadena li{counter-increment:c;background:#fff;border-radius:12px;padding:10px 14px 10px 46px;position:relative;font-size:.88rem;opacity:.15;transform:translateX(-6px);transition:.4s}
+.cadena li::before{content:counter(c);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.cadena li+li::after{content:"↓";position:absolute;left:19px;top:-15px;color:var(--oro);font-weight:800}
+.cadena li.on{opacity:1;transform:none}
+.red svg{width:100%;display:block}
+.nd circle{fill:#fff;stroke:var(--navy);stroke-width:2;transition:fill .4s}.nd text{fill:var(--navy)}
+.nd.golpe circle{fill:#F5B3AE;stroke:#C0392B}.nd.golpe text{fill:#7A1E16}
+.medidor{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.gauge{position:relative;width:110px;height:150px;border:3px solid var(--navy);border-radius:16px;overflow:hidden;background:#fff}
+.gauge i{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(0deg,#1F9D6A,#7FE3C9);transition:height .6s,background .6s}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-size:1.4rem;color:var(--navy)}
+.ints{display:grid;gap:8px}.ints label{display:flex;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:10px 12px;font-size:.86rem;cursor:pointer}
+.ints input{width:20px;height:20px;accent-color:#C0392B}
+.tok-frase{font-family:var(--f-d);font-size:1.3rem;color:var(--navy);min-height:1.6em}
+.tok-b{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;font-size:.8rem;margin-top:6px}
+.tok-b i{display:block;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.tok-b i em{display:block;height:100%;background:var(--oro)}
+.calc label{display:block;font-size:.84rem;margin-bottom:6px}.calc input{width:100%;accent-color:var(--acento)}
+.calc-r{font-family:var(--f-d);font-size:1.2rem;margin-top:8px}.calc-r b{color:var(--acento)}
+.emp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.emp-col{display:grid;gap:6px}
+.emp button{background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:10px;font-size:.82rem;text-align:left;transition:.2s}
+.emp button.sel{border-color:var(--oro);box-shadow:0 0 0 3px var(--oro-12)}.emp button.ok{background:var(--turq-10);border-color:var(--turq);pointer-events:none}
+.emp button.ko{animation:sacudir .35s;border-color:#C0392B}
+.adiv-pista{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}.adiv-pista .mono{color:var(--oro)}.adiv-pista p:last-child{font-family:var(--f-d);font-size:1.05rem;margin-top:4px}
+.marcador textarea{width:100%;border:1.5px solid var(--line2);border-radius:12px;padding:10px;font:inherit;font-size:.86rem}
+.marcado{background:#fff;border-radius:12px;padding:12px;margin:10px 0 6px;font-size:.9rem;line-height:1.7;min-height:2.6em}
+.marcado .c1{background:rgba(43,108,196,.3)}.marcado .c2{background:rgba(234,170,0,.4)}.marcado .c3{background:rgba(0,168,133,.3)}
+.constructor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.constructor label{display:block;font-size:.74rem;font-weight:700;color:var(--soft);margin-bottom:8px}
+.constructor input{display:block;width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px;font:inherit;font-size:.84rem;margin-top:3px}
+.const-out{background:var(--navy);color:#fff;border-radius:14px;padding:14px}.const-out .mono{color:var(--oro)}.const-out p[data-co]{font-family:var(--f-d);font-size:1rem;line-height:1.6;margin:6px 0 10px}
+.const-out .btn-l{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.plan-g{display:grid;grid-template-columns:70px repeat(5,1fr);gap:4px;align-items:center}
+.plan-g .mono{font-size:.56rem;text-align:center}
+.plan-g button{height:30px;border-radius:8px;background:#fff;border:1.5px solid var(--line2);transition:.2s}.plan-g button.on{background:var(--turq);border-color:var(--turq)}
+.cartac{position:absolute;inset:0;background:#FBF6EC;color:var(--navy);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .35s}
+.cartac.izq{transform:translateX(-120%) rotate(-12deg);opacity:0}.cartac.der{transform:translateX(120%) rotate(12deg);opacity:0}
+.cartac b{font-family:var(--f-d);font-size:1.1rem}
+.mesa .mesa-btns{margin:16px 0 8px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zona{background:#fff;border:2px dashed var(--line2);border-radius:12px;padding:10px;min-height:110px}.zona.sobre{border-color:var(--turq);background:var(--turq-10)}
+.zona h5{font-size:.78rem;margin-bottom:8px}.zona-in{display:grid;gap:6px}
+.bandeja{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin-bottom:10px}
+.ficha{background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:.8rem;text-align:left;cursor:grab}
+.ficha.sel{border-color:var(--oro);box-shadow:0 0 0 3px var(--oro-12)}.ficha.ok{border-color:var(--turq);background:var(--turq-10)}.ficha.ko{border-color:#C0392B;background:#FDECEA}
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:grid;gap:8px;justify-items:center}
+.toast{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px 10px 10px;font-size:.84rem;box-shadow:0 18px 40px rgba(10,29,61,.35);animation:entra .45s cubic-bezier(.2,.9,.3,1.3);transition:opacity .3s}
+.toast i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--oro);display:grid;place-items:center;font-size:1.1rem}.toast b{display:block}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:95}
+.receta{background:var(--navy);color:#fff;border-radius:22px;padding:30px;margin:54px 0 20px}
+.receta .mono{color:var(--oro)}.receta h2{font-family:var(--f-d);font-size:1.8rem;margin:6px 0 16px}
+.receta-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.receta-g div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;font-size:.86rem;line-height:1.6;color:#C9D6EA}
+.receta-g b{display:block;color:#FFD15C;font-family:var(--f-d);font-size:1.02rem;margin-bottom:4px}
+footer{text-align:center;font-size:.76rem;color:var(--soft);padding:30px 0 60px}
+@media (max-width:900px){.item-g,.reglas,.brujula,.tabs,.receta-g,.constructor{grid-template-columns:1fr}.rollos,.cifras{grid-template-columns:1fr}.flips{grid-template-columns:1fr}.medidor{grid-template-columns:100px 1fr}}
+
+.bib-nav{background:#06132A;}.bib-nav .w{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.bib-nav a{flex:none;color:#AFC0DA;text-decoration:none;font-size:.78rem;font-weight:600;padding:7px 12px;border-radius:99px}
+.bib-nav a:hover{color:#fff}.bib-nav a.on{background:var(--oro);color:var(--navy)}.bib-nav .home{color:var(--oro);margin-right:8px}
+.codigo{margin-top:12px;background:#0A1D3D;border-radius:12px;overflow:hidden}
+.codigo summary{cursor:pointer;color:#FFD15C;font-size:.78rem;font-weight:700;padding:10px 14px;list-style:none}.codigo summary::-webkit-details-marker{display:none}
+.codigo pre{margin:0;padding:0 14px 10px;max-height:260px;overflow:auto;color:#DDE6F3;font-family:var(--f-m);font-size:.72rem;line-height:1.6;white-space:pre-wrap}
+.codigo .btn-l{margin:0 14px 12px;background:transparent;color:#fff;border-color:rgba(255,255,255,.3);font-size:.74rem;padding:6px 12px}
+.item,.item-g>*{min-width:0}.demo{overflow-x:auto}
+@media (max-width:700px){.tic,.interd,.bsup2,.etapas,.opc,.sparks2,.reto-g,.bsup,.franja,.sellos,.meta-g,.radios,.sombras,.pal{grid-template-columns:1fr 1fr!important}.pilares{grid-template-columns:1fr 1fr}.pt1,.dual2,.kwmap,.luces,.dona,.medidor{grid-template-columns:1fr!important}.hst,.hstats{flex-wrap:wrap}.item{padding:18px 16px}}
+.tag.tF{background:rgba(1,51,115,.09);color:#023373}.tag.tI{background:rgba(0,168,133,.1);color:#00785F}.tag.tP{background:var(--oro-12);color:var(--oro-txt)}
+
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pal div{background:#fff;border-radius:10px;padding:6px;font-size:.66rem}.pal i{display:block;height:44px;border-radius:7px;margin-bottom:6px;border:1px solid rgba(0,0,0,.06)}
+.pal b{display:block;font-size:.72rem}.pal span{font-family:var(--f-m);color:var(--soft)}
+.sem{display:flex;flex-wrap:wrap;gap:8px}.sem span{border:1.5px solid;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.82rem}
+.alt div{padding:18px;font-size:.8rem;font-weight:600;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.04)}
+.tipo{background:#fff;border-radius:12px;padding:16px}.tipo p{margin-bottom:8px}
+.dos-t{font-family:'Playfair Display';font-weight:700;font-size:1.6rem;margin-bottom:6px}.dos-t em{color:#9A6A00;font-weight:600}
+.eyeb{font-family:var(--f-m);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#9A6A00;margin-bottom:8px}
+.escala p{font-family:'Playfair Display';margin-bottom:6px;line-height:1.1}
+.fondo{height:120px;border-radius:12px;display:flex;align-items:flex-end;padding:12px;border:1px solid var(--line)}.fondo span{background:#fff;color:#0A1D3D;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px}.fondo.osc span{background:transparent;color:#7FE3C9}
+.why-d{position:relative;overflow:hidden;background:linear-gradient(120deg,#010D26,#023373);color:#fff;border-radius:16px;padding:20px}.why-d::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07)}.why-d p:last-child{font-family:'Libre Caslon Text',serif;font-size:1.1rem;margin-top:6px}
+.radios,.sombras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sombras{grid-template-columns:repeat(3,1fr)}.radios div,.sombras div{background:#fff;border:1.5px solid var(--line2);height:70px;display:grid;place-items:center;font-size:.74rem;font-weight:700}.sombras div{border:0;border-radius:14px}
+.bsup{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bsup div{background:#fff;border-top:5px solid;border-radius:12px;padding:12px;font-size:.82rem;box-shadow:0 8px 20px -16px rgba(0,0,0,.4)}.bsup b{display:block}
+.ritmo{display:grid;justify-items:center;gap:6px}.ritmo div{width:100%;background:#fff;border-radius:10px;padding:14px;text-align:center;font-size:.78rem}.ritmo span{font-family:var(--f-m);font-size:.7rem;color:var(--oro-txt);border-left:2px dashed var(--oro);padding:10px}
+.emo{display:flex;gap:10px;justify-content:center}.emo span{width:52px;height:52px;border-radius:50%;background:#010D26;display:grid;place-items:center;font-size:1.4rem}.emo.lin span{border-radius:14px;background:rgba(43,108,196,.08)}.emo svg{width:26px;height:26px}
+.ilus{width:100%;border-radius:12px}
+.sparks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sparks div{background:#fff;border-radius:12px;padding:12px;border-bottom:3px solid #C9453F}.sparks b{display:block;font-size:.84rem;margin:2px 0 6px}
+.b-prin{background:#EAAA00;color:#0A1D3D;border-radius:12px;padding:15px 26px;font-weight:800;box-shadow:0 6px 0 #B07F00;display:block;margin:0 auto}.b-prin:active{transform:translateY(4px);box-shadow:0 2px 0 #B07F00}
+.pill{font-weight:600;font-size:.78rem;color:#023373;background:#EEF2F8;border:1px solid #D9E0EC;padding:5px 12px;border-radius:99px}
+.nums{display:flex;gap:40px;justify-content:center;align-items:center}.n-out{font-family:Sora;font-weight:800;font-size:5rem;line-height:.9;color:transparent;-webkit-text-stroke:2px #D98E04}
+.n-cir{position:relative;width:64px;height:64px;border-radius:50%;border:1.5px solid #0A1D3D;display:grid;place-items:center;font-family:'Playfair Display';font-weight:700;font-size:1.3rem;background:#fff}.n-cir i{position:absolute;bottom:-10px;font-style:normal;background:#EAAA00;font-family:var(--f-m);font-size:.5rem;letter-spacing:.12em;padding:2px 6px;border-radius:3px}
+</style></head><body>
+<nav class="bib-nav"><div class="w"><a class="home" href="index.html">◆ Biblioteca de diseño</a><a href="Catalogo_interacciones.html">🧩 Interacciones</a><a href="Catalogo_animaciones.html">✨ Animaciones</a><a href="Catalogo_gamificacion.html">🏅 Gamificación</a><a href="Catalogo_sistema_visual.html" class=on>🎨 Sistema visual</a><a href="Catalogo_maquetacion.html">🧱 Componentes</a><a href="Catalogo_redaccion.html">✍️ Redacción</a></div></nav>
+<header class="cab"><div class="w"><p class="mono">Biblioteca de diseño · Westfield · EIG · UIDE</p><h1>Catálogo del <em>sistema visual</em></h1><p class="lead">Por qué las referencias se ven tan bien: paletas, tipografías, fondos, sombras, íconos y botones. Cada pieza se muestra tal cual y trae su código para copiarla en nuestras plantillas.</p>
+<div class="cab-st"><div><b>30</b><span>piezas del sistema</span></div><div><b>3</b><span>paletas</span></div><div><b>2</b><span>parejas tipográficas de referencia</span></div></div><div class="reglas"><div class="regla" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><b style="color:#FFD15C">Un acento, no cinco</b><p style="color:#C9D6EA">Un color de acción (oro) y los demás solo con significado.</p></div><div class="regla" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><b style="color:#FFD15C">Tres letras, tres funciones</b><p style="color:#C9D6EA">Títulos, lectura y rótulos, cada uno con su tipografía.</p></div><div class="regla" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><b style="color:#FFD15C">Casi blanco, nunca blanco puro</b><p style="color:#C9D6EA">Fondos cálidos o fríos muy suaves que alternan.</p></div><div class="regla" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><b style="color:#FFD15C">Todo consistente</b><p style="color:#C9D6EA">Mismos radios, sombras y espacios en todas las páginas.</p></div></div></div></header>
+<div class="barra"><div class="w"><input type="search" id="buscar" placeholder="Buscar en este catálogo…" aria-label="Buscar"><span class="mi-xp" title="XP que ganas probando"><b>XP</b><span id="mi-xp">0</span></span>
+<div class="filtros" id="filtros"><button class="on" data-f="*">Todo</button><button data-f="A">A · Color</button><button data-f="B">B · Tipografía</button><button data-f="C">C · Fondos y texturas</button><button data-f="D">D · Forma, profundidad y ritmo</button><button data-f="E">E · Íconos e ilustración</button><button data-f="F">F · Botones y controles</button></div></div></div>
+<main class="w"><section class="cat" id="cat-A" data-cat="A"><div class="cat-h"><span class="cat-l">A</span><div><h2>Color</h2><p>Paletas y el significado de cada color.</p></div><span class="cat-n">5</span></div><article class="item" data-cat="A" data-q="a1 paleta financial markets seriedad financiera con calidez: azul marino profundo, dorado como acento y papel cálido de fondo. tres azules de profundidad, un solo acento (dorado) y verde/rojo solo para subir y bajar." id="A1"><header><span class="cod">A1</span><div><h3>Paleta Financial Markets</h3><div class="tags"><span class="tag tF">Financial Markets</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Seriedad financiera con calidez: azul marino profundo, dorado como acento y papel cálido de fondo.</p><p><b>La clave.</b> Tres azules de profundidad, un solo acento (dorado) y verde/rojo solo para subir y bajar.</p><details class="codigo"><summary>Ver el código</summary><pre><code>:root{
+  --navy1:#010D26; --navy2:#011640; --navy3:#023373;
+  --gold:#D98E04; --gold-lt:rgba(217,142,4,.15); --gold-mid:rgba(217,142,4,.35);
+  --paper:#FAF8F3; --paper2:#F1EDE4; --sky:#EEF2F8;
+  --ink:#1A2338; --muted:#5A6479; --line:#E3DED2;
+  --up:#1F9D6A; --down:#C9453F;
+}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="pal"><div><i style="background:#010D26"></i><b>Navy 1</b><span>#010D26</span></div><div><i style="background:#023373"></i><b>Navy 3</b><span>#023373</span></div><div><i style="background:#D98E04"></i><b>Dorado</b><span>#D98E04</span></div><div><i style="background:#FAF8F3"></i><b>Papel</b><span>#FAF8F3</span></div><div><i style="background:#F1EDE4"></i><b>Papel 2</b><span>#F1EDE4</span></div><div><i style="background:#EEF2F8"></i><b>Cielo</b><span>#EEF2F8</span></div><div><i style="background:#1F9D6A"></i><b>Sube</b><span>#1F9D6A</span></div><div><i style="background:#C9453F"></i><b>Baja</b><span>#C9453F</span></div></div></div></div></article><article class="item" data-cat="A" data-q="a2 paleta ai academy una travesía al amanecer: marino, azul atlas, turquesa para lo correcto y oro para la acción. fondos marfil y arena muy claros; el oro marca todo lo que se toca." id="A2"><header><span class="cod">A2</span><div><h3>Paleta AI Academy</h3><div class="tags"><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Una travesía al amanecer: marino, azul atlas, turquesa para lo correcto y oro para la acción.</p><p><b>La clave.</b> Fondos marfil y arena muy claros; el oro marca todo lo que se toca.</p><details class="codigo"><summary>Ver el código</summary><pre><code>:root{
+  --navy:#0A1D3D; --atlas:#1B4F8F; --acento:#2B6CC4; --turq:#00A885; --oro:#F0A423;
+  --marfil:#F8F8FD; --arena:#FBF6EC;
+  --oro-12:rgba(240,164,35,.14); --turq-10:rgba(0,168,133,.10);
+  --ink:#0A1D3D; --muted:#4B5A72; --line:rgba(10,29,61,.10);
+}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="pal"><div><i style="background:#0A1D3D"></i><b>Navy</b><span>#0A1D3D</span></div><div><i style="background:#1B4F8F"></i><b>Atlas</b><span>#1B4F8F</span></div><div><i style="background:#2B6CC4"></i><b>Acento</b><span>#2B6CC4</span></div><div><i style="background:#00A885"></i><b>Turquesa</b><span>#00A885</span></div><div><i style="background:#F0A423"></i><b>Oro</b><span>#F0A423</span></div><div><i style="background:#F8F8FD"></i><b>Marfil</b><span>#F8F8FD</span></div><div><i style="background:#FBF6EC"></i><b>Arena</b><span>#FBF6EC</span></div></div></div></div></article><article class="item" data-cat="A" data-q="a3 paleta uide para nuestras plantillas la versión con los colores del manual de marca: azul uide, oro y vino como acento puntual. coincide casi con la de financial markets: azul + oro. el vino se reserva para alertas y detalles." id="A3"><header><span class="cod">A3</span><div><h3>Paleta UIDE para nuestras plantillas</h3><div class="tags"><span class="tag tP">Prototipo propio</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> La versión con los colores del manual de marca: azul UIDE, oro y vino como acento puntual.</p><p><b>La clave.</b> Coincide casi con la de Financial Markets: azul + oro. El vino se reserva para alertas y detalles.</p><details class="codigo"><summary>Ver el código</summary><pre><code>:root{
+  --navy:#0A1D3D; --azul:#002D72; --oro:#EAAA00; --vino:#910048;
+  --turq:#00A885; --marfil:#F8F8FD; --arena:#FBF6EC;
+}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="pal"><div><i style="background:#002D72"></i><b>Azul UIDE</b><span>#002D72</span></div><div><i style="background:#EAAA00"></i><b>Oro UIDE</b><span>#EAAA00</span></div><div><i style="background:#910048"></i><b>Vino UIDE</b><span>#910048</span></div><div><i style="background:#F8F8FD"></i><b>Marfil</b><span>#F8F8FD</span></div><div><i style="background:#FBF6EC"></i><b>Arena</b><span>#FBF6EC</span></div><div><i style="background:#00A885"></i><b>Turquesa</b><span>#00A885</span></div></div></div></div></article><article class="item" data-cat="A" data-q="a4 colores con significado que el color comunique sin palabras: correcto, incorrecto, atención, sube, baja. siempre los mismos colores para lo mismo, en todas las páginas. nunca rojo como decoración." id="A4"><header><span class="cod">A4</span><div><h3>Colores con significado</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span><span class="tag tP">Prototipo propio</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Que el color comunique sin palabras: correcto, incorrecto, atención, sube, baja.</p><p><b>La clave.</b> Siempre los mismos colores para lo mismo, en todas las páginas. Nunca rojo como decoración.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.ok{background:#E3F5EC;border-color:#1F9D6A}
+.ko{background:#FDECEA;border-color:#C0392B}
+.atencion{background:#FFF4D6;border-color:#9A6A00}
+.hint{border:2px dashed rgba(234,170,0,.34);background:#FFFBF2}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="sem"><span style="background:#E3F5EC;color:#1F9D6A;border-color:#1F9D6A">✓ Correcto</span><span style="background:#FDECEA;color:#C0392B;border-color:#C0392B">✕ Incorrecto</span><span style="background:#FFF4D6;color:#9A6A00;border-color:#9A6A00">! Atención</span><span style="background:#E3F5EC;color:#1F9D6A;border-color:#1F9D6A">▲ Sube</span><span style="background:#FDECEA;color:#C9453F;border-color:#C9453F">▼ Baja</span><span style="background:#FFFBF2;color:#B07F00;border-color:#B07F00">👆 Actividad</span></div></div></div></article><article class="item" data-cat="A" data-q="a5 fondos de sección alternados separar secciones sin líneas: cada bloque cambia sutilmente de fondo. alternar 2–3 tonos casi blancos (papel, cielo, arena). nunca dos secciones seguidas iguales." id="A5"><header><span class="cod">A5</span><div><h3>Fondos de sección alternados</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Separar secciones sin líneas: cada bloque cambia sutilmente de fondo.</p><p><b>La clave.</b> Alternar 2–3 tonos casi blancos (papel, cielo, arena). Nunca dos secciones seguidas iguales.</p><details class="codigo"><summary>Ver el código</summary><pre><code>section{padding:72px 0}
+section:nth-of-type(3n+1){background:#FAF8F3}
+section:nth-of-type(3n+2){background:#EEF2F8}
+section:nth-of-type(3n){background:#F1EDE4}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="alt"><div style="background:#FAF8F3">Sección 01 · papel</div><div style="background:#EEF2F8">Sección 02 · cielo</div><div style="background:#F1EDE4">Sección 03 · arena</div></div></div></div></article></section><section class="cat" id="cat-B" data-cat="B"><div class="cat-h"><span class="cat-l">B</span><div><h2>Tipografía</h2><p>Parejas de letras, jerarquía y rótulos.</p></div><span class="cat-n">5</span></div><article class="item" data-cat="B" data-q="b1 pareja financial markets títulos geométricos modernos, lectura en serif clásica y rótulos técnicos en monoespaciada. sora para títulos y botones, libre caslon para el texto largo, jetbrains mono para rótulos y datos." id="B1"><header><span class="cod">B1</span><div><h3>Pareja Financial Markets</h3><div class="tags"><span class="tag tF">Financial Markets</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Títulos geométricos modernos, lectura en serif clásica y rótulos técnicos en monoespaciada.</p><p><b>La clave.</b> Sora para títulos y botones, Libre Caslon para el texto largo, JetBrains Mono para rótulos y datos.</p><details class="codigo"><summary>Ver el código</summary><pre><code>--display:&#x27;Sora&#x27;,sans-serif;      /* títulos, botones */
+--serif:&#x27;Libre Caslon Text&#x27;,serif; /* lectura */
+--mono:&#x27;JetBrains Mono&#x27;,monospace;  /* rótulos y datos */</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="tipo"><p style="font-family:Sora;font-weight:800;font-size:1.8rem;color:#010D26">Overview of <span style="color:#D98E04">Financial Markets</span></p><p style="font-family:'Libre Caslon Text';font-size:1.02rem;line-height:1.7">The core infrastructure through which modern economies allocate capital and transfer risk.</p><p style="font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.16em;color:#D98E04">LESSON 1 · TOPIC</p></div></div></div></article><article class="item" data-cat="B" data-q="b2 pareja ai academy elegancia editorial: serif de alto contraste con cursiva para el acento y sans neutra para leer. playfair display (con cursiva de color) para títulos, inter para el texto y ibm plex mono para rótulos." id="B2"><header><span class="cod">B2</span><div><h3>Pareja AI Academy</h3><div class="tags"><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Elegancia editorial: serif de alto contraste con cursiva para el acento y sans neutra para leer.</p><p><b>La clave.</b> Playfair Display (con cursiva de color) para títulos, Inter para el texto y IBM Plex Mono para rótulos.</p><details class="codigo"><summary>Ver el código</summary><pre><code>--f-d:&#x27;Playfair Display&#x27;,Georgia,serif;
+--f-b:&#x27;Inter&#x27;,system-ui,sans-serif;
+--f-m:&#x27;IBM Plex Mono&#x27;,monospace;</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="tipo"><p style="font-family:'Playfair Display';font-weight:800;font-size:1.8rem;color:#0A1D3D">Qué es <em style="color:#2B6CC4;font-weight:600">(y qué no es)</em> la IA</p><p style="font-family:Inter;font-size:.98rem;line-height:1.75;color:#4B5A72">Plausible y bien construido no es lo mismo que verificado.</p><p style="font-family:'IBM Plex Mono';font-size:.68rem;letter-spacing:.18em;color:#9A5C00">MÓDULO 1 · MISIÓN 1.1</p></div></div></div></article><article class="item" data-cat="B" data-q="b3 título en dos tonos destacar la idea central del título sin agrandarlo. una parte del título en el color de acento (o en cursiva de color). solo una por título." id="B3"><header><span class="cod">B3</span><div><h3>Título en dos tonos</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span><span class="tag tP">Prototipo propio</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Destacar la idea central del título sin agrandarlo.</p><p><b>La clave.</b> Una parte del título en el color de acento (o en cursiva de color). Solo una por título.</p><details class="codigo"><summary>Ver el código</summary><pre><code>h2 em{font-style:italic;color:var(--oro-txt)}   /* versión AI Academy */
+h2 span{color:var(--gold)}                /* versión Financial Markets */</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><p class="dos-t">Antes de <em>cerrar la bitácora</em></p><p class="dos-t" style="font-family:Sora;font-style:normal">The four <span style="color:#D98E04">core functions</span></p></div></div></article><article class="item" data-cat="B" data-q="b4 rótulo superior (eyebrow) ubicar al lector antes del título: qué sección es y de qué trata. monoespaciada, mayúsculas, muy pequeña, con mucho espacio entre letras y en color de acento." id="B4"><header><span class="cod">B4</span><div><h3>Rótulo superior (eyebrow)</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Ubicar al lector antes del título: qué sección es y de qué trata.</p><p><b>La clave.</b> Monoespaciada, mayúsculas, muy pequeña, con mucho espacio entre letras y en color de acento.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.eyebrow{font-family:var(--f-m);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-txt)}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><p class="eyeb">Clase 1 · Tema 1 · Bitácora de impacto</p><p class="eyeb" style="color:#2B6CC4">Qué son los modelos de lenguaje</p></div></div></article><article class="item" data-cat="B" data-q="b5 escala tipográfica jerarquía clara: cada nivel se distingue al instante. pocas medidas y siempre las mismas. texto de lectura entre 17 y 19 px con interlineado 1,75." id="B5"><header><span class="cod">B5</span><div><h3>Escala tipográfica</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Jerarquía clara: cada nivel se distingue al instante.</p><p><b>La clave.</b> Pocas medidas y siempre las mismas. Texto de lectura entre 17 y 19 px con interlineado 1,75.</p><details class="codigo"><summary>Ver el código</summary><pre><code>h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05}
+h2{font-size:clamp(1.7rem,3.2vw,2.35rem);line-height:1.12}
+body{font-size:1.02rem;line-height:1.8}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="escala"><p style="font-size:2.4rem">Portada · 52–62 px</p><p style="font-size:1.6rem">Sección · 28–38 px</p><p style="font-size:1.15rem">Subtítulo · 18–22 px</p><p style="font-size:1rem;font-family:Inter">Lectura · 17–19 px</p><p style="font-size:.7rem;font-family:'IBM Plex Mono';letter-spacing:.16em">RÓTULO · 10–11 PX</p></div></div></div></article></section><section class="cat" id="cat-C" data-cat="C"><div class="cat-h"><span class="cat-l">C</span><div><h2>Fondos y texturas</h2><p>Lo que da atmósfera a cada sección.</p></div><span class="cat-n">6</span></div><article class="item" data-cat="C" data-q="c1 papel cálido lectura larga cómoda: menos frío que el blanco puro. un blanco con un toque amarillo (#faf8f3) como base de toda la página." id="C1"><header><span class="cod">C1</span><div><h3>Papel cálido</h3><div class="tags"><span class="tag tF">Financial Markets</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Lectura larga cómoda: menos frío que el blanco puro.</p><p><b>La clave.</b> Un blanco con un toque amarillo (#FAF8F3) como base de toda la página.</p><details class="codigo"><summary>Ver el código</summary><pre><code>body{background:#FAF8F3}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="fondo " style="background:#FAF8F3"><span>Papel #FAF8F3</span></div></div></div></article><article class="item" data-cat="C" data-q="c2 cuadrícula técnica secciones de análisis o de «carta náutica»: transmite precisión. líneas muy tenues (5 % de opacidad) cada 36–44 px." id="C2"><header><span class="cod">C2</span><div><h3>Cuadrícula técnica</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Secciones de análisis o de «carta náutica»: transmite precisión.</p><p><b>La clave.</b> Líneas muy tenues (5 % de opacidad) cada 36–44 px.</p><details class="codigo"><summary>Ver el código</summary><pre><code>section.carta{background-color:#F6F8FC;
+  background-image:linear-gradient(rgba(27,79,143,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(27,79,143,.05) 1px,transparent 1px);
+  background-size:36px 36px}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="fondo " style="background-color:#F6F8FC;background-image:linear-gradient(rgba(27,79,143,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(27,79,143,.07) 1px,transparent 1px);background-size:36px 36px"><span>Cuadrícula</span></div></div></div></article><article class="item" data-cat="C" data-q="c3 cuadrícula que se desvanece portadas con textura técnica que no compite con el título. la cuadrícula se funde hacia un lado con una máscara." id="C3"><header><span class="cod">C3</span><div><h3>Cuadrícula que se desvanece</h3><div class="tags"><span class="tag tF">Financial Markets</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Portadas con textura técnica que no compite con el título.</p><p><b>La clave.</b> La cuadrícula se funde hacia un lado con una máscara.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.hero::before{content:&#x27;&#x27;;position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.5;
+  mask-image:linear-gradient(90deg,#000,transparent 60%)}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="fondo " style="background-color:#FAF8F3;background-image:linear-gradient(#E3DED2 1px,transparent 1px),linear-gradient(90deg,#E3DED2 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 75%);mask-image:linear-gradient(90deg,#000,transparent 75%)"><span>Retícula con máscara</span></div></div></div></article><article class="item" data-cat="C" data-q="c4 degradado de amanecer portadas cálidas e inspiradoras, con o sin foto detrás. del crema al azul cielo, con un velo blanco hacia el lado del texto." id="C4"><header><span class="cod">C4</span><div><h3>Degradado de amanecer</h3><div class="tags"><span class="tag tI">IA Docente · AI Academy</span><span class="tag tP">Prototipo propio</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Portadas cálidas e inspiradoras, con o sin foto detrás.</p><p><b>La clave.</b> Del crema al azul cielo, con un velo blanco hacia el lado del texto.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.hero{background:linear-gradient(160deg,#F7D9AE,#CFE0EE)}
+.hero-velo{background:linear-gradient(90deg,rgba(253,246,234,.95) 0%,rgba(253,246,234,.6) 34%,rgba(253,246,234,0) 60%)}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="fondo " style="background:linear-gradient(90deg,rgba(253,243,228,.95),rgba(253,243,228,.2)),linear-gradient(160deg,#F7D9AE,#CFE0EE)"><span>Amanecer</span></div></div></div></article><article class="item" data-cat="C" data-q="c5 terminal oscuro páginas de palabras clave o datos en vivo: ambiente de pantalla financiera. azul casi negro, texto claro, acentos dorado y verde, tipografía monoespaciada." id="C5"><header><span class="cod">C5</span><div><h3>Terminal oscuro</h3><div class="tags"><span class="tag tF">Financial Markets</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Páginas de palabras clave o datos en vivo: ambiente de pantalla financiera.</p><p><b>La clave.</b> Azul casi negro, texto claro, acentos dorado y verde, tipografía monoespaciada.</p><details class="codigo"><summary>Ver el código</summary><pre><code>body.terminal{background:#06132A;color:#DDE6F3}
+.terminal .mono{color:#D98E04}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="fondo osc" style="background:#06132A;color:#7FE3C9;font-family:'JetBrains Mono'"><span>● LIVE · TERMINAL</span></div></div></div></article><article class="item" data-cat="C" data-q="c6 bloque profundo con círculo destacar la idea clave o el cierre: un bloque oscuro con un círculo decorativo en la esquina. degradado de azul profundo y un círculo semitransparente que se sale del borde." id="C6"><header><span class="cod">C6</span><div><h3>Bloque profundo con círculo</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Destacar la idea clave o el cierre: un bloque oscuro con un círculo decorativo en la esquina.</p><p><b>La clave.</b> Degradado de azul profundo y un círculo semitransparente que se sale del borde.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.why{position:relative;overflow:hidden;background:linear-gradient(120deg,#010D26,#023373);color:#fff;border-radius:16px}
+.why::after{content:&#x27;&#x27;;position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="why-d"><p class="mono" style="color:#D98E04">Why it matters</p><p>Las crisis viajan por los balances conectados.</p></div></div></div></article></section><section class="cat" id="cat-D" data-cat="D"><div class="cat-h"><span class="cat-l">D</span><div><h2>Forma, profundidad y ritmo</h2><p>Esquinas, sombras, bordes y espacio.</p></div><span class="cat-n">5</span></div><article class="item" data-cat="D" data-q="d1 esquinas suavidad sin infantilizar. radios consistentes: 10 px controles, 14–16 px tarjetas, 20–24 px bloques grandes, 99 px píldoras." id="D1"><header><span class="cod">D1</span><div><h3>Esquinas</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Suavidad sin infantilizar.</p><p><b>La clave.</b> Radios consistentes: 10 px controles, 14–16 px tarjetas, 20–24 px bloques grandes, 99 px píldoras.</p><details class="codigo"><summary>Ver el código</summary><pre><code>--r-control:10px; --r-card:16px; --r-block:24px; --r-pill:99px;</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="radios"><div style="border-radius:10px">10px</div><div style="border-radius:16px">16px</div><div style="border-radius:24px">24px</div><div style="border-radius:99px">99px</div></div></div></div></article><article class="item" data-cat="D" data-q="d2 sombras en tres niveles profundidad sutil: lo que se puede tocar «flota» un poco más. sombras largas y muy difusas, con color azulado, nunca negras." id="D2"><header><span class="cod">D2</span><div><h3>Sombras en tres niveles</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Profundidad sutil: lo que se puede tocar «flota» un poco más.</p><p><b>La clave.</b> Sombras largas y muy difusas, con color azulado, nunca negras.</p><details class="codigo"><summary>Ver el código</summary><pre><code>--sh-1:0 2px 8px rgba(7,26,61,.05);
+--sh-2:0 26px 50px -38px rgba(10,29,61,.55);
+--sh-3:0 30px 70px -20px rgba(10,29,61,.45);</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="sombras"><div style="box-shadow:0 2px 8px rgba(7,26,61,.05)">Reposo</div><div style="box-shadow:0 18px 40px -30px rgba(10,29,61,.55)">Tarjeta</div><div style="box-shadow:0 30px 70px -20px rgba(10,29,61,.45)">Flotante</div></div></div></div></article><article class="item" data-cat="D" data-q="d3 borde punteado de actividad reconocer de un vistazo dónde hay algo que hacer. borde punteado dorado y fondo crema: es la «marca» visual de toda instrucción." id="D3"><header><span class="cod">D3</span><div><h3>Borde punteado de actividad</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Reconocer de un vistazo dónde hay algo que hacer.</p><p><b>La clave.</b> Borde punteado dorado y fondo crema: es la «marca» visual de toda instrucción.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.hint{border:2px dashed rgba(240,164,35,.32);background:#FFFBF2;border-radius:12px;padding:12px 16px}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="hint"><i>👆</i><span><b>Gira las tarjetas.</b> Toca cada una para descubrir el concepto.</span></div></div></div></article><article class="item" data-cat="D" data-q="d4 borde superior de color clasificar tarjetas por tipo sin etiquetas: advertencias en rojo, pilares en azul y oro. una franja de 4–5 px arriba de la tarjeta." id="D4"><header><span class="cod">D4</span><div><h3>Borde superior de color</h3><div class="tags"><span class="tag tF">Financial Markets</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Clasificar tarjetas por tipo sin etiquetas: advertencias en rojo, pilares en azul y oro.</p><p><b>La clave.</b> Una franja de 4–5 px arriba de la tarjeta.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.card.warning{border-top:4px solid var(--down)}
+.pilar{border-top:5px solid var(--navy1)}
+.pilar:nth-child(even){border-top-color:var(--gold)}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="bsup"><div style="border-top-color:#C9453F"><span class="mono" style="color:#C9453F">Warning 1</span><b>Sube la incertidumbre</b></div><div style="border-top-color:#023373"><b>Protección del inversor</b></div><div style="border-top-color:#D98E04"><b>Integridad del mercado</b></div></div></div></div></article><article class="item" data-cat="D" data-q="d5 ritmo y espaciado que la página respire y se lea sin cansancio. columna de 1040 px como máximo, 72–90 px entre secciones y 14–22 px entre elementos." id="D5"><header><span class="cod">D5</span><div><h3>Ritmo y espaciado</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Que la página respire y se lea sin cansancio.</p><p><b>La clave.</b> Columna de 1040 px como máximo, 72–90 px entre secciones y 14–22 px entre elementos.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+section{padding:72px 0}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="ritmo"><div>sección</div><span>72–90 px</span><div>sección</div></div></div></div></article></section><section class="cat" id="cat-E" data-cat="E"><div class="cat-h"><span class="cat-l">E</span><div><h2>Íconos e ilustración</h2><p>Imágenes propias que hacen memorable el tema.</p></div><span class="cat-n">4</span></div><article class="item" data-cat="E" data-q="e1 emoji en contenedor íconos rápidos y amables para tarjetas de actores o pilares. el emoji va dentro de un círculo o cuadro de color oscuro o suave, nunca suelto." id="E1"><header><span class="cod">E1</span><div><h3>Emoji en contenedor</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Íconos rápidos y amables para tarjetas de actores o pilares.</p><p><b>La clave.</b> El emoji va dentro de un círculo o cuadro de color oscuro o suave, nunca suelto.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.ic{width:40px;height:40px;border-radius:50%;background:var(--navy1);display:grid;place-items:center}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="emo"><span>🏠</span><span>🏭</span><span>🏛</span><span>️</span><span>📊</span><span>🌱</span></div></div></div></article><article class="item" data-cat="E" data-q="e2 íconos lineales íconos limpios y coherentes para funciones y botones. trazo de 1,8 px, color de acento, en contenedor con fondo claro." id="E2"><header><span class="cod">E2</span><div><h3>Íconos lineales</h3><div class="tags"><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Íconos limpios y coherentes para funciones y botones.</p><p><b>La clave.</b> Trazo de 1,8 px, color de acento, en contenedor con fondo claro.</p><details class="codigo"><summary>Ver el código</summary><pre><code>svg{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="emo lin"><span><svg viewBox="0 0 24 24" fill="none" stroke="#2B6CC4" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#2B6CC4" stroke-width="1.8" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#2B6CC4" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#2B6CC4" stroke-width="1.8" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span></div></div></div></article><article class="item" data-cat="E" data-q="e3 ilustración de escena dar vida a la portada o a una actividad con una escena propia del tema (un valle, un puerto, un mar). escenas en svg dibujadas con formas simples, con la misma paleta de la página." id="E3"><header><span class="cod">E3</span><div><h3>Ilustración de escena</h3><div class="tags"><span class="tag tI">IA Docente · AI Academy</span><span class="tag tP">Prototipo propio</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Dar vida a la portada o a una actividad con una escena propia del tema (un valle, un puerto, un mar).</p><p><b>La clave.</b> Escenas en SVG dibujadas con formas simples, con la misma paleta de la página.</p><details class="codigo"><summary>Ver el código</summary><pre><code>&lt;!-- Escena con capas: cielo, sol, colinas y un edificio. Cada capa es una forma simple. --&gt;</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><svg viewBox="0 0 300 120" class="ilus"><rect width="300" height="120" fill="#F7E3C6"/><circle cx="230" cy="50" r="24" fill="#FFE2A0"/><path d="M0 80 C60 60 120 76 180 66 S260 58 300 64 V120 H0Z" fill="#A6CFA2"/><path d="M0 98 C80 86 160 96 300 88 V120 H0Z" fill="#4E9A6C"/><rect x="190" y="60" width="44" height="26" fill="#F4F1EA"/><path d="M186 62 L212 46 L238 62Z" fill="#9B4B2E"/></svg></div></div></article><article class="item" data-cat="E" data-q="e4 mini gráficos señales rápidas dentro de una tarjeta (un dato que sube o cae). una línea simple, sin ejes, en rojo o verde según la tendencia." id="E4"><header><span class="cod">E4</span><div><h3>Mini gráficos</h3><div class="tags"><span class="tag tF">Financial Markets</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Señales rápidas dentro de una tarjeta (un dato que sube o cae).</p><p><b>La clave.</b> Una línea simple, sin ejes, en rojo o verde según la tendencia.</p><details class="codigo"><summary>Ver el código</summary><pre><code>&lt;polyline points=&quot;0,25 30,22 60,18 90,12 120,6&quot; fill=&quot;none&quot; stroke=&quot;#C9453F&quot; stroke-width=&quot;2&quot;/&gt;</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="sparks"><div><span class="mono" style="color:#C9453F">Señal 1</span><b>Sube el riesgo</b><svg viewBox="0 0 120 30"><polyline points="0,25 30,22 60,18 90,12 120,6" fill="none" stroke="#C9453F" stroke-width="2"/></svg></div><div><span class="mono" style="color:#C9453F">Señal 2</span><b>Cae la liquidez</b><svg viewBox="0 0 120 30"><polyline points="0,6 30,10 60,14 90,20 120,26" fill="none" stroke="#C9453F" stroke-width="2"/></svg></div></div></div></div></article></section><section class="cat" id="cat-F" data-cat="F"><div class="cat-h"><span class="cat-l">F</span><div><h2>Botones y controles</h2><p>Cómo se ve todo lo que se puede tocar.</p></div><span class="cat-n">5</span></div><article class="item" data-cat="F" data-q="f1 botón principal con sombra sólida la acción más importante de la pantalla (empezar, siguiente paso). oro de fondo, texto marino y una sombra sólida debajo que «se hunde» al presionar." id="F1"><header><span class="cod">F1</span><div><h3>Botón principal con sombra sólida</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span><span class="tag tP">Prototipo propio</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> La acción más importante de la pantalla (Empezar, Siguiente paso).</p><p><b>La clave.</b> Oro de fondo, texto marino y una sombra sólida debajo que «se hunde» al presionar.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.btn{background:#EAAA00;color:#0A1D3D;border-radius:12px;padding:15px 26px;font-weight:800;box-shadow:0 6px 0 #B07F00}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #B07F00}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><button class="b-prin">Empezar el tema ↓</button></div></div></article><article class="item" data-cat="F" data-q="f2 botones secundarios acciones de apoyo: reiniciar, reproducir, copiar. marino sólido para lo importante; blanco con borde fino para lo secundario." id="F2"><header><span class="cod">F2</span><div><h3>Botones secundarios</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Acciones de apoyo: Reiniciar, Reproducir, Copiar.</p><p><b>La clave.</b> Marino sólido para lo importante; blanco con borde fino para lo secundario.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.btn-n{background:#0A1D3D;color:#fff;border-radius:11px}
+.btn-l{background:#fff;border:1px solid rgba(10,29,61,.18);color:#0A1D3D;border-radius:11px}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="fila" style="justify-content:center"><button class="btn-n">Comprobar</button><button class="btn-l">↺ Reiniciar</button><button class="btn-l">▶ Reproducir</button></div></div></div></article><article class="item" data-cat="F" data-q="f3 control segmentado cambiar entre dos o tres estados (normal / estrés, débil / fuerte). fondo claro común y la opción activa en marino." id="F3"><header><span class="cod">F3</span><div><h3>Control segmentado</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span><span class="tag tP">Prototipo propio</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Cambiar entre dos o tres estados (normal / estrés, débil / fuerte).</p><p><b>La clave.</b> Fondo claro común y la opción activa en marino.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.seg{display:inline-flex;background:rgba(43,108,196,.08);border-radius:12px;padding:4px}
+.seg button.on{background:#0A1D3D;color:#fff;border-radius:9px}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="seg"><button class="on">Condiciones normales</button><button>Sube el riesgo</button></div></div></div></article><article class="item" data-cat="F" data-q="f4 etiquetas y píldoras palabras clave, temas o categorías al inicio de la página. píldoras pequeñas, en color suave y con borde fino." id="F4"><header><span class="cod">F4</span><div><h3>Etiquetas y píldoras</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Palabras clave, temas o categorías al inicio de la página.</p><p><b>La clave.</b> Píldoras pequeñas, en color suave y con borde fino.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.pill{font-weight:600;font-size:12.5px;color:#023373;background:#EEF2F8;border:1px solid #D9E0EC;padding:5px 12px;border-radius:99px}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="chips" style="justify-content:center"><span class="pill">Market functions</span><span class="pill">Liquidity</span><span class="pill">Regulation</span></div></div></div></article><article class="item" data-cat="F" data-q="f5 número de sección marcar el orden de las secciones con personalidad. financial markets: número gigante solo con contorno dorado. ai academy: número en un círculo con una etiqueta debajo." id="F5"><header><span class="cod">F5</span><div><h3>Número de sección</h3><div class="tags"><span class="tag tF">Financial Markets</span><span class="tag tI">IA Docente · AI Academy</span></div></div></header><div class="item-g"><div class="item-t"><p><b>Para qué sirve.</b> Marcar el orden de las secciones con personalidad.</p><p><b>La clave.</b> Financial Markets: número gigante solo con contorno dorado. AI Academy: número en un círculo con una etiqueta debajo.</p><details class="codigo"><summary>Ver el código</summary><pre><code>.sec-num{font-size:92px;font-weight:800;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.sh-n{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--navy)}</code></pre><button class="btn-l btn-copiar">Copiar código</button></details></div><div class="demo"><div class="nums"><span class="n-out">01</span><span class="n-cir">02<i>MOTOR</i></span></div></div></div></article></section><section class="receta"><p class="mono">Para arrancar una plantilla</p><h2>El sistema mínimo</h2><div class="receta-g"><div><b>Color</b>A3 Paleta UIDE + A4 Colores con significado + A5 Fondos alternados.</div><div><b>Letra</b>B2 (o B1) + B3 Título en dos tonos + B4 Rótulo superior.</div><div><b>Fondos</b>C4 en la portada, C2 en las secciones de análisis, C6 para las ideas clave.</div><div><b>Forma</b>D1 Esquinas, D2 Sombras, D3 Borde punteado de actividad.</div><div><b>Imagen</b>E3 Una escena propia del tema en la portada y E1 o E2 en tarjetas.</div><div><b>Controles</b>F1 para la acción principal, F3 para estados, F5 para numerar secciones.</div></div></section></main>
+<footer>Ejemplos construidos con el Tema 1 de Responsabilidad Social Corporativa. Referencias: Financial Markets (Westfield, lecciones 1–6) e IA Generativa para la Práctica Docente (Westfield AI Academy).</footer>
+<div class="toasts" id="toasts" aria-live="polite"></div><canvas id="confeti"></canvas>
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = el => JSON.parse(el);
+let XP = 0; const premios = new Set();
+const toast = (ico, t, d) => { const el = document.createElement("div"); el.className = "toast"; el.innerHTML = `<i>${ico}</i><span><b>${t}</b>${d ? " · " + d : ""}</span>`;
+  $("#toasts").append(el); setTimeout(() => el.style.opacity = "0", 2600); setTimeout(() => el.remove(), 3000); };
+const ganar = (k, n, d) => { if (premios.has(k)) return; premios.add(k); XP += n; $("#mi-xp").textContent = XP; toast("⭐", `+${n} XP`, d); };
+const cv = $("#confeti"), cx = cv.getContext("2d"); let pz = [], an = null; const COL = ["#EAAA00", "#0A1D3D", "#00A885", "#2B6CC4", "#910048"];
+const confeti = n => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; cv.width = innerWidth; cv.height = innerHeight;
+  for (let i = 0; i < n; i++) pz.push({ x: innerWidth / 2 + (Math.random() - .5) * 240, y: innerHeight * .4, vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4, r: Math.random() * 6 + 4, c: COL[i % 5], a: Math.random() * 6, va: (Math.random() - .5) * .3, v: 150 });
+  if (!an) an = requestAnimationFrame(tick); };
+function tick() { cx.clearRect(0, 0, cv.width, cv.height); pz.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += p.va; p.v--; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 3, p.r, p.r / 1.6); cx.restore(); });
+  pz = pz.filter(p => p.v > 0 && p.y < cv.height + 20); an = pz.length ? requestAnimationFrame(tick) : (cx.clearRect(0, 0, cv.width, cv.height), null); }
+const seg = (cont, cb) => $$("button", cont).forEach(b => b.addEventListener("click", () => { $$("button", cont).forEach(x => x.classList.toggle("on", x === b)); cb(b); }));
+
+/* filtros y búsqueda */
+const filtrar = () => { const q = $("#buscar").value.trim().toLowerCase(), f = $("#filtros .on").dataset.f;
+  $$(".item").forEach(it => it.classList.toggle("oculto", !((f === "*" || it.dataset.cat === f) && (!q || it.dataset.q.includes(q)))));
+  $$(".cat").forEach(c => c.classList.toggle("oculto", !$$(".item:not(.oculto)", c).length)); };
+seg($("#filtros"), filtrar); $("#buscar").addEventListener("input", filtrar);
+
+/* A */
+$$("[data-rumbo] button").forEach(b => b.addEventListener("click", () => { const r = b.parentElement; $$("button", r).forEach(x => { if (x.classList.contains("act")) x.classList.add("ok"); x.classList.remove("act"); }); b.classList.add("act"); }));
+$$("[data-lectura]").forEach(box => box.addEventListener("scroll", () => { $(".lectura-barra", box).style.width = (box.scrollTop / (box.scrollHeight - box.clientHeight) * 100) + "%"; }));
+$$("[data-toast]").forEach(b => b.addEventListener("click", () => { const [i, t, d] = b.dataset.toast.split("|"); toast(i, t, d); }));
+$$("[data-indice]").forEach(c => { const tx = P($(".panel-demo", c).dataset.txt); seg($(".chips", c), b => { $(".panel-demo", c).textContent = tx[+b.dataset.i]; b.classList.add("visto"); }); });
+
+/* B */
+$$("[data-xpdemo]").forEach(d => { let x = 0; const N = [[0, "Practicante"], [40, "Analista"], [90, "Consultor"]];
+  $$("[data-mas]", d).forEach(b => b.addEventListener("click", () => { const antes = N.filter(n => x >= n[0]).pop()[1]; x += +b.dataset.mas; const n = N.filter(n => x >= n[0]).pop(), i = N.indexOf(n), sig = N[i + 1];
+    $("[data-n]", d).textContent = x; $("[data-niv]", d).textContent = n[1]; $("[data-b]", d).style.width = sig ? ((x - n[0]) / (sig[0] - n[0]) * 100) + "%" : "100%";
+    toast("⭐", `+${b.dataset.mas} XP`, ""); if (n[1] !== antes) { toast("🎖️", `¡Subiste a ${n[1]}!`, ""); confeti(90); } })); });
+$$("[data-sellos] .sello").forEach(s => s.addEventListener("click", () => { if (s.classList.contains("ok")) return; s.classList.add("ok"); toast($("i", s).textContent, "Sello estampado", s.textContent.trim().slice(2)); confeti(50); }));
+$$("[data-confeti]").forEach(b => b.addEventListener("click", () => confeti(160)));
+const PISTAS = [["Pista de la balanza", "La pregunta clave es si el recurso afectado puede realmente sustituirse."], ["Pista del juego", "Pregúntate si la carta habla de una causa externa o de los efectos del negocio."], ["Pista de la lupa", "Una palabra no prueba nada: busca qué práctica debería respaldarla."]];
+$$("[data-copi]").forEach((b, k) => { let i = 0; b.addEventListener("click", () => { i = (i + 1) % PISTAS.length; const d = b.parentElement; $("[data-ct]", d).textContent = PISTAS[i][0]; $("[data-cd]", d).textContent = PISTAS[i][1]; }); });
+const anillo = (r, n, t) => { const C = 2 * Math.PI * 60, fg = $(".fg", r); fg.style.strokeDasharray = C; fg.style.strokeDashoffset = C * (1 - n / t); $("b", r).textContent = n; };
+$$("[data-anillo]").forEach(d => { let n = 0; const r = $(".ring", d); anillo(r, 0, 5); $$("[data-ac]", d).forEach(b => b.addEventListener("click", () => { n = +b.dataset.ac ? Math.min(5, n + 1) : 0; anillo(r, n, 5); if (n === 5) confeti(80); })); });
+$$("[data-contador]").forEach(d => $$(".chips button", d).forEach(b => b.addEventListener("click", () => { b.classList.add("visto"); $("[data-c]", d).textContent = $$(".visto", d).length; if ($$(".visto", d).length === 4) ganar("contador", 5, "todo explorado"); })));
+$$("[data-trofeo]").forEach(b => b.addEventListener("click", () => { b.nextElementSibling.classList.add("on"); confeti(220); }));
+$$("[data-brujula]").forEach(d => { const Q = [["¿Has usado indicadores de sostenibilidad?", [["Nunca", -1], ["Alguna vez", 0], ["Con frecuencia", 1]]], ["¿Tu empresa publica un informe?", [["No", -1], ["En preparación", 0], ["Sí", 1]]], ["¿Conoces la ISO 26000?", [["No", -1], ["De oídas", 0], ["Sí, la he aplicado", 1]]]];
+  let i = 0, s = 0; const pintar = () => { if (i >= Q.length) { $("[data-bt]", d).textContent = "¡Listo!"; $("[data-bo]", d).innerHTML = ""; $("[data-bn]", d).textContent = "Completado";
+      $("[data-br]", d).textContent = s < 0 ? "Itinerario de primeros pasos." : s > 0 ? "Itinerario de profundización." : "Itinerario intermedio."; ganar("brujula", 10, "rumbo trazado"); return; }
+    $("[data-bn]", d).textContent = `Pregunta ${i + 1} de ${Q.length}`; $("[data-bt]", d).textContent = Q[i][0];
+    $("[data-bo]", d).innerHTML = Q[i][1].map((o, k) => `<button class="op" data-l="${"ABC"[k]}" data-v="${o[1]}">${o[0]}</button>`).join("");
+    $$(".op", d).forEach(b => b.addEventListener("click", () => { s += +b.dataset.v; $(".aguja", d).style.transform = `rotate(${Math.max(-80, Math.min(80, s * 27))}deg)`; i++; setTimeout(pintar, 350); })); };
+  pintar(); });
+
+/* C */
+$$(".flip").forEach(f => f.addEventListener("click", () => f.classList.toggle("on")));
+$$("[data-tabs]").forEach(d => { const T = P(d.dataset.tabs), l = $(".tabs-l", d);
+  l.innerHTML = T.map((t, i) => `<button data-i="${i}"${i ? "" : ' class="on"'}><span class="mono" style="color:inherit">0${i + 1}</span> ${t[0]}</button>`).join("");
+  const ver = i => { $("[data-tk]", d).textContent = `Familia ${i + 1} de ${T.length}`; $("[data-tt]", d).textContent = T[i][0]; $("[data-td]", d).textContent = T[i][1]; };
+  seg(l, b => ver(+b.dataset.i)); ver(0); });
+$$("[data-hs]").forEach(d => { const T = P(d.dataset.hs); $$(".hs", d).forEach(h => h.addEventListener("click", () => { h.classList.add("visto"); $(".panel-demo", d).textContent = T[+h.dataset.i];
+  if ($$(".hs.visto", d).length === T.length) ganar("hs", 5, "escena explorada"); })); });
+$$("[data-radar]").forEach(d => { const T = P(d.dataset.radar), out = d.nextElementSibling;
+  T.forEach((t, i) => { const a = i / T.length * 2 * Math.PI - Math.PI / 2, b = document.createElement("button"); b.textContent = i + 1; b.style.left = (50 + 40 * Math.cos(a)) + "%"; b.style.top = (50 + 40 * Math.sin(a)) + "%";
+    b.addEventListener("click", () => { b.classList.add("visto"); out.textContent = `${i + 1} · ${t}: una de las dimensiones que rodean a la RSC.`; }); d.append(b); }); });
+$$("[data-tl]").forEach(d => { const T = P(d.dataset.tl); $$(".hito", d).forEach(h => h.addEventListener("click", () => { $$(".hito", d).forEach(x => x.classList.toggle("on", x === h)); $(".tl-d", d).textContent = T[+h.dataset.i]; })); });
+$$("[data-era]").forEach(d => { const T = P(d.dataset.era), r = $("input", d); const ver = () => { const t = T[+r.value]; $("[data-ek]", d).textContent = t[0]; $("[data-et]", d).textContent = t[1]; $("[data-ed]", d).textContent = t[2]; };
+  r.addEventListener("input", ver); ver(); });
+$$("[data-rosa]").forEach(d => { const T = P(d.dataset.rosa), out = d.nextElementSibling; $$("button", d).forEach((b, i) => b.addEventListener("click", () => {
+  $$("button", d).forEach(x => x.classList.toggle("on", x === b)); $(".rosa-ag", d).style.transform = `rotate(${i * 90}deg)`; out.innerHTML = `<b>${T[i][0]}.</b> ${T[i][1]}`; })); });
+$$(".rollo").forEach(r => r.addEventListener("click", () => r.classList.toggle("on")));
+$$("[data-estante]").forEach(d => { const out = d.nextElementSibling; $$(".tomo", d).forEach(t => t.addEventListener("click", () => {
+  if (t.classList.contains("abierto")) { t.classList.add("oro"); t.classList.remove("abierto"); out.textContent = `«${t.textContent}» marcado como completo: el tomo se dora.`;
+    if ($$(".tomo.oro", d).length === 4) ganar("estante", 5, "estantería completa"); }
+  else { $$(".tomo", d).forEach(x => x.classList.remove("abierto")); t.classList.add("abierto"); out.textContent = `Abriste «${t.textContent}». Tócalo otra vez para marcarlo como completo.`; } })); });
+const contar = el => { const n = +el.dataset.cuenta, t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { contar(e.target); io.unobserve(e.target); } })); $$("[data-cuenta]").forEach(el => io.observe(el));
+$$("[data-recontar]").forEach(b => b.addEventListener("click", () => $$("[data-cuenta]", b.parentElement).forEach(contar)));
+
+/* D */
+$$(".par").forEach(par => seg($(".seg", par), b => { const p = $(".par-txt p:last-child", par); p.textContent = b.dataset.d; $(".par-txt .mono", par).textContent = b.textContent; }));
+$$("[data-esc]").forEach(d => { const L = ["Normal: el margen es estrecho y hay mucho volumen cerca del precio.", "Con estrés: el margen se amplía y el volumen disponible cae."];
+  seg($(".seg", d), b => { d.classList.toggle("estres", b.dataset.s === "1"); $("[data-ed2]", d).textContent = L[+b.dataset.s]; }); });
+$$("[data-balseg]").forEach(s => { const c = s.parentElement, V = { debil: "Débil: la compensación podría bastar si se mantiene el valor total.", fuerte: "Fuerte: el centro no reemplaza las funciones del bosque." };
+  seg(s, b => { $("[data-bal]", c).classList.toggle("fuerte", b.dataset.l === "fuerte"); $("[data-balv]", c).textContent = V[b.dataset.l]; }); });
+$$("[data-venn]").forEach(d => $("[data-vb]", d).addEventListener("click", () => { d.classList.toggle("on"); $("[data-vt]", d).textContent = d.classList.contains("on") ? "No siempre: algo puede ser legal y aun así no ser ético. Ahí debes prestar atención." : "Muchas veces coinciden…"; }));
+$$("[data-ad]").forEach(d => $("[data-capas]", d).addEventListener("click", () => d.classList.toggle("on")));
+$$("[data-pir]").forEach(d => { const T = P(d.dataset.pir); $$(".niv", d).forEach(g => g.addEventListener("click", () => { $$(".niv", d).forEach(x => x.classList.remove("on")); g.classList.add("on", "visto");
+  $("[data-pt]", d).textContent = T[+g.dataset.n][0]; $("[data-pd]", d).textContent = T[+g.dataset.n][1]; })); });
+$$("[data-dial]").forEach(d => { const T = P(d.dataset.dial), r = $("input", d); const ver = () => { const v = +r.value; $("[data-dt]", d).textContent = T[v < 34 ? 0 : v > 66 ? 2 : 1]; }; r.addEventListener("input", ver); ver(); });
+
+/* E */
+$$("[data-loop]").forEach(d => { const S = P(d.dataset.loop), an_ = $(".anillo", d), R = 78, c = 95; let i = -1, play = null;
+  S.forEach((s, k) => { const a = k / S.length * 2 * Math.PI - Math.PI / 2, n = document.createElement("span"); n.className = "nodo"; n.textContent = k + 1; n.style.left = (c + R * Math.cos(a)) + "px"; n.style.top = (c + R * Math.sin(a)) + "px"; n.style.width = n.style.height = "40px"; n.style.margin = "-20px 0 0 -20px"; an_.append(n); });
+  const ns = $$(".nodo", d); const ver = k => { i = k; ns.forEach((n, j) => { n.classList.toggle("on", j === k); if (j <= k) n.classList.add("visto"); });
+    $("[data-lk]", d).textContent = `Paso ${k + 1} de ${S.length}`; $("[data-lt]", d).textContent = S[k][0]; $("[data-ld]", d).textContent = S[k][1]; $("[data-lc]", d).innerHTML = `${S[k][0]}<small>paso ${k + 1}</small>`; };
+  $("[data-ln]", d).addEventListener("click", () => { clearInterval(play); ver((i + 1) % S.length); });
+  $("[data-lp]", d).addEventListener("click", () => { clearInterval(play); ver((i + 1) % S.length); play = setInterval(() => ver((i + 1) % S.length), 1600); });
+  $("[data-lr]", d).addEventListener("click", () => { clearInterval(play); i = -1; ns.forEach(n => n.classList.remove("on", "visto")); $("[data-lc]", d).innerHTML = "Ciclo<small>4 pasos</small>"; }); });
+$$("[data-cadena]").forEach(d => { let i = 0; const L = $$("li", d); $("[data-cn]", d).addEventListener("click", () => { if (i < L.length) L[i++].classList.add("on"); });
+  $("[data-cr]", d).addEventListener("click", () => { i = 0; L.forEach(l => l.classList.remove("on")); }); });
+$$("[data-red]").forEach(d => { const N = $$(".nd", d); $("[data-shock]", d).addEventListener("click", () => { N.forEach(n => n.classList.remove("golpe"));
+  N.forEach(n => setTimeout(() => n.classList.add("golpe"), +n.dataset.o * 550)); setTimeout(() => toast("⚡", "El golpe llegó a toda la cadena", "de la finca a la marca"), 1900); });
+  $("[data-shr]", d).addEventListener("click", () => N.forEach(n => n.classList.remove("golpe"))); });
+$$("[data-medidor]").forEach(d => { const cs = $$("input", d); cs.forEach(c => c.addEventListener("change", () => { const v = 100 - cs.filter(x => x.checked).length * 28, g = $("[data-g]", d);
+  g.style.height = v + "%"; g.style.background = v < 50 ? "linear-gradient(0deg,#C0392B,#F5B3AE)" : "linear-gradient(0deg,#1F9D6A,#7FE3C9)"; $("[data-gv]", d).textContent = v + " %"; })); });
+$$("[data-tok]").forEach(d => { const S = P(d.dataset.tok); let i = 1; const pintar = () => { $("[data-tf]", d).textContent = S.slice(0, i).map(s => s[0]).join(" ") + (i < S.length ? " …" : ".");
+  const op = i < S.length ? S[i - 1][1] : []; $("[data-tb]", d).innerHTML = op.map((o, k) => `<div class="tok-b"><span>${k ? o[0] : "<b>" + o[0] + "</b>"}</span><i><em style="width:${o[1]}%"></em></i><span>${o[1]} %</span></div>`).join("") || '<p class="nota-demo">Frase completa: el modelo eligió siempre la opción más probable.</p>'; };
+  $("[data-tn]", d).addEventListener("click", () => { if (i < S.length) { i++; pintar(); } }); $("[data-tr]", d).addEventListener("click", () => { i = 1; pintar(); }); pintar(); });
+$$("[data-calc]").forEach(d => { const rs = $$("input", d); const calc = () => { rs.forEach(r => $("b", r.parentElement).textContent = r.value); $("[data-cr]", d).textContent = Math.round(rs.reduce((s, r) => s + +r.value, 0) / rs.length); };
+  rs.forEach(r => r.addEventListener("input", calc)); calc(); });
+
+/* F */
+const L3 = "ABCDE";
+$$(".mcq").forEach(q => { const fb = $(".fb", q), ok = +q.dataset.correct; $$(".op", q).forEach((op, i) => { op.dataset.l = L3[i]; op.addEventListener("click", () => { if (q.classList.contains("resuelta")) return;
+  if (+op.dataset.i === ok) { op.classList.add("ok"); q.classList.add("resuelta"); fb.className = "fb ok"; fb.textContent = q.dataset.okt; ganar(q.id, 10, "respuesta correcta"); }
+  else { op.classList.remove("ko"); void op.offsetWidth; op.classList.add("ko"); fb.className = "fb ko"; fb.textContent = q.dataset.kot; } }); }); });
+$$("[data-sort]").forEach(d => { let sel = null; const band = $(".bandeja", d); const mover = (f, z) => { z.append(f); f.classList.remove("sel", "ok", "ko"); sel = null; };
+  $$(".ficha", d).forEach(f => { f.addEventListener("click", () => { $$(".ficha", d).forEach(x => x !== f && x.classList.remove("sel")); sel = f.classList.toggle("sel") ? f : null; }); f.addEventListener("dragstart", e => { sel = f; e.dataTransfer.setData("text/plain", ""); }); });
+  $$(".zona", d).forEach(z => { const zi = $(".zona-in", z); z.addEventListener("click", e => { if (sel && !e.target.closest(".ficha")) mover(sel, zi); });
+    z.addEventListener("dragover", e => { e.preventDefault(); z.classList.add("sobre"); }); z.addEventListener("dragleave", () => z.classList.remove("sobre")); z.addEventListener("drop", e => { e.preventDefault(); z.classList.remove("sobre"); if (sel) mover(sel, zi); }); });
+  $("[data-sc]", d).addEventListener("click", () => { const fb = $("[data-sf]", d); if ($$(".ficha", band).length) { fb.className = "fb ko"; fb.textContent = "Faltan tarjetas por ubicar."; return; }
+    let b = 0; $$(".zona", d).forEach(z => $$(".ficha", z).forEach(f => { const v = f.dataset.k === z.dataset.k; f.classList.toggle("ok", v); f.classList.toggle("ko", !v); b += v; }));
+    fb.className = "fb " + (b === 4 ? "ok" : "ko"); fb.textContent = b === 4 ? "¡Perfecto!" : `${b} de 4 bien ubicadas.`; if (b === 4) ganar("sort", 10, "clasificación perfecta"); }); });
+$$("[data-juego]").forEach(d => { const C = P(d.dataset.juego); let i = 0, ok = 0; const card = $(".cartac", d);
+  const pintar = () => { card.className = "cartac"; if (i >= C.length) { $("[data-jn]", d).textContent = "Resultado"; $("[data-jt]", d).textContent = `${ok} de ${C.length} correctas`; return; } $("[data-jn]", d).textContent = `Carta ${i + 1} de ${C.length}`; $("[data-jt]", d).textContent = C[i][0]; };
+  $$("[data-r]", d).forEach(b => b.addEventListener("click", () => { if (i >= C.length) { i = 0; ok = 0; pintar(); return; } const bien = b.dataset.r === C[i][1]; ok += bien; $("[data-jf]", d).textContent = (bien ? "✓ " : "✕ ") + C[i][2];
+    card.classList.add(b.dataset.r === "f" ? "izq" : "der"); i++; setTimeout(pintar, 400); if (i === C.length && ok === C.length) ganar("juego", 10, "juego perfecto"); })); pintar(); });
+$$("[data-adiv]").forEach(d => { const T = P(d.dataset.adiv); let i = 0; const pintar = () => { const t = T[i]; $("[data-ap]", d).textContent = t[0]; $("[data-af]", d).textContent = "";
+  $("[data-ao]", d).innerHTML = t[1].map((o, k) => `<button data-k="${k}">${o}</button>`).join(""); $$("[data-ao] button", d).forEach(b => b.addEventListener("click", () => {
+    const bien = +b.dataset.k === t[2]; b.classList.add(bien ? "ok" : "ko"); const fb = $("[data-af]", d); fb.className = "fb " + (bien ? "ok" : "ko"); fb.textContent = bien ? "¡Correcto!" : "Prueba otra opción."; })); };
+  $("[data-an]", d).addEventListener("click", () => { i = (i + 1) % T.length; pintar(); }); pintar(); });
+$$("[data-emp]").forEach(d => { let sel = null; const out = d.nextElementSibling; const [L, R] = $$(".emp-col", d);
+  $$("button", L).forEach(b => b.addEventListener("click", () => { $$("button", L).forEach(x => x.classList.remove("sel")); b.classList.add("sel"); sel = b; }));
+  $$("button", R).forEach(b => b.addEventListener("click", () => { if (!sel) { out.textContent = "Primero toca un término de la izquierda."; return; }
+    if (sel.dataset.k === b.dataset.k) { sel.classList.remove("sel"); sel.classList.add("ok"); b.classList.add("ok"); out.textContent = "¡Pareja correcta!"; sel = null; if ($$(".ok", L).length === 3) ganar("emp", 10, "todas las parejas"); }
+    else { b.classList.remove("ko"); void b.offsetWidth; b.classList.add("ko"); out.textContent = "No es su pareja. Prueba otra."; } })); });
+$$(".check button").forEach(b => b.addEventListener("click", () => { b.classList.add("ok"); }));
+$$("[data-lupa]").forEach(d => { const T = P(d.dataset.lupa), pie = d.nextElementSibling, out = pie.nextElementSibling;
+  $("[data-lb]", pie).addEventListener("click", () => { d.classList.add("lupa-on"); out.textContent = "Toca cada frase resaltada."; });
+  $$("mark", d).forEach(mk => mk.addEventListener("click", () => { if (!d.classList.contains("lupa-on")) return; mk.classList.add("visto"); out.textContent = T[+mk.dataset.i]; })); });
+$$("[data-marcador]").forEach(d => $("[data-mb]", d).addEventListener("click", () => { const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  let t = esc($("textarea", d).value); t = t.replace(/\b(19|20)\d{2}\b/g, m => `§2${m}§`).replace(/\d+([.,]\d+)?\s?%/g, m => `§1${m}§`).replace(/(?<![.¿¡]\s|^)\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)*)/g, m => `§3${m}§`);
+  $("[data-mo]", d).innerHTML = t.replace(/§(\d)(.*?)§/g, '<span class="c$1">$2</span>'); ganar("marcador", 5, "texto marcado"); }));
+
+/* G */
+$$("[data-nota]").forEach(d => { const ins = $$("input", d), n = d.parentElement.querySelector("[data-nn]"); ins.forEach(i => i.addEventListener("input", () => { const c = ins.filter(x => x.value.trim().length > 2).length; n.textContent = `${c}/${ins.length}`; if (c === ins.length) ganar("nota", 10, "nota completa"); })); });
+$$("[data-const]").forEach(d => { const ins = $$("input", d); const armar = () => { $("[data-co]", d).textContent = `Actúa como ${ins[0].value}. Tu tarea es ${ins[1].value}. Entrega el resultado como ${ins[2].value}.`; };
+  ins.forEach(i => i.addEventListener("input", armar)); armar(); $("[data-cc]", d).addEventListener("click", async () => { try { await navigator.clipboard.writeText($("[data-co]", d).textContent); toast("📋", "Copiado", ""); } catch (e) { toast("⚠️", "No se pudo copiar", ""); } }); });
+$$("[data-asis]").forEach(d => { const R = { "00": "Empieza por identificar tus impactos: usa la sección 04 y la debida diligencia.", "01": "Te piden evidencias sin tener mediciones: prioriza indicadores verificables en tu nota.", "10": "Ya mides: organiza tus datos con un marco como la ISO 26000.", "11": "Estás listo para un informe: alinea tus indicadores con los ODS y el enfoque ESG." }, v = ["", ""];
+  $$("[data-q]", d).forEach(s => seg(s, b => { v[+s.dataset.q] = b.dataset.v; if (v[0] && v[1]) $("[data-ar]", d).textContent = R[v[0] + v[1]]; })); });
+$$("[data-plan]").forEach(d => $$(".plan-g button", d).forEach(b => b.addEventListener("click", () => { b.classList.toggle("on"); const n = $$(".plan-g button.on", d).length; $("[data-pr]", d).textContent = n ? `${n} ${n === 1 ? "sesión" : "sesiones"} · ${n * 40} minutos por semana.` : "Elige tus huecos de 40 minutos."; })));
+$$(".refl-demo").forEach(t => { try { t.value = localStorage.getItem("cat-refl") || ""; } catch (e) {} t.addEventListener("input", () => { try { localStorage.setItem("cat-refl", t.value); } catch (e) {} t.nextElementSibling.textContent = "Guardado en este navegador."; }); });
+$$("[data-perfil]").forEach(d => { const T = P(d.dataset.perfil); seg($(".chips", d), b => $("[data-pp]", d).textContent = T[+b.dataset.i]); });
+
+/* H */
+$$("[data-mazo]").forEach(d => { const T = P(d.dataset.mazo), c = $(".carta", d); let i = 0; const ver = () => { c.classList.remove("on"); $("[data-mk]", d).textContent = `Idea ${i + 1} de ${T.length}`; $("[data-mt]", d).textContent = T[i][0]; $("[data-mb]", d).textContent = T[i][1]; $("[data-mn]", d).textContent = `${i + 1} / ${T.length}`; };
+  c.addEventListener("click", () => c.classList.add("on")); $("[data-mp]", d).addEventListener("click", () => { i = (i + T.length - 1) % T.length; ver(); }); $("[data-ms]", d).addEventListener("click", () => { i = (i + 1) % T.length; ver(); }); ver(); });
+$$("[data-quiz]").forEach(d => { const Q = P(d.dataset.quiz), qb = $("[data-qb]", d), r = $(".ring", d); let i = 0, res = [];
+  const pintar = () => { anillo(r, res.filter(Boolean).length, Q.length); if (i >= Q.length) { qb.innerHTML = `<div class="qz-res" style="padding:16px"><h4>${res.filter(Boolean).length} de ${Q.length}</h4><button class="btn-l" data-re>Repetir</button></div>`; $("[data-re]", qb).addEventListener("click", () => { i = 0; res = []; pintar(); }); return; }
+    const q = Q[i]; qb.innerHTML = `<p class="mcq-q" style="font-size:1rem">${i + 1}. ${q.q}</p><div class="ops">${q.o.map((o, k) => `<button class="op" data-l="${L3[k]}" data-i="${k}">${o}</button>`).join("")}</div><p class="fb"></p>`;
+    $$(".op", qb).forEach(op => op.addEventListener("click", () => { if (res[i] !== undefined) return; const ok = +op.dataset.i === q.c; res[i] = ok; op.classList.add(ok ? "ok" : "ko"); anillo(r, res.filter(Boolean).length, Q.length);
+      const fb = $(".fb", qb); fb.className = "fb " + (ok ? "ok" : "ko"); fb.textContent = (ok ? "Correcto. " : "No es esa. ") + q.e; setTimeout(() => { i++; pintar(); }, 1600); })); };
+  pintar(); });
+$$("[data-crit]").forEach(d => { const cs = $$("input", d); cs.forEach(c => c.addEventListener("change", () => { const n = cs.filter(x => x.checked).length; $("[data-cb]", d).style.width = (n / cs.length * 100) + "%"; $("[data-cn]", d).textContent = `${n} de ${cs.length} criterios`;
+  if (n === cs.length) { toast("🏅", "Sello del tema estampado", ""); confeti(80); } })); });
+})();
+
+(() => { document.querySelectorAll(".btn-copiar").forEach(b => b.addEventListener("click", async () => { const c = b.parentElement.querySelector("code").textContent;
+  try { await navigator.clipboard.writeText(c); b.textContent = "¡Copiado!"; } catch (e) { b.textContent = "Selecciona y copia a mano"; } setTimeout(() => b.textContent = "Copiar código", 1800); })); })();
+</script></body></html>
