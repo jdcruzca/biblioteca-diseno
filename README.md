@@ -1,9 +1,10 @@
 # Biblioteca de diseño · Cursos en HTML
 
-Seis catálogos interactivos (interacciones, animaciones, gamificación, sistema visual, componentes de maquetación y redacción) construidos a partir de las referencias de Westfield (Financial Markets y AI Academy).
+Seis catálogos interactivos y dos plantillas completas de subtema (nueva propuesta y estilo actual).
 
-- `index.html`: página de inicio de la biblioteca.
-- `Catalogo_*.html`: los seis catálogos.
-- `fuentes/`: tipografías (Playfair Display, Inter, IBM Plex Mono, Sora, Libre Caslon Text, JetBrains Mono, Source Serif 4).
+- `index.html`: inicio
+- `Catalogo_*.html`: los seis catálogos
+- `Plantilla_*.html`: plantillas de ejemplo (Subtema 2 de RSC)
+- `fuentes/`: tipografías
 
-Para publicarlo: Settings → Pages → Source: *Deploy from a branch* → rama `main`, carpeta `/ (root)`.
+Publicación: Settings → Pages → rama `main`, carpeta `/ (root)`.

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clase 1 · Subtema 2 · Principios y modelos de gobernanza organizacional</title>
+<style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/fuente-4ca9cbf24e.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/fuente-f856b20107.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:800;font-display:swap;src:url(fuentes/fuente-e9088b1129.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(fuentes/fuente-949be332db.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url(fuentes/fuente-0975fef0b1.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/fuente-ee13c26df2.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/fuente-07cb0201d9.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/fuente-3929f4b248.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/fuente-ca60bf2f08.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/fuente-cd29d44979.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/fuente-d4ae8e0ee0.woff2) format("woff2")}
+
+
+:root{
+  --navy:#0A1D3D; --atlas:#1B4F8F; --acento:#2B6CC4; --turq:#00A885; --oro:#EAAA00; --oro-txt:#9A6A00; --vino:#910048;
+  --marfil:#F8F8FD; --arena:#FBF6EC; --oro-12:rgba(234,170,0,.13); --oro-30:rgba(234,170,0,.34);
+  --turq-10:rgba(0,168,133,.10); --turq-22:rgba(0,168,133,.24); --ac-08:rgba(43,108,196,.08); --ac-18:rgba(43,108,196,.18);
+  --vino-08:rgba(145,0,72,.07); --ink:#0A1D3D; --muted:#46566F; --soft:#7D889A; --line:rgba(10,29,61,.10); --line2:rgba(10,29,61,.18);
+  --f-d:"Playfair Display", Georgia, serif; --f-b:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --f-m:"IBM Plex Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-b);color:var(--ink);background:var(--marfil);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.p,.lect p{font-size:1.02rem;line-height:1.82;color:var(--muted);margin-bottom:14px}
+.p b,.lect strong,.lect b{color:var(--ink)}
+.mono{font-family:var(--f-m);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
+section{padding:78px 0;scroll-margin-top:60px;position:relative}
+section.arena{background:var(--arena)}
+section.cuadricula{background-color:#F6F8FC;background-image:linear-gradient(rgba(27,79,143,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(27,79,143,.05) 1px,transparent 1px);background-size:36px 36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.fu{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.fu.vis{opacity:1;transform:none}
+
+/* ============ HERO: un valle al amanecer ============ */
+.hero{position:relative;min-height:640px;overflow:hidden;background:#F6DDBB}
+.hero-bg{position:absolute;inset:0;animation:kenburns 28s ease-in-out infinite alternate;transform-origin:70% 60%}
+.hero-bg svg{width:100%;height:100%;display:block}
+@keyframes kenburns{to{transform:scale(1.07)}}
+.hero-velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(253,246,234,.95) 0%,rgba(253,246,234,.78) 36%,rgba(253,246,234,0) 62%)}
+.hero .wrap{position:relative;z-index:2;display:flex;align-items:center;min-height:640px;padding-top:64px;padding-bottom:64px}
+.hero .wrap>div{max-width:580px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-m);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#8A5C00;background:rgba(255,255,255,.75);border:1px solid var(--oro-30);padding:8px 14px;border-radius:99px;backdrop-filter:blur(4px)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--oro);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{font-family:var(--f-d);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:22px 0 18px}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--acento)}
+.hero-sub{font-family:var(--f-d);font-style:italic;font-size:1.28rem;line-height:1.45;color:var(--navy);border-left:3px solid var(--oro);padding-left:16px;margin-bottom:26px}
+.hstats{display:inline-flex;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(6px);margin-bottom:28px}
+.hstats div{padding:12px 18px;border-right:1px solid var(--line)}
+.hstats div:last-child{border:0}
+.hstats b{display:block;font-family:var(--f-d);font-size:1.55rem;line-height:1.1}
+.hstats span{font-family:var(--f-m);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.btn-zarpar{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:12px;padding:15px 24px;font-weight:600;font-size:.95rem;box-shadow:0 14px 30px -12px rgba(10,29,61,.6);transition:transform .2s}
+.btn-zarpar:hover{transform:translateY(-2px)}
+
+/* ============ RUMBO: barra fija ============ */
+.rumbo{position:sticky;top:0;z-index:60;background:var(--navy);box-shadow:0 8px 24px -16px rgba(0,0,0,.6)}
+.rumbo-in{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:0 20px}
+.rumbo-k{font-family:var(--f-m);font-size:.6rem;letter-spacing:.2em;color:var(--oro);flex:none}
+.rumbo nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.rumbo nav::-webkit-scrollbar{display:none}
+.rumbo nav a{position:relative;flex:none;display:flex;align-items:center;gap:7px;padding:15px 11px;color:#AFC0DA;text-decoration:none;font-size:.78rem;font-weight:500;white-space:nowrap;transition:color .2s}
+.rumbo nav a b{font-family:var(--f-m);font-size:.62rem;color:#6F84A8;font-weight:500}
+.rumbo nav a:hover,.rumbo nav a.act{color:#fff}
+.rumbo nav a.act::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;background:var(--oro);border-radius:3px 3px 0 0}
+.rumbo nav a.ok b{color:var(--turq)}
+.rumbo nav a.ok b::before{content:"✓ "}
+.rumbo-xp{flex:none;display:flex;align-items:center;gap:10px}
+.nivel{display:flex;flex-direction:column;gap:4px;min-width:118px}
+.nivel span{font-family:var(--f-m);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:#AFC0DA}
+.nivel span b{color:#fff;font-weight:600}
+.nivel i{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
+.nivel i em{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),#FFD15C);transition:width .6s}
+.xp{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:5px 12px 5px 5px;font-weight:700;font-size:.82rem}
+.xp b{width:24px;height:24px;border-radius:50%;background:var(--oro);color:var(--navy);display:grid;place-items:center;font-size:.56rem}
+.xp.pulso{animation:pulso .55s}
+@keyframes pulso{50%{transform:scale(1.13)}}
+.btn-cred{background:var(--oro);color:var(--navy);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.76rem}
+.lprog{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:var(--turq)}
+.cred{position:absolute;right:20px;top:58px;width:380px;max-width:calc(100vw - 24px);background:#fff;border-radius:20px;box-shadow:0 30px 70px -20px rgba(10,29,61,.45);padding:22px;display:none}
+.cred.on{display:block;animation:entra .3s}
+.cred-top{display:flex;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px dashed var(--line2)}
+.cred-top i{width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--oro);display:grid;place-items:center;font-style:normal;font-family:var(--f-d);font-size:1.4rem;font-weight:800}
+.cred-top h3{font-family:var(--f-d);font-size:1.15rem}
+.cred-top p{font-size:.78rem;color:var(--muted)}
+.sellos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.sello{text-align:center;font-size:.66rem;line-height:1.25;color:var(--soft)}
+.sello i{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 6px;border-radius:50%;border:2px dashed var(--line2);font-style:normal;font-size:1.4rem;filter:grayscale(1);opacity:.4;transition:.4s}
+.sello.ok{color:var(--navy);font-weight:600}
+.sello.ok i{filter:none;opacity:1;border:2px solid var(--oro);background:var(--oro-12);transform:rotate(-8deg)}
+.cred-pie{margin-top:14px;font-size:.74rem;color:var(--soft)}
+
+/* ============ elementos comunes ============ */
+.how-box{border:2px dashed var(--oro-30);background:#fff;border-radius:18px;padding:22px 24px;margin:26px 0}
+.how-box h3{font-family:var(--f-d);font-size:1.15rem;margin-bottom:14px}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.how-grid div{display:flex;gap:10px;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.how-grid div b{color:var(--navy)}
+.how-grid i{flex:none;width:24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.72rem}
+.pdf{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 24px 50px -30px rgba(10,29,61,.45)}
+.pdf svg{flex:none;width:30px;height:30px;color:var(--acento)}
+.pdf div{flex:1}
+.pdf b{display:block;font-size:.95rem}
+.pdf span{font-size:.82rem;color:var(--muted)}
+.btn-oro{display:inline-flex;align-items:center;gap:8px;background:var(--oro);color:var(--navy);border-radius:12px;padding:12px 18px;font-weight:700;font-size:.86rem}
+.btn-n{background:var(--navy);color:#fff;border-radius:11px;padding:11px 18px;font-weight:600;font-size:.86rem}
+.btn-l{background:#fff;border:1px solid var(--line2);color:var(--navy);border-radius:11px;padding:10px 16px;font-weight:600;font-size:.84rem}
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.sh-n{position:relative;flex:none;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;font-family:var(--f-d);font-weight:700;font-size:1.2rem;background:#fff}
+.sh-n span{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--oro);color:var(--navy);font-family:var(--f-m);font-size:.5rem;letter-spacing:.12em;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.sh .mono{color:var(--acento);font-size:.6rem}
+.sh h2{font-family:var(--f-d);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.35rem);line-height:1.12;letter-spacing:-.01em;margin-top:4px}
+.sh h2 em{font-style:italic;font-weight:600;color:var(--oro-txt)}
+.sh-meta{font-size:.78rem;color:var(--soft);margin-top:6px}
+.hint{display:flex;gap:10px;align-items:flex-start;border:2px dashed var(--oro-30);background:#FFFBF2;border-radius:12px;padding:12px 16px;margin:22px 0 16px;font-size:.87rem;line-height:1.6;color:var(--navy)}
+.hint i{font-style:normal}
+.hint b{color:#9A5C00}
+.caja{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 26px 50px -38px rgba(10,29,61,.55)}
+.navy-box{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:18px;padding:24px 28px;margin:28px 0}
+.navy-box::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1px dashed rgba(255,255,255,.16)}
+.navy-box .mono{color:var(--oro)}
+.navy-box p{position:relative;font-family:var(--f-d);font-size:1.18rem;line-height:1.55;margin-top:8px}
+.navy-box p strong,.navy-box p b{color:#FFD15C}
+.alarma{background:#fff;border-left:4px solid var(--vino);border-radius:0 14px 14px 0;padding:16px 20px;margin:22px 0;box-shadow:0 14px 34px -28px rgba(10,29,61,.6)}
+.alarma .mono{color:var(--vino);font-size:.6rem}
+.alarma p{font-size:.95rem;line-height:1.7;color:var(--muted);margin-top:4px}
+.pensar{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pensar summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--navy)}
+.pensar summary::-webkit-details-marker{display:none}
+.pensar summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac-08);color:var(--acento);display:grid;place-items:center;font-style:normal;font-family:var(--f-d);font-weight:700}
+.pensar summary span{flex:1}
+.pensar summary em{flex:none;font-style:normal;font-size:.72rem;font-weight:700;background:var(--navy);color:#fff;padding:4px 10px;border-radius:99px}
+.pensar[open] summary em{background:var(--turq)}
+.pensar-r{padding:0 20px 18px 62px;font-size:.95rem;line-height:1.75;color:var(--muted)}
+.cita{margin:34px 0;text-align:center}
+.cita p{font-family:var(--f-d);font-style:italic;font-size:1.45rem;line-height:1.45;color:var(--navy);max-width:760px;margin:0 auto}
+.cita cite{display:block;margin-top:10px;font-style:normal}
+.tabla{margin:28px 0}
+.tabla h4{font-family:var(--f-d);font-size:1.05rem;margin-bottom:10px}
+.tabla-s{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.55}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:12px 16px}
+td{padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);vertical-align:top}
+td:first-child{font-weight:600;color:var(--navy)}
+.fuente{font-size:.74rem;color:var(--soft);margin-top:8px}
+.fb{font-size:.88rem;line-height:1.6;margin-top:12px;min-height:1em}
+.fb.ok{color:#00805F}.fb.ko{color:#B3263C}
+.fin{display:flex;align-items:center;gap:12px;margin-top:42px;padding-top:22px;border-top:1px dashed var(--line2)}
+.btn-fin{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:12px;padding:11px 18px;font-weight:700;font-size:.86rem;transition:.2s}
+.btn-fin.ok{background:var(--turq);border-color:var(--turq);color:#fff}
+.fin span{font-size:.78rem;color:var(--soft)}
+
+/* ============ actividades ============ */
+/* expediente */
+.carpeta{position:relative;background:#E8DCC4;border-radius:0 22px 22px 22px;padding:24px;margin-top:40px;box-shadow:0 30px 60px -40px rgba(10,29,61,.7)}
+.carpeta::before{content:"Expediente · Caso de apertura";position:absolute;left:0;top:-30px;background:#E8DCC4;border-radius:12px 12px 0 0;padding:7px 16px;font-family:var(--f-m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5B37}
+.hoja{display:grid;grid-template-columns:1.25fr .95fr;gap:26px;background:#FFFDF7;border-radius:14px;padding:28px}
+.hoja h3{font-family:var(--f-d);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.12}
+.hoja h3 em{color:var(--oro-txt)}
+.hoja dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:18px;font-size:.86rem}
+.hoja dt{font-family:var(--f-m);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.hoja dd{font-weight:600}
+.brief{position:relative;background:var(--marfil);border:1px solid var(--line2);border-radius:12px;padding:18px;font-size:.84rem;line-height:1.55}
+.brief .mono{color:#C2410C}
+.brief q{display:block;margin-top:10px;font-family:var(--f-d);font-style:italic;font-size:1.02rem;color:var(--navy);quotes:none}
+.estampa{position:absolute;right:-10px;top:-16px;transform:rotate(9deg);border:2.5px solid #C2410C;color:#C2410C;border-radius:8px;padding:3px 10px;font-family:var(--f-m);font-weight:600;font-size:.7rem;letter-spacing:.18em;background:#FFFDF7}
+.check{list-style:none;display:grid;gap:9px}
+.check button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:.86rem;line-height:1.45;color:var(--navy);transition:.2s}
+.check button::before{content:"";flex:none;width:19px;height:19px;border-radius:6px;border:2px solid var(--line2);margin-top:1px}
+.check button.ok{background:var(--turq-10);border-color:var(--turq)}
+.check button.ok::before{background:var(--turq);border-color:var(--turq);content:"✓";color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center}
+/* opción múltiple */
+.mcq-q{font-family:var(--f-d);font-weight:600;font-size:1.2rem;line-height:1.4;margin-bottom:14px}
+.ops{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:13px 16px;font-size:.94rem;line-height:1.5;color:var(--ink);transition:.18s}
+.op::before{content:attr(data-l);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac-08);color:var(--acento);font-weight:700;font-size:.74rem;display:grid;place-items:center}
+.op:hover{border-color:var(--acento);transform:translateX(3px)}
+.op.ok{border-color:var(--turq);background:var(--turq-10)}.op.ok::before{content:"✓";background:var(--turq);color:#fff}
+.op.ko{border-color:#C0392B;background:#FDECEA;animation:sacudir .35s}.op.ko::before{content:"✕";background:#C0392B;color:#fff}
+@keyframes sacudir{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.resuelta .op:not(.ok){opacity:.45;pointer-events:none}
+.reto .mcq-q{font-family:var(--f-b);font-weight:400;font-size:.98rem;line-height:1.7;color:var(--muted)}
+/* deslizador de épocas */
+.era{background:var(--navy);color:#fff;border-radius:22px;padding:28px}
+.era-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.era-top .mono{color:var(--oro)}
+.era h4{font-family:var(--f-d);font-size:1.6rem;margin:8px 0 6px}
+.era p{font-size:.98rem;line-height:1.7;color:#C9D6EA;min-height:5.2em}
+.era input{width:100%;margin:22px 0 8px;accent-color:var(--oro)}
+.era-marcas{display:flex;justify-content:space-between;font-family:var(--f-m);font-size:.62rem;letter-spacing:.1em;color:#8FA3C4}
+.era-marcas b{color:#fff}
+/* juego de cartas */
+.mesa{background:var(--navy);border-radius:24px;padding:32px 26px 24px;color:#fff}
+.mazo-c{position:relative;height:190px;max-width:420px;margin:0 auto}
+.cartac{position:absolute;inset:0;background:#FBF6EC;color:var(--navy);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 10px 0 -4px #E3D8C2,0 20px 0 -8px #CFC2A6,0 30px 50px -20px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .35s}
+.cartac .mono{color:var(--oro-txt)}
+.cartac b{font-family:var(--f-d);font-size:1.22rem;line-height:1.35;margin-top:8px}
+.cartac.izq{transform:translateX(-140%) rotate(-14deg);opacity:0}.cartac.der{transform:translateX(140%) rotate(14deg);opacity:0}
+.mesa-btns{display:flex;justify-content:center;gap:12px;margin:26px 0 22px;flex-wrap:wrap}
+.mesa-btns button{border-radius:99px;padding:11px 20px;font-weight:700;font-size:.86rem}
+.b-fil{background:#fff;color:var(--vino)}.b-ges{background:var(--turq);color:#fff}
+.pilas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pila{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;min-height:92px}
+.pila .mono{font-size:.56rem;color:#F7A8C9}.pila+.pila .mono{color:#7FE3C9}
+.pila ul{list-style:none;margin-top:8px;display:grid;gap:6px}
+.pila li{font-size:.78rem;line-height:1.4;color:#DDE6F3;padding-left:16px;position:relative}
+.pila li::before{content:"✓";position:absolute;left:0;color:var(--turq)}
+.pila li.mal::before{content:"✕";color:#FF8A8A}
+.mesa-fb{text-align:center;font-size:.88rem;color:#C9D6EA;min-height:1.6em;margin-top:6px}
+.mesa-fin{display:none;text-align:center;padding:10px 0}
+.mesa-fin b{display:block;font-family:var(--f-d);font-size:1.6rem}
+/* pirámide */
+.pir{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+.pir svg{width:100%;height:auto}
+.niv{cursor:pointer;outline:none}
+.niv polygon{fill:#fff;stroke:var(--navy);stroke-width:2;transition:.3s}
+.niv text{font-family:var(--f-b);font-weight:700;font-size:15px;fill:var(--navy);text-anchor:middle;pointer-events:none}
+.niv:hover polygon,.niv:focus polygon{fill:var(--oro-12)}
+.niv.visto polygon{fill:#E4ECF8}
+.niv.on polygon{fill:var(--navy)}.niv.on text{fill:#fff}
+svg.simult .niv polygon{stroke:var(--oro);stroke-width:3.5}
+svg.escalera .niv{opacity:.3;transition:opacity .4s}svg.escalera .niv.paso{opacity:1}
+.pir-nota{font-size:.74rem;color:var(--soft);text-align:center;margin-top:8px}
+.pir-nota i{display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--oro);vertical-align:middle;margin-right:6px}
+.pir-t{font-family:var(--f-d);font-weight:700;font-size:1.45rem}
+.pir-d{font-size:.95rem;line-height:1.65;color:var(--muted);margin:6px 0 18px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--ac-08);border-radius:12px;padding:4px}
+.seg button{border-radius:9px;padding:8px 14px;font-weight:600;font-size:.8rem;color:var(--atlas)}
+.seg button.on{background:var(--navy);color:#fff}
+.seg-d{font-size:.9rem;line-height:1.6;color:var(--muted);margin-top:10px}
+/* tarjetas que giran */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1200px}
+.flip{position:relative;min-height:380px;text-align:left}
+.flip-in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.flip-f{background:var(--navy);color:#fff;background-image:radial-gradient(circle at 80% 15%,rgba(234,170,0,.25),transparent 45%)}
+.flip:nth-child(2) .flip-f{background-color:var(--atlas)}
+.flip:nth-child(3) .flip-f{background-color:#123B6E}
+.flip-f .mono{color:var(--oro)}
+.flip-t{font-family:var(--f-d);font-weight:700;font-size:1.45rem;line-height:1.2;margin-top:auto}
+.flip-h{font-size:.74rem;opacity:.7;margin-top:12px}
+.flip-b{background:#fff;border:1.5px solid var(--line2);transform:rotateY(180deg);font-size:.9rem;line-height:1.65;color:var(--muted);overflow:auto}
+.flip-b b{font-family:var(--f-d);color:var(--navy);font-size:1.05rem;margin-bottom:8px}
+/* lupa */
+.empaque{background:linear-gradient(160deg,#FFF4DE,#FBE6C2);border:1px solid #EBCB91;border-radius:22px;padding:28px 30px;position:relative}
+.empaque p.mono{color:#C2410C;font-family:var(--f-m);font-size:.6rem;line-height:1.4}
+.empaque p.empaque-t{font-family:var(--f-d);font-weight:800;font-size:1.75rem;line-height:1.2;color:#7A3B00;margin:8px 0 10px}
+.empaque p{font-family:var(--f-d);font-size:1.18rem;line-height:1.7;color:#5A3A12}
+mark{background:transparent;color:inherit;border-radius:4px;padding:0 2px;transition:.35s;cursor:default}
+.lupa-on mark{background:rgba(234,170,0,.38);box-shadow:0 0 0 2px var(--oro);cursor:pointer}
+.lupa-on mark.visto{background:rgba(0,168,133,.25);box-shadow:0 0 0 2px var(--turq)}
+.lupa-pie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.lupa-d{background:#fff;border-left:4px solid var(--oro);border-radius:0 14px 14px 0;padding:14px 18px;margin-top:16px;font-size:.92rem;line-height:1.65;color:var(--muted);min-height:3.4em}
+.lupa-d b{color:var(--navy)}
+/* pares */
+.par{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.par .seg{min-width:280px}.par .seg button{flex:1}
+.par-k{display:block;font-weight:700;font-size:.74rem;color:var(--soft);margin-bottom:6px}
+.par-txt .mono{color:var(--oro-txt);font-size:.56rem}
+.par-txt p{font-size:.94rem;line-height:1.55;color:var(--muted);margin-top:3px;transition:opacity .2s}
+.par-txt p.fuera{opacity:0}
+/* balanza */
+.bal{position:relative;height:230px;max-width:560px;margin:6px auto}
+.bal-brazo{position:absolute;left:8%;right:8%;top:40px;height:8px;background:var(--navy);border-radius:6px;transition:transform .9s cubic-bezier(.3,1.5,.5,1);z-index:2}
+.colg{position:absolute;top:4px;width:46%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.colg.izq{left:-23%}.colg.der{right:-23%}
+.colg::before{content:"";width:2px;height:40px;background:var(--navy)}
+.plato{width:100%;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 12px;text-align:center;font-weight:700;font-size:.86rem}
+.plato small{display:block;font-weight:400;font-size:.74rem;color:var(--soft)}
+.bal-eje{position:absolute;left:50%;top:34px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--oro);z-index:3}
+.bal-pie{position:absolute;left:50%;top:44px;transform:translateX(-50%);border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:150px solid #CBD6E8}
+.bal.fuerte .bal-brazo{transform:rotate(-9deg)}.bal.fuerte .colg{transform:rotate(9deg)}
+.bal-v{background:var(--ac-08);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.92rem;line-height:1.6;color:var(--navy)}
+/* bucle */
+.loop{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
+.anillo{position:relative;width:280px;height:280px;margin:0 auto}
+.anillo::before{content:"";position:absolute;inset:26px;border:2px dashed var(--line2);border-radius:50%}
+.anillo-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--f-d);font-weight:700;font-size:1.05rem;line-height:1.25}
+.anillo-c small{font-family:var(--f-b);font-weight:400;font-size:.72rem;color:var(--soft)}
+.nodo{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;border:2px solid var(--line2);display:grid;place-items:center;font-weight:700;color:var(--soft);transition:.35s}
+.nodo.on{background:var(--oro);border-color:var(--oro);color:var(--navy);transform:scale(1.18);box-shadow:0 0 0 8px var(--oro-12)}
+.nodo.visto{border-color:var(--navy);color:var(--navy)}
+.loop-card .mono{color:var(--oro-txt)}
+.loop-card h4{font-family:var(--f-d);font-size:1.4rem;margin:4px 0 8px}
+.loop-card p{font-size:.95rem;line-height:1.65;color:var(--muted)}
+.loop-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+/* pilares, ESG, línea de tiempo */
+.pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-top:18px}
+.pilar{background:#fff;border-radius:14px;border-top:5px solid var(--navy);padding:18px 14px;text-align:center;box-shadow:0 18px 36px -30px rgba(10,29,61,.6)}
+.pilar:nth-child(even){border-top-color:var(--oro);margin-bottom:12px}
+.pilar i{font-style:normal;font-size:1.5rem}
+.pilar b{display:block;font-family:var(--f-d);font-size:1.02rem;margin:6px 0 4px}
+.pilar span{display:block;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.base{height:8px;background:var(--navy);border-radius:4px;margin-top:-2px}
+.esg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.esg div{background:var(--navy);border-radius:16px;padding:18px 20px;color:#fff}
+.esg b{display:block;font-family:var(--f-d);font-size:2.6rem;line-height:1;color:var(--oro)}
+.esg span{font-size:.86rem;color:#C9D6EA}
+.tl{display:flex;overflow-x:auto;position:relative;padding:22px 0 6px}
+.tl::before{content:"";position:absolute;left:20px;right:20px;top:36px;height:3px;background:var(--line2)}
+.hito{position:relative;flex:1 0 118px;padding:30px 6px 0;text-align:center}
+.hito::before{content:"";position:absolute;left:50%;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--navy);transition:.25s}
+.hito.on::before{background:var(--oro);border-color:var(--oro);transform:scale(1.35)}
+.hito b{display:block;font-family:var(--f-d);font-size:1.2rem}
+.hito span{display:block;font-size:.72rem;line-height:1.3;color:var(--soft)}
+.tl-d{background:var(--ac-08);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.95rem;line-height:1.6;color:var(--navy)}
+/* nota para el directorio */
+.nota{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:22px;align-items:start}
+.nota-hoja{background:#fff;border-radius:6px 22px 22px 6px;padding:22px 24px 20px 46px;border:1px solid var(--line);box-shadow:0 26px 50px -34px rgba(10,29,61,.6);background-image:linear-gradient(90deg,transparent 30px,rgba(234,170,0,.45) 30px,rgba(234,170,0,.45) 32px,transparent 32px)}
+.nota-head{display:flex;justify-content:space-between;color:var(--acento)}
+.nota-hoja h4{font-family:var(--f-d);font-size:1.15rem;margin:10px 0 12px}
+.nota-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nota-cols p{font-weight:700;font-size:.84rem;margin-bottom:6px}
+.nota-cols p.v{color:#00805F}.nota-cols p.r{color:var(--vino)}
+.nota-cols label{display:flex;gap:8px;align-items:center;font-family:var(--f-d);color:var(--soft);font-size:.9rem}
+.nota-cols input{flex:1;border:0;border-bottom:1px solid var(--line2);padding:8px 2px;font:inherit;font-family:var(--f-b);font-size:.86rem;color:var(--ink);background:transparent}
+.nota-cols input:focus{outline:none;border-bottom-color:var(--oro)}
+.nota-side{display:grid;gap:10px}
+.nota-side .tip{background:#fff;border-left:4px solid var(--oro);border-radius:0 12px 12px 0;padding:12px 14px;font-size:.84rem;line-height:1.55;color:var(--muted)}
+/* autochequeo */
+.crit{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 20px 16px}
+.crit label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line2);font-size:.95rem;line-height:1.55;cursor:pointer}
+.crit input{width:22px;height:22px;accent-color:var(--turq);flex:none;margin-top:1px}
+.crit-p{margin-top:12px;font-size:.8rem;color:var(--soft)}
+.crit-p i{display:block;height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.crit-p i em{display:block;height:100%;width:0;background:var(--turq);transition:width .4s}
+/* mazo de ideas */
+.carta{display:block;width:100%;min-height:200px;text-align:left;background:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 10px 0 -4px #E1E6EF,0 20px 0 -8px #ECEFF5,0 30px 50px -30px rgba(10,29,61,.5);position:relative}
+.carta .mono{color:var(--oro-txt)}
+.carta-t{display:block;font-family:var(--f-d);font-weight:700;font-size:1.45rem;margin:6px 0 10px}
+.carta-b{display:block;font-size:1rem;line-height:1.7;color:var(--muted);transition:filter .3s}
+.carta:not(.on) .carta-b{filter:blur(6px);user-select:none}
+.carta:not(.on)::after{content:"Toca para revelar";position:absolute;right:22px;bottom:16px;font-size:.72rem;color:var(--soft)}
+.mazo-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:.84rem;color:var(--soft)}
+/* desafío */
+.quiz{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start}
+.ring{position:relative;width:140px;height:140px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--turq);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-size:2.2rem}
+.ring small{position:absolute;left:0;right:0;bottom:-26px;text-align:center}
+.qz-barra{display:flex;gap:6px;margin-bottom:18px}
+.qz-barra i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.qz-barra i.ok{background:var(--turq)}.qz-barra i.ko{background:#C0392B}.qz-barra i.act{background:var(--navy)}
+.qz-res{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.qz-res h4{font-family:var(--f-d);font-size:1.5rem}.qz-res p{font-size:.92rem;color:var(--muted);margin:6px 0 16px}
+/* tarjeta final */
+.sig{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;padding:36px 40px;margin-top:44px}
+.sig::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px dashed rgba(255,255,255,.18)}
+.sig .mono{color:var(--oro)}
+.sig h3{font-family:var(--f-d);font-size:clamp(1.8rem,3.4vw,2.6rem);margin:8px 0}
+.sig h3 em{color:#FFD15C}
+.sig p{color:#C9D6EA;font-size:.95rem}
+.sig .trofeo{display:none;margin-top:18px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px 18px;font-size:.9rem}
+.sig.on .trofeo{display:block}
+footer{background:#06132A;color:#8FA3C4;font-size:.76rem;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:var(--oro);font-family:var(--f-m);font-weight:500}
+/* copiloto, avisos, confeti */
+.copi{position:fixed;right:22px;bottom:22px;z-index:70}
+.copi-btn{position:relative;width:62px;height:62px;border-radius:50%;background:var(--navy);border:3px solid var(--oro);box-shadow:0 14px 30px -10px rgba(10,29,61,.7);display:grid;place-items:center}
+.copi-btn svg{width:38px;height:38px}
+.copi-btn::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--turq);border:2px solid #fff}
+.copi-bur{position:absolute;right:0;bottom:76px;width:300px;background:#fff;border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:16px 18px;box-shadow:0 24px 50px -20px rgba(10,29,61,.5);font-size:.84rem;line-height:1.6;color:var(--muted);opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s}
+.copi-bur.on{opacity:1;transform:none;pointer-events:auto}
+.copi-bur .mono{color:var(--acento);font-size:.56rem}
+.copi-bur b{display:block;font-family:var(--f-d);color:var(--navy);font-size:1rem;margin:2px 0 4px}
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:grid;gap:8px;justify-items:center}
+.toast{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px 10px 10px;font-size:.84rem;box-shadow:0 18px 40px rgba(10,29,61,.35);animation:entra .45s cubic-bezier(.2,.9,.3,1.3);transition:opacity .3s}
+.toast i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--oro);display:grid;place-items:center;font-size:1.1rem}
+.toast b{display:block}
+@keyframes entra{from{transform:translateY(16px) scale(.94);opacity:0}}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:95}
+
+@media print{
+  .rumbo,.copi,.toasts,#confeti,.hint,.btn-zarpar,.fin,.pdf,.lupa-pie,.loop-btns,.mesa-btns,.nota-side button{display:none!important}
+  .hero{min-height:auto}.hero .wrap{min-height:auto}.fu{opacity:1;transform:none}
+  section{padding:24px 0}details>*{display:block!important}
+  .flip-f{display:none}.flip-b{position:static;transform:none}.flip-in{position:static}.flip{min-height:0}
+}
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  .hero,.hero .wrap{min-height:560px}
+  .hero-velo{background:linear-gradient(180deg,rgba(253,246,234,.95) 0%,rgba(253,246,234,.85) 60%,rgba(253,246,234,.4) 100%)}
+  .hstats{flex-wrap:wrap}
+  .rumbo-k,.nivel,.cred-txt{display:none}
+  .rumbo-in{gap:8px;padding:0 10px}.btn-cred{padding:7px 9px}
+  .hstats{display:grid;grid-template-columns:1fr 1fr}.hstats div:nth-child(2){border-right:0}.hstats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .how-grid,.hoja,.pir,.loop,.nota,.nota-cols,.quiz,.pilas{grid-template-columns:1fr}
+  .flips,.esg,.pilares{grid-template-columns:1fr}
+  .par{grid-template-columns:1fr}.par .seg{min-width:0}
+  .caja{padding:20px 16px}.carpeta{padding:14px}.hoja{padding:20px}
+  .ring{margin:0 auto 26px}
+  .toasts{left:12px;right:12px;transform:none}
+  .sig{padding:28px 24px}
+}
+
+/* ================= Paleta UIDE: azul como estructura, oro como acción, vino como detalle ================= */
+:root{
+  --navy:#0A1F44; --atlas:#002D72; --acento:#2F63B8; --turq:#13926F; --oro:#EAAA00; --oro-txt:#8C6500; --vino:#910048;
+  --marfil:#FAF9F6; --arena:#F7F1E5; --cielo:#EEF3FA;
+  --oro-12:rgba(234,170,0,.14); --oro-30:rgba(234,170,0,.36); --turq-10:rgba(19,146,111,.10); --turq-22:rgba(19,146,111,.24);
+  --ac-08:rgba(0,45,114,.07); --ac-18:rgba(0,45,114,.16); --vino-08:rgba(145,0,72,.07);
+  --ink:#0A1F44; --muted:#445371; --soft:#7A869C; --line:rgba(10,31,68,.10); --line2:rgba(10,31,68,.18);
+}
+body{background:var(--marfil)}
+section.arena{background:var(--arena)}
+section.cuadricula{background-color:#F4F7FC;background-image:linear-gradient(rgba(0,45,114,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,45,114,.05) 1px,transparent 1px);background-size:36px 36px}
+.eyebrow i{background:var(--vino)}
+.hero h1 em{color:var(--atlas)}
+.rumbo{background:linear-gradient(90deg,#071733,#0A1F44 40%,#002D72)}
+.navy-box{background:linear-gradient(125deg,#071733,#002D72)}
+.navy-box::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--oro)}
+.sh-n span{background:var(--oro)}
+.sh h2 em{color:var(--atlas)}
+.sh .mono{color:var(--vino)}
+.estampa{border-color:var(--vino);color:var(--vino)}
+.brief .mono{color:var(--vino)}
+.sello.ok i{border-color:var(--oro);box-shadow:0 0 0 3px var(--vino-08)}
+.btn-zarpar{background:var(--atlas)}
+.sig{background:linear-gradient(125deg,#071733,#002D72)}
+.copi-btn{background:var(--atlas)}
+
+/* portada: idea central */
+.hero{position:relative}
+.hero-idea{position:absolute;z-index:3;right:max(24px,calc((100vw - 1040px)/2 - 160px));bottom:34px;width:310px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);border-left:4px solid var(--oro);border-radius:16px;padding:16px 18px;box-shadow:0 24px 50px -24px rgba(10,31,68,.45)}
+.hero-idea .mono{color:var(--vino)}
+.hero-idea p:last-child{font-family:var(--f-d);font-size:1.02rem;line-height:1.5;color:var(--navy);margin-top:6px}
+
+/* reto de la clase */
+.reto-in{background:linear-gradient(125deg,#071733,#002D72);color:#fff;border-radius:20px;padding:24px 28px;margin:26px 0;position:relative;overflow:hidden}
+.reto-in::after{content:"?";position:absolute;right:20px;top:-30px;font-family:var(--f-d);font-size:10rem;color:rgba(255,255,255,.06)}
+.reto-in .mono{color:var(--oro)}
+.ri-q{font-family:var(--f-d);font-style:italic;font-size:1.3rem;line-height:1.5;margin:10px 0 12px;max-width:900px}
+.reto-in p:last-child{font-size:.9rem;color:#C9D6EA;line-height:1.6}.reto-in b{color:#fff}
+.hoja-txt p{font-size:.88rem;line-height:1.65;color:var(--muted);margin-top:10px}
+.brief .hint{margin:14px 0 8px}
+
+/* lectura */
+.lect-h{font-family:var(--f-d);font-size:1.35rem;margin:30px 0 10px;color:var(--navy)}
+.lect{margin-top:4px}
+.fu+.hint{margin-top:26px}
+.act-cierre{display:none;margin-top:14px;background:var(--turq-10);border-left:4px solid var(--turq);border-radius:0 12px 12px 0;padding:12px 16px;font-size:.92rem;color:#0B6B51;animation:entra .4s}
+.act-cierre.on{display:block}
+.mesa .act-cierre,.juicio .act-cierre{margin-top:14px}
+@keyframes sacudir2{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.ko2{animation:sacudir2 .35s;border-color:#C0392B!important}
+
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:6px 0 22px}
+.cifras div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 18px 36px -30px rgba(10,31,68,.6)}
+.cifras b{display:block;font-family:var(--f-d);font-size:2.6rem;line-height:1;color:var(--atlas)}
+.cifras div:nth-child(2) b{color:var(--vino)}
+.cifras div>span{display:block;font-size:.86rem;color:var(--muted);margin-top:6px}
+
+/* cadena causal */
+.cadena ol{list-style:none;display:grid;gap:10px;counter-reset:c;margin:12px 0 4px}
+.cadena li{counter-increment:c;background:var(--marfil);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 52px;position:relative;font-size:.95rem;line-height:1.5;opacity:.18;transform:translateX(-8px);transition:.45s}
+.cadena li::before{content:counter(c);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--atlas);color:#fff;display:grid;place-items:center;font-size:.74rem;font-weight:700}
+.cadena li:last-child::before{background:var(--vino)}
+.cadena li+li::after{content:"↓";position:absolute;left:21px;top:-17px;color:var(--oro);font-weight:800}
+.cadena li.on{opacity:1;transform:none;background:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+
+/* emparejar */
+.emp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.emp-col{display:grid;gap:8px;align-content:start}
+.emp button{position:relative;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:13px 14px;font-size:.9rem;text-align:left;transition:.2s;line-height:1.4}
+.emp .emp-col:first-child button{font-weight:700;color:var(--atlas)}
+.emp button:hover{border-color:var(--acento)}
+.emp button.sel{border-color:var(--oro);box-shadow:0 0 0 4px var(--oro-12)}
+.emp button.ok{background:var(--turq-10);border-color:var(--turq);pointer-events:none}
+.emp button.ok::after{content:attr(data-n);position:absolute;right:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--turq);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center}
+.emp-fb{grid-column:1/-1;font-size:.84rem;color:var(--soft)}
+
+/* juicio */
+.j-banc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.j-banc div{background:var(--cielo);border-radius:14px;padding:14px;text-align:center}
+.j-banc div:last-child{background:#FFF7DF}
+.j-banc b{display:block;font-size:.9rem}
+.j-banc span{display:block;font-family:var(--f-d);font-size:2rem;color:var(--atlas)}
+.j-n{color:var(--soft);margin-top:6px}
+.j-test{background:#FBF6EC;border-left:4px solid var(--oro);border-radius:0 14px 14px 0;padding:16px 18px;margin-top:8px;font-family:var(--f-d);font-style:italic;font-size:1.12rem;line-height:1.55;min-height:3.4em}
+
+/* juego de cartas: colores UIDE */
+.mesa{background:linear-gradient(135deg,#071733,#002D72)}
+.b-fil{color:var(--vino)}
+.b-ges{background:var(--oro);color:var(--navy)}
+.pila .mono{color:#F7A8C9}.pila+.pila .mono{color:#FFD15C}
+
+/* lupa */
+.empaque{background:linear-gradient(160deg,#FFFFFF,#F4F7FC);border:1px solid var(--line2);border-top:5px solid var(--atlas)}
+.empaque p.mono{color:var(--vino);font-family:var(--f-m);font-size:.6rem;line-height:1.4}
+.empaque p.empaque-t{font-family:var(--f-d);font-weight:800;font-size:1.5rem;line-height:1.2;color:var(--atlas);margin:6px 0 10px}
+.empaque p{font-family:var(--f-d);font-size:1.15rem;line-height:1.75;color:var(--navy)}
+
+/* niveles */
+.niveles{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.nv-esc{display:grid;gap:8px;justify-items:center}
+.nv{width:var(--w);display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:12px 14px;font-weight:700;font-size:.88rem;color:var(--atlas);transition:.25s;text-align:left}
+.nv span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac-08);display:grid;place-items:center;font-size:.72rem}
+.nv:hover{border-color:var(--acento);transform:scale(1.02)}
+.nv.visto{border-color:var(--oro)}
+.nv.on{background:var(--atlas);color:#fff;border-color:var(--atlas)}.nv.on span{background:var(--oro);color:var(--navy)}
+.nv-panel{background:var(--cielo);border-radius:16px;padding:18px 20px;min-height:180px}
+.nv-panel .mono{color:var(--vino);margin-bottom:8px}
+.nv-panel p{font-size:.92rem;line-height:1.6;color:var(--muted);margin-bottom:6px}.nv-panel b{color:var(--navy)}
+.tabla-det{margin:12px 0 20px}.tabla-det summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(--acento)}
+
+/* laboratorio */
+.lab-intro{font-family:var(--f-d);font-size:1.25rem;line-height:1.55;color:var(--navy);max-width:780px}
+.lab-h{font-family:var(--f-d);font-size:1.4rem;margin:38px 0 0}
+.flip-f{background:linear-gradient(150deg,#002D72,#0A1F44)}
+.flip:nth-child(2) .flip-f{background:linear-gradient(150deg,#910048,#5E0030)}
+.flip:nth-child(3) .flip-f{background:linear-gradient(150deg,#0A1F44,#2F63B8)}
+.flip{min-height:300px}
+
+/* clasificación carta a carta */
+.cxc-cats{display:flex;flex-wrap:wrap;gap:8px}
+.cxc-q{color:var(--soft);margin:4px 0 8px}
+.cxc-cats button{flex:1 1 140px;background:#fff;border:2px solid var(--line2);border-radius:12px;padding:12px 10px;text-align:center;font-weight:700;font-size:.84rem;color:var(--atlas);transition:.3s}
+.cxc-cats button:hover{border-color:var(--acento);transform:translateY(-2px)}
+.cxc-cats button.on{border-color:var(--turq);background:var(--turq-10);transform:translateY(-3px)}
+.cxc-card{background:linear-gradient(125deg,#071733,#002D72);color:#fff;border-radius:14px;padding:18px 20px;margin:14px 0}
+.cxc-card .mono{color:var(--oro)}
+.cxc-t{font-family:var(--f-d);font-size:1.2rem;line-height:1.45;margin-top:6px}
+.cxc-ops{display:flex;flex-wrap:wrap;gap:8px}
+.cxc-ops button{background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:9px 14px;font-size:.84rem;font-weight:600;color:var(--navy)}
+.cxc-ops button:hover{border-color:var(--acento)}
+
+/* palabras clave */
+.kwmap{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;background:linear-gradient(135deg,#071733,#0A1F44 60%,#002D72);border-radius:22px;padding:18px;color:#fff}
+.kw-red{position:relative;height:340px;background:radial-gradient(circle at 50% 50%,rgba(234,170,0,.12),transparent 60%)}
+.kw-red button{position:absolute;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:#0A1F44;color:#DDE6F3;font-size:.68rem;font-weight:700;line-height:1.2;padding:6px;transition:.3s}
+.kw-red button:hover{border-color:var(--oro)}
+.kw-red button.c{background:var(--oro);color:var(--navy);border-color:var(--oro);width:104px;height:104px}
+.kw-red button.v{box-shadow:0 0 0 4px rgba(19,146,111,.45);border-color:#3CC48B}
+.kw-ficha{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.kw-ficha .mono{color:var(--oro)}
+.kw-t{font-family:var(--f-d);font-size:1.4rem;margin:8px 0;color:#fff}
+.kw-d{font-size:.95rem;line-height:1.65;color:#C9D6EA;flex:1}
+.kw-lock{margin-top:14px;align-self:flex-start;background:transparent;color:#AFC0DA;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 14px;font-weight:700;font-size:.82rem}
+.kw-lock.ok{background:var(--oro);color:var(--navy);border-color:var(--oro);animation:entra .5s}
+#adivina{position:relative;margin-top:8px}
+#adivina.bloq>.hint,#adivina.bloq>.adv{filter:blur(5px);opacity:.5;pointer-events:none;user-select:none}
+.bloq-msg{display:none}
+#adivina.bloq .bloq-msg{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;font-weight:600;font-size:.9rem;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);text-align:center}
+.adv-sub{font-size:.84rem;color:var(--muted);margin:4px 0 8px}.adv-sub b{color:var(--oro-txt);font-size:1.1rem}
+.adv-p p{background:var(--cielo);border-radius:10px;padding:10px 14px;margin-top:6px;font-size:.92rem;animation:entra .4s}
+.adv .chips{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:9px 14px;font-size:.86rem;font-weight:600;color:var(--navy)}
+.chips button.ok{background:var(--turq-10);border-color:var(--turq)}.chips button.ko{background:#FDECEA;border-color:#C0392B}
+
+/* entregable */
+.nota-campos{display:grid;gap:12px;margin-top:4px}
+.nota-campos label{display:block}
+.nota-campos span{display:block;font-weight:700;font-size:.84rem;color:var(--atlas);margin-bottom:4px}
+.nota-campos textarea{width:100%;border:0;border-bottom:1.5px solid var(--line2);background:transparent;font:inherit;font-size:.92rem;line-height:1.6;color:var(--ink);padding:6px 2px;resize:vertical}
+.nota-campos textarea:focus{outline:none;border-bottom-color:var(--oro)}
+.nota-hoja{background-image:linear-gradient(90deg,transparent 30px,rgba(145,0,72,.35) 30px,rgba(145,0,72,.35) 32px,transparent 32px)}
+.cierre-t{font-family:var(--f-d);font-size:1.25rem;line-height:1.65;color:var(--navy);max-width:860px}
+
+@media (max-width:1100px){.hero-idea{display:none}}
+@media (max-width:860px){
+  .emp,.niveles,.kwmap,.j-banc{grid-template-columns:1fr}
+  .kw-red{height:300px}.kw-red button{width:78px;height:78px;font-size:.6rem}.kw-red button.c{width:88px;height:88px}
+  .nv{width:100%!important}
+  .ri-q{font-size:1.12rem}
+}
+@media print{.hero-idea{display:block;position:static;width:auto;margin-top:12px}#adivina.bloq>*{filter:none;opacity:1}.bloq-msg{display:none!important}.cadena li{opacity:1;transform:none}}
+
+.caja+.lect,.mesa+.lect,.flips+.lect,[data-lupa]+.lect,.tabla-det+.lect,.emp+.lect,.cifras+.lect,.tabla+.lect,.caja+.lect-h,[data-lupa]+.lect-h{margin-top:30px}
+.toasts{pointer-events:none}
+
+</style>
+</head>
+<body><nav style="background:#06132A;position:relative;z-index:80"><div style="max-width:1180px;margin:0 auto;padding:7px 28px;display:flex;flex-wrap:wrap;align-items:center"><a href="index.html" style="display:inline-block;margin:3px 10px 3px 0;padding:7px 4px;text-decoration:none;font:700 .8rem/1.2 Inter,system-ui,sans-serif;color:#EAAA00;">◆ Biblioteca de diseño</a><a href="Catalogo_interacciones.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#AFC0DA;">🧩 Interacciones</a><a href="Catalogo_animaciones.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#AFC0DA;">✨ Animaciones</a><a href="Catalogo_gamificacion.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#AFC0DA;">🏅 Gamificación</a><a href="Catalogo_sistema_visual.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#AFC0DA;">🎨 Sistema visual</a><a href="Catalogo_maquetacion.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#AFC0DA;">🧱 Componentes</a><a href="Catalogo_redaccion.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#AFC0DA;">✍️ Redacción</a><a href="Plantilla_nueva_propuesta.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;background:#EAAA00;color:#0A1D3D;">📘 Plantilla: nueva propuesta</a><a href="Plantilla_estilo_actual.html" style="display:inline-block;margin:3px 2px;padding:7px 12px;border-radius:99px;text-decoration:none;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#AFC0DA;">📗 Plantilla: estilo actual</a></div></nav>
+<header class="hero" id="inicio">
+  <div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D9AE"/><stop offset=".55" stop-color="#F3E3CB"/><stop offset="1" stop-color="#CFE0EE"/></linearGradient>
+<radialGradient id="sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".45" stop-color="#FFD27A" stop-opacity=".8"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient></defs>
+<rect width="1440" height="640" fill="url(#cielo)"/><circle cx="1090" cy="250" r="190" fill="url(#sol)"/><circle cx="1090" cy="250" r="58" fill="#FFE2A0"/>
+<path d="M560 360 L760 250 L900 330 L1040 230 L1220 340 L1340 280 L1440 330 V640 H560Z" fill="#B9CBE0" opacity=".8"/>
+<path d="M480 420 C700 340 860 400 1020 360 S1300 330 1440 380 V640 H480Z" fill="#A6CFA2"/>
+<path d="M420 480 C640 420 820 470 1000 440 S1300 420 1440 450 V640 H420Z" fill="#7DB886"/>
+<g fill="#4E9A6C"><circle cx="700" cy="452" r="22"/><circle cx="760" cy="448" r="24"/><circle cx="820" cy="446" r="22"/><circle cx="880" cy="444" r="24"/><circle cx="940" cy="442" r="22"/><circle cx="1000" cy="440" r="23"/><circle cx="1250" cy="432" r="22"/><circle cx="1310" cy="434" r="24"/><circle cx="1370" cy="436" r="22"/></g>
+<g fill="#F08A24"><circle cx="694" cy="446" r="4"/><circle cx="708" cy="458" r="4"/><circle cx="756" cy="440" r="4"/><circle cx="768" cy="454" r="4"/><circle cx="816" cy="440" r="4"/><circle cx="826" cy="452" r="4"/><circle cx="876" cy="438" r="4"/><circle cx="888" cy="450" r="4"/><circle cx="936" cy="436" r="4"/><circle cx="1004" cy="446" r="4"/><circle cx="1246" cy="428" r="4"/><circle cx="1318" cy="430" r="4"/><circle cx="1366" cy="440" r="4"/></g>
+<g transform="translate(-190,6)"><rect x="1060" y="380" width="150" height="74" fill="#F4F1EA"/><path d="M1052 384 L1135 340 L1218 384Z" fill="#910048"/><rect x="1176" y="320" width="16" height="44" fill="#7C8A9A"/>
+<g fill="#2B4F7A" stroke="#DDE7F3" stroke-width="1"><polygon points="1074,374 1099,361 1103,368 1078,381"/><polygon points="1104,358 1127,346 1131,353 1108,365"/></g>
+<rect x="1080" y="406" width="22" height="22" fill="#002D72" opacity=".55"/><rect x="1120" y="406" width="22" height="22" fill="#002D72" opacity=".55"/><rect x="1162" y="414" width="26" height="40" fill="#5A6B7F"/>
+<text x="1135" y="398" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#0A1D3D">ALIMENTOS DEL VALLE</text></g>
+<path d="M380 560 C620 500 820 540 1040 510 S1320 490 1440 520 V640 H380Z" fill="#4E9A6C"/><path d="M820 640 C900 560 980 530 1100 500" stroke="#E9DFC8" stroke-width="18" fill="none"/>
+<g stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"><path d="M760 170 q10 -8 20 0 q10 -8 20 0"/><path d="M820 200 q7 -6 14 0 q7 -6 14 0"/></g></svg></div>
+  <div class="hero-velo"></div>
+  <div class="wrap"><div>
+    <span class="eyebrow"><i></i>Clase 1 · Subtema 2 · Bitácora de impacto</span>
+    <h1>Principios y modelos de <em>gobernanza organizacional</em></h1>
+    <p class="hero-sub">¿Quién decide, con qué información y ante quién responde una empresa que quiere gestionar su sostenibilidad?</p>
+    <div class="hstats"><div><b>35–40</b><span>minutos</span></div><div><b>4</b><span>apartados</span></div><div><b>16</b><span>actividades</span></div><div><b>9</b><span>sellos</span></div></div><br>
+    <button type="button" class="btn-zarpar" id="btn-start">Empezar el subtema <span aria-hidden="true">↓</span></button>
+  </div></div><aside class="hero-idea"><p class="mono">Idea central</p><p>La sostenibilidad no puede depender de la buena voluntad de un área: necesita responsables, información que llegue al directorio y mecanismos de supervisión.</p></aside>
+</header>
+
+<div class="rumbo" id="rumbo">
+  <div class="rumbo-in">
+    <span class="rumbo-k">RUMBO</span>
+    <nav aria-label="Secciones del tema"><a href="#inicio" data-sec="inicio"><b>00</b>Empieza aquí</a><a href="#a1" data-sec="a1"><b>01</b>Estructura</a><a href="#a2" data-sec="a2"><b>02</b>Enfoques</a><a href="#a3" data-sec="a3"><b>03</b>Familia</a><a href="#a4" data-sec="a4"><b>04</b>Marcos</a><a href="#lab" data-sec="lab"><b>★</b>Laboratorio</a><a href="#palabras" data-sec="palabras"><b>◆</b>Palabras clave</a><a href="#nota" data-sec="nota"><b>✎</b>Tu respuesta</a><a href="#cierre" data-sec="cierre"><b>✓</b>Cierre</a><a href="#desafio" data-sec="desafio"><b>?</b>Desafío</a></nav>
+    <div class="rumbo-xp">
+      <div class="nivel"><span>Nivel: <b id="nivel-n">Practicante</b></span><i><em id="nivel-b"></em></i></div>
+      <span class="xp" id="xp"><b>XP</b><span id="xp-n">0</span></span>
+      <button type="button" class="btn-cred" id="btn-cred" aria-expanded="false" aria-controls="cred">🎖 <span class="cred-txt">Credencial</span> <span id="sel-n">0</span></button>
+    </div>
+  </div>
+  <span class="lprog" id="lprog"></span>
+  <div class="cred" id="cred" role="dialog" aria-label="Tu credencial">
+    <div class="cred-top"><i>RS</i><div><h3>Credencial de consultor RSC</h3><p id="cred-sub">Practicante · 0 XP</p></div></div>
+    <div class="sellos" id="sellos"></div>
+    <p class="cred-pie">Los sellos se ganan completando actividades. Tu avance se guarda solo en este navegador.</p>
+  </div>
+</div>
+
+<section id="inicio" data-sec><div class="wrap">
+      <div class="sh fu"><div class="sh-n">00<span>INICIO</span></div><div><p class="mono">El reto de la clase</p><h2>Lo que pregunta <em>el cliente</em></h2></div></div>
+      <div class="lect fu"><p>La sostenibilidad y la responsabilidad social requieren algo más que la definición de principios y compromisos. También es necesario establecer quién toma las decisiones, cómo se asignan las responsabilidades y qué mecanismos permiten asegurar su cumplimiento dentro de la organización. Estos elementos forman parte del gobierno corporativo, entendido como la forma en que una empresa es dirigida y controlada.</p></div>
+      <div class="how-box fu"><h3>Cómo recorrer este subtema</h3><div class="how-grid">
+        <div><i>1</i><span><b>Lee en orden.</b> La barra «Rumbo» de arriba te muestra dónde estás y qué completaste.</span></div>
+        <div><i>2</i><span><b>Busca los recuadros punteados con 👆:</b> te dicen exactamente qué hacer en cada actividad.</span></div>
+        <div><i>3</i><span><b>Gana XP y sellos</b> para tu credencial. Subirás de nivel a medida que avances.</span></div>
+        <div><i>4</i><span><b>Escribe tu respuesta al cliente</b> y cierra con el desafío final de cinco preguntas.</span></div></div></div>
+      <div class="pdf fu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><div><b>Subtema 2 en PDF</b><span>El texto completo para leerlo sin conexión, imprimirlo o subrayarlo.</span></div><button type="button" class="btn-oro btn-pdf">Guardar como PDF</button></div>
+      <div class="reto-in fu"><p class="mono">Reto de la clase · léelo primero</p><p class="ri-q">¿Qué debería comprender y cambiar el directorio de Alimentos del Valle para que su responsabilidad social deje de ser un conjunto de donaciones y se convierta en una forma de gobernar sus decisiones, gestionar sus impactos y riesgos y sostener su ventaja competitiva en el tiempo?</p><p><b>Qué hacer:</b> tenlo presente en cada apartado. Este subtema responde la primera pregunta del cliente internacional: quién supervisa la sostenibilidad y cómo llega esa información al directorio.</p></div>
+      <div class="carpeta fu"><div class="hoja"><div><p class="mono" style="color:var(--acento)">Caso · Clase 1</p><h3>Alimentos del Valle: <em>¿quién responde?</em></h3>
+        <div class="hoja-txt"><p>Alimentos del Valle S.A. es una empresa ecuatoriana de propiedad familiar con más de veinte años en el mercado. Produce conservas de frutas que vende en el país y exporta a Europa. Su crecimiento ha sido constante, pero su forma de dirigirse casi no ha cambiado: el directorio está formado solo por miembros de la familia y sus reuniones se concentran en ventas y resultados financieros.</p><p>Hace unas semanas, su principal cliente internacional envió un cuestionario. Quiere saber quién es responsable de la sostenibilidad dentro de la empresa, cómo se identifican y gestionan sus riesgos sociales y ambientales, y qué evidencia respalda sus prácticas. En la reunión de directorio, el gerente general responde que la empresa ya es socialmente responsable: cada año dona útiles escolares a la comunidad vecina y financia una pequeña fundación. La jefa de marketing propone, además, imprimir en los empaques la frase “producto sustentable”. Uno de los directores pregunta si eso basta y si sustentable y sostenible significan lo mismo. Otro recuerda que, durante los cortes de energía de 2024, la planta tuvo que reducir turnos y que nadie había previsto ese riesgo.</p></div></div>
+        <div class="brief"><span class="estampa">URGENTE</span><p class="mono">● Cuestionario del cliente</p><p><b>De:</b> cliente internacional<br><b>Para:</b> directorio</p><q>¿Quién es responsable de la sostenibilidad dentro de la empresa?</q>
+        <div class="hint fu"><i>👆</i><span><b>Revisa el expediente.</b> Marca lo que el directorio tendría que poder responder.</span></div><ul class="check" data-k="caso"><li><button type="button" aria-pressed="false">Quién toma las decisiones más importantes</button></li><li><button type="button" aria-pressed="false">Con qué información se toman</button></li><li><button type="button" aria-pressed="false">Ante quién se responde por los resultados</button></li><li><button type="button" aria-pressed="false">Quién es responsable de la sostenibilidad</button></li><li><button type="button" aria-pressed="false">Qué evidencia muestra que la estructura funciona</button></li></ul></div></div></div>
+      <div class="hint fu"><i>👆</i><span><b>Toma la decisión.</b> Eres parte del directorio: elige qué responderías al cliente. Verás al momento si es la mejor opción.</span></div>
+      <div class="caja fu"><div class="mcq" id="q-caso" data-correct="1" data-xp="20" data-sello="caso" data-okt="Exacto. La respuesta no puede limitarse a la fundación o a un área: hay que mostrar que la sostenibilidad forma parte de la estructura de gobierno." data-kot="Todavía no. Si la respuesta señala solo a la fundación o a un área, la sostenibilidad sigue fuera de la estructura de gobierno."><p class="mcq-q">El cliente pregunta quién es responsable de la sostenibilidad. ¿Qué respuesta muestra un verdadero gobierno de la sostenibilidad?</p><div class="ops"><button type="button" class="op" data-i="0">La fundación que financia la empresa se encarga de esos temas.</button><button type="button" class="op" data-i="1">El directorio supervisa con información periódica, hay un responsable que coordina y cada área tiene metas.</button><button type="button" class="op" data-i="2">El área de marketing, que prepara los mensajes sobre sostenibilidad.</button></div><p class="fb" aria-live="polite"></p></div></div>
+      <div class="fin"><button type="button" class="btn-fin" data-sec="inicio">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="cuadricula" id="a1" data-sec><div class="wrap">
+          <div class="sh fu"><div class="sh-n">01<span>ESTRUCTURA</span></div><div><p class="mono">2.1 · Quién decide y quién supervisa</p><h2>Gobierno corporativo y <em>gestión de la sostenibilidad</em></h2><p class=sh-meta>2 min de lectura</p></div></div>
+          <div class="lect fu"><p>El gobierno corporativo es el conjunto de órganos, reglas y relaciones mediante el cual se toman las decisiones más importantes de una empresa y se supervisa la gestión de quienes la administran. Dentro de esta estructura, la junta de accionistas representa a los propietarios, el directorio define la orientación estratégica y supervisa a la gerencia, mientras que esta última se encarga de dirigir las operaciones cotidianas de la organización.</p><p>En términos prácticos, un adecuado gobierno corporativo permite responder tres preguntas fundamentales: quién toma las decisiones, con qué información se toman y ante quién se responde por sus resultados. Cuando estas responsabilidades no están claramente definidas, las decisiones pueden concentrarse en pocas personas, los problemas pueden detectarse de manera tardía y la rendición de cuentas puede debilitarse.</p><p>La relación entre gobierno corporativo y sostenibilidad es directa. Los asuntos sociales y ambientales pueden generar impactos relevantes sobre la operación, la reputación y la continuidad de una empresa. Un riesgo de contaminación, un problema laboral dentro de la cadena de proveedores o una nueva exigencia de un cliente pueden requerir decisiones que involucren recursos, cambios en los procesos e incluso modificaciones en la estrategia. Si estos asuntos no llegan a los órganos responsables de la toma de decisiones, tienden a ser tratados únicamente como problemas operativos y, en muchos casos, reciben atención cuando ya han generado consecuencias para la organización.</p><p>Por ejemplo, el jefe de planta de una empresa puede conocer desde hace varios meses que las aguas residuales no están siendo tratadas adecuadamente. Si no existe un mecanismo para comunicar esta información a la gerencia o al directorio, el problema puede mantenerse hasta que sea identificado por la comunidad, una autoridad o un cliente durante una auditoría. En ese momento, la empresa deja de gestionar de manera preventiva un impacto ambiental y pasa a enfrentar una situación que puede generar consecuencias legales, económicas y reputacionales.</p></div><div class="hint fu"><i>👆</i><span><b>Sigue la cadena.</b> Pulsa <b>Siguiente eslabón</b> para ver qué pasa cuando un problema ambiental no llega a quien decide. Pulsa <b>↺ Reiniciar</b> para empezar de nuevo.</span></div><div class="caja fu cadena" data-cadena data-k="a1" data-sello="cadena"><p class="mono" style="color:var(--oro-txt)">Cuando la información no sube</p><ol><li>El jefe de planta sabe que las aguas residuales no se tratan bien</li><li>No existe un mecanismo para informar a la gerencia o al directorio</li><li>El problema se mantiene durante meses</li><li>La comunidad, una autoridad o un cliente lo detecta en una auditoría</li><li>La empresa enfrenta consecuencias legales, económicas y reputacionales</li></ol><div class="fila"><button type="button" class="btn-oro cn">Siguiente eslabón ↓</button><button type="button" class="btn-l cr">↺ Reiniciar</button></div><p class="act-cierre">✓ La empresa dejó de gestionar el impacto de forma preventiva y pasó a reaccionar ante una crisis.</p></div><div class="hint fu"><i>👆</i><span><b>Une cada órgano con su función.</b> Toca un órgano a la izquierda y luego su función a la derecha. Las parejas correctas se marcan en verde.</span></div><div class="caja fu emp" data-emp data-k="a1-emp"><div class="emp-col"><button type="button" data-k="0">Junta de accionistas</button><button type="button" data-k="1">Directorio</button><button type="button" data-k="2">Gerencia</button></div><div class="emp-col"><button type="button" data-k="1">Define la orientación estratégica y supervisa a la gerencia</button><button type="button" data-k="2">Dirige las operaciones cotidianas</button><button type="button" data-k="0">Representa a los propietarios</button></div><p class="emp-fb" aria-live="polite">Toca un elemento de la izquierda y luego su pareja.</p></div><div class="lect fu"><p>Desde la perspectiva directiva, incorporar la sostenibilidad al gobierno corporativo implica reconocer que su gestión no puede depender únicamente de la buena voluntad de un área o de determinadas personas. Es necesario establecer responsabilidades, mecanismos de supervisión y espacios de toma de decisiones que permitan integrar los asuntos económicos, sociales y ambientales dentro de la gestión general de la empresa.</p><p>En este proceso, la información cumple un papel fundamental. El directorio solo puede supervisar aquellos aspectos sobre los cuales dispone de información suficiente y oportuna. Si sus sesiones se concentran exclusivamente en los estados financieros, las ventas o los resultados operativos, difícilmente podrá identificar de manera anticipada problemas relacionados con reclamos de las comunidades, accidentes laborales, incumplimientos ambientales o riesgos asociados a los proveedores. Por esta razón, una de las primeras acciones para fortalecer el gobierno de la sostenibilidad consiste en incorporar información social y ambiental relevante dentro de los mecanismos habituales de seguimiento y toma de decisiones de la organización.</p></div><div class="navy-box fu"><p class="mono">Idea clave</p><p>Un buen gobierno corporativo responde tres preguntas: <strong>quién toma las decisiones, con qué información y ante quién se responde</strong>. Si lo social y lo ambiental no llegan al directorio, se tratan tarde y como problemas operativos.</p></div><div class="alarma fu"><p class="mono">Punto de atención</p><p>El directorio solo puede supervisar aquello sobre lo que recibe información suficiente y oportuna. Si sus sesiones se concentran en ventas y estados financieros, los riesgos sociales y ambientales quedan fuera de su vista.</p></div><details class="pensar fu"><summary><i>?</i><span>¿Por qué la sostenibilidad no puede depender solo de la buena voluntad de un área?</span><em>Ver respuesta</em></summary><div class="pensar-r"><p>Porque sin responsables definidos, mecanismos de supervisión y espacios de decisión, los asuntos sociales y ambientales no llegan a quienes deciden y reciben atención cuando ya generaron consecuencias.</p></div></details><div class="fin"><button type="button" class="btn-fin" data-sec="a1">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="" id="a2" data-sec><div class="wrap">
+          <div class="sh fu"><div class="sh-n">02<span>ENFOQUES</span></div><div><p class="mono">2.2 · Accionistas o grupos de interés</p><h2>Enfoques del gobierno corporativo <em>y creación de valor</em></h2><p class=sh-meta>2 min de lectura</p></div></div>
+          <div class="lect fu"><p>Existen dos perspectivas principales para comprender el propósito del gobierno corporativo. La primera corresponde al enfoque de los accionistas, según el cual una de las principales responsabilidades del directorio consiste en proteger los intereses de los propietarios y asegurar que la gerencia actúe en favor de la creación de valor para la empresa. Esta perspectiva se relaciona con lo propuesto por Friedman (1970), quien sostiene que la principal responsabilidad social de la empresa es aumentar sus utilidades, siempre que actúe dentro del marco legal y de las normas éticas de la sociedad. Desde este enfoque, las decisiones del directorio deberían orientarse principalmente a proteger los intereses de los accionistas y asegurar el uso eficiente de los recursos de la organización.</p><p>La segunda perspectiva corresponde al enfoque de los grupos de interés. Desde esta visión, la empresa no responde únicamente ante sus propietarios, sino también frente a aquellos actores que pueden verse afectados por sus decisiones o influir en su desempeño, entre ellos trabajadores, clientes, proveedores, comunidades y autoridades (Crane et al., 2019). En este caso, el directorio debe considerar intereses diversos y evaluar de qué manera las decisiones empresariales pueden generar efectos económicos, sociales y ambientales sobre estos grupos.</p></div><div class="hint fu"><i>👆</i><span><b>Escucha a cada testigo.</b> Lee cada declaración y decide qué enfoque la sostiene: el de <b>accionistas</b> o el de <b>grupos de interés</b>. Verás al momento si acertaste. Son seis declaraciones, todas tomadas de este apartado.</span></div><div class="caja fu juicio" data-juicio="[[&quot;La principal responsabilidad social de la empresa es aumentar sus utilidades dentro de la ley y la ética.&quot;, 0, &quot;Es la postura de Friedman (1970), base del enfoque de accionistas.&quot;], [&quot;La empresa también responde ante trabajadores, clientes, proveedores, comunidades y autoridades.&quot;, 1, &quot;Es el centro del enfoque de grupos de interés (Crane et al., 2019).&quot;], [&quot;El directorio debe asegurar que la gerencia actúe a favor del valor para los propietarios.&quot;, 0, &quot;Proteger los intereses de los propietarios es la prioridad del enfoque de accionistas.&quot;], [&quot;Ante el reclamo por ruido, conviene reorganizar turnos o instalar barreras acústicas.&quot;, 1, &quot;Considera que una relación conflictiva con la comunidad afecta la continuidad y la reputación.&quot;], [&quot;Si la planta opera dentro de sus permisos, el reclamo por ruido no es un problema.&quot;, 0, &quot;Mira la decisión solo desde el cumplimiento y los intereses de los accionistas.&quot;], [&quot;Las exigencias de los clientes y la relación con la comunidad permiten generar valor en el tiempo.&quot;, 1, &quot;Así el cuestionario del cliente deja de ser un costo y pasa a ser parte de la creación de valor.&quot;]]" data-k="a2" data-sello="juicio"><p class="mono" style="color:var(--oro-txt)">El directorio en audiencia</p><div class="j-banc"><div><b>⚖️ Enfoque de accionistas</b><span class="j-c0">0</span></div><div><b>🤝 Enfoque de grupos de interés</b><span class="j-c1">0</span></div></div><p class="mono j-n"></p><p class="j-test"></p><div class="fila"><button type="button" class="btn-n j-btn" data-s="0">⚖️ Enfoque de accionistas</button><button type="button" class="btn-oro j-btn" data-s="1">🤝 Enfoque de grupos de interés</button></div><p class="fb" aria-live="polite"></p><p class="act-cierre">✓ En la práctica los dos enfoques no son opuestos: descuidar a los grupos de interés termina afectando también a los accionistas.</p></div><div class="lect fu"><p>En la práctica, los dos enfoques no son totalmente opuestos. Una empresa que descuida las condiciones laborales, la relación con sus clientes o los impactos sobre la comunidad puede terminar afectando también los intereses de sus accionistas, por ejemplo, a través de conflictos, pérdida de clientes, sanciones o daños reputacionales. Por esta razón, muchas organizaciones buscan generar valor para sus propietarios reconociendo, al mismo tiempo, que este depende de la calidad de las relaciones que mantienen con sus principales grupos de interés.</p><p>Para el directorio de Alimentos del Valle, esta diferencia tiene una implicación concreta. Si la empresa analiza sus decisiones únicamente desde la perspectiva de los accionistas, el cuestionario solicitado por el cliente podría percibirse como un requisito adicional que genera costos. En cambio, si incorpora la perspectiva de los grupos de interés, puede entender que las exigencias de los clientes, las condiciones de los trabajadores y la relación con la comunidad forman parte de los factores que permiten mantener la operación y generar valor en el tiempo.</p><p>Esta diferencia puede observarse, por ejemplo, ante el reclamo de una comunidad por el ruido generado por una planta que opera durante la noche. Un directorio centrado exclusivamente en el cumplimiento legal podría considerar que no existe un problema mientras la empresa opere dentro de los límites establecidos en sus permisos. Desde una perspectiva de grupos de interés, en cambio, el directorio podría evaluar medidas como reorganizar determinados turnos o instalar barreras acústicas, considerando que una relación conflictiva con la comunidad puede afectar posteriormente la continuidad de las operaciones, la reputación y los resultados de la empresa.</p></div><div class="navy-box fu"><p class="mono">Idea clave</p><p>Los dos enfoques no son totalmente opuestos: el valor para los propietarios <strong>depende de la calidad de las relaciones</strong> con trabajadores, clientes y comunidades.</p></div><div class="alarma fu"><p class="mono">Punto de atención</p><p>Visto solo desde los accionistas, el cuestionario del cliente parece un costo adicional. Desde los grupos de interés, es parte de lo que mantiene la operación y genera valor.</p></div><details class="pensar fu"><summary><i>?</i><span>¿Cómo puede afectar a los accionistas descuidar a los grupos de interés?</span><em>Ver respuesta</em></summary><div class="pensar-r"><p>A través de conflictos, pérdida de clientes, sanciones o daños reputacionales, que terminan reduciendo el valor de la empresa.</p></div></details><div class="fin"><button type="button" class="btn-fin" data-sec="a2">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="arena" id="a3" data-sec><div class="wrap">
+          <div class="sh fu"><div class="sh-n">03<span>FAMILIA</span></div><div><p class="mono">2.3 · La realidad de la empresa familiar</p><h2>Desafíos del gobierno corporativo <em>en Ecuador</em></h2><p class=sh-meta>3 min de lectura</p></div></div>
+          <div class="cifras fu"><div><b><span data-cuenta="86">0</span>%</b><span>de las compañías activas analizadas en 2018 eran familiares</span></div><div><b><span data-cuenta="63,2">0</span>%</b><span>de ellas: la familia tenía alto poder de decisión</span></div></div><div class="lect fu"><p>La estructura del gobierno corporativo adquiere características particulares en las empresas familiares, que representan una parte importante del tejido empresarial ecuatoriano. Como se mencionó anteriormente, alrededor del 86 % de las compañías activas analizadas en 2018 eran empresas familiares y, en el 63,2 % de ellas, la familia presentaba un nivel alto de poder de decisión sobre la empresa (Camino-Mogro &amp; Bermudez-Barrezueta, 2018). Esta realidad hace necesario analizar el gobierno corporativo considerando no solo la relación entre accionistas y gerentes, sino también la influencia que ejerce la familia propietaria sobre la toma de decisiones.</p><p>En este tipo de organizaciones, una misma persona puede desempeñar simultáneamente varios roles, por ejemplo, ser miembro de la familia fundadora, accionista y gerente de la empresa. Esta configuración puede generar ventajas importantes, como una visión de largo plazo, un mayor sentido de pertenencia y una preocupación más directa por la reputación y continuidad del negocio. Sin embargo, también puede generar dificultades cuando las decisiones se concentran en pocas personas, los intereses familiares se confunden con los intereses de la empresa o los conflictos entre miembros de la familia interfieren en la gestión.</p></div><div class="hint fu"><i>👆</i><span><b>Juega: ¿ventaja o riesgo?</b> Lee cada carta y decide si describe una ventaja o un riesgo del gobierno en una empresa familiar. Al final verás tu puntaje.</span></div><div class="mesa fu" data-juego="[[&quot;Una visión de largo plazo para el negocio&quot;, &quot;d&quot;, &quot;La continuidad del negocio familiar favorece mirar lejos.&quot;], [&quot;Las decisiones se concentran en pocas personas&quot;, &quot;i&quot;, &quot;Sin contrapesos, otros grupos de interés pueden verse afectados.&quot;], [&quot;Un mayor sentido de pertenencia&quot;, &quot;d&quot;, &quot;Es una de las ventajas que describe el texto.&quot;], [&quot;Los intereses familiares se confunden con los de la empresa&quot;, &quot;i&quot;, &quot;Por eso hacen falta reglas que separen familia y gestión.&quot;], [&quot;Preocupación directa por la reputación y la continuidad&quot;, &quot;d&quot;, &quot;La familia asocia su nombre con el de la empresa.&quot;], [&quot;Los conflictos entre familiares interfieren en la gestión&quot;, &quot;i&quot;, &quot;El consejo de familia ayuda a tratarlos sin trasladarlos a la empresa.&quot;], [&quot;Los compromisos dependen solo del liderazgo del fundador&quot;, &quot;i&quot;, &quot;Pueden debilitarse cuando llega una nueva generación.&quot;]]" data-k="a3" data-sello="juego"><div class="mesa-juego"><div class="mazo-c"><div class="cartac"><p class="mono cartac-n"></p><b class="cartac-t"></b></div></div><div class="mesa-btns"><button type="button" class="b-fil" data-r="i">← ⚠️ Riesgo</button><button type="button" class="b-ges" data-r="d">✨ Ventaja →</button></div></div><div class="mesa-fin"><p class="mono" style="color:var(--oro)">Resultado</p><b class="mesa-res"></b><p style="color:#C9D6EA;margin:6px 0 14px">cartas bien ubicadas</p><button type="button" class="btn-oro mesa-re">Jugar de nuevo</button></div><p class="mesa-fb" aria-live="polite"></p><div class="pilas"><div class="pila"><p class="mono">⚠️ Riesgo</p><ul class="pila-i"></ul></div><div class="pila"><p class="mono">✨ Ventaja</p><ul class="pila-d"></ul></div></div></div><div class="lect fu"><p>A diferencia de las grandes empresas con una propiedad más dispersa, en las empresas familiares uno de los principales desafíos de gobierno puede estar relacionado con la concentración del poder de decisión en los accionistas mayoritarios. Cuando no existen mecanismos adecuados de supervisión y contrapeso, determinadas decisiones pueden afectar a socios minoritarios, trabajadores u otros grupos de interés. Por esta razón, la profesionalización del gobierno corporativo requiere establecer reglas claras que permitan diferenciar los asuntos de la familia de aquellos vinculados con la gestión de la empresa.</p><p>Entre los mecanismos que pueden contribuir a este proceso se encuentran el protocolo familiar, que establece acuerdos sobre la relación entre la familia, la propiedad y la empresa; el consejo de familia, que permite tratar asuntos propios de la familia sin trasladarlos directamente a la gestión empresarial; y la incorporación de directores externos o independientes, que pueden aportar una perspectiva diferente en la toma de decisiones. Estos mecanismos no buscan reducir la participación de la familia, sino establecer una estructura que permita ordenar responsabilidades y fortalecer la continuidad de la organización.</p><p>Por ejemplo, en una empresa donde el fundador continúa concentrando las principales decisiones, sus valores personales pueden orientar durante muchos años la relación con los trabajadores, la comunidad y el medio ambiente. Sin embargo, si estos compromisos dependen únicamente de su liderazgo y no se traducen en políticas, procedimientos o metas organizacionales, pueden debilitarse cuando la dirección pase a una nueva generación. En este sentido, profesionalizar el gobierno de una empresa familiar no implica perder su identidad, sino transformar determinados valores y compromisos en reglas que puedan mantenerse en el tiempo.</p><p>Este aspecto adquiere especial importancia durante los procesos de sucesión. El cambio generacional no supone únicamente transferir la propiedad o la dirección de la empresa, sino también definir qué principios, prácticas y compromisos deben mantenerse en la nueva etapa. Cuando los compromisos con los trabajadores, la comunidad o el medio ambiente se encuentran incorporados en políticas, protocolos y objetivos empresariales, tienen mayores posibilidades de mantenerse más allá de la persona que los impulsó inicialmente. Por esta razón, establecer estas reglas antes de que se produzca la sucesión puede contribuir a reducir conflictos y facilitar la continuidad de la gestión y de los compromisos de sostenibilidad de la empresa.</p></div><div class="navy-box fu"><p class="mono">Idea clave</p><p>Profesionalizar el gobierno de una empresa familiar <strong>no es perder su identidad</strong>: es convertir valores y compromisos en reglas que se mantengan en el tiempo, también después de la sucesión.</p></div><div class="alarma fu"><p class="mono">Punto de atención</p><p>Si los compromisos con trabajadores, comunidad y ambiente dependen solo del fundador y no están en políticas, procedimientos o metas, pueden debilitarse en el cambio generacional.</p></div><details class="pensar fu"><summary><i>?</i><span>¿Por qué conviene definir las reglas antes de la sucesión?</span><em>Ver respuesta</em></summary><div class="pensar-r"><p>Porque los compromisos incorporados en políticas, protocolos y objetivos sobreviven a la persona que los impulsó, lo que reduce conflictos y facilita la continuidad.</p></div></details><div class="fin"><button type="button" class="btn-fin" data-sec="a3">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="" id="a4" data-sec><div class="wrap">
+          <div class="sh fu"><div class="sh-n">04<span>MARCOS</span></div><div><p class="mono">2.4 · Referencias para un buen gobierno</p><h2>Marcos de un buen gobierno corporativo <em>para la sostenibilidad</em></h2><p class=sh-meta>5 min de lectura</p></div></div>
+          <div class="lect fu"><p>La referencia internacional más reconocida en esta materia son los Principios de Gobierno Corporativo del G20 y de la Organización para la Cooperación y el Desarrollo Económicos (OCDE, 2023). Estos principios incorporan un capítulo específico sobre sostenibilidad y resiliencia, reconociendo que el gobierno corporativo también debe contribuir a que las empresas identifiquen y gestionen riesgos y oportunidades que pueden afectar su continuidad en el tiempo. Desde esta perspectiva, el directorio no solo debe supervisar los resultados financieros y la estrategia empresarial, sino también considerar aquellos asuntos sociales y ambientales que puedan generar efectos relevantes sobre el desempeño y la capacidad de adaptación de la organización.</p><p>En Ecuador, la Superintendencia de Compañías, Valores y Seguros (SCVS, 2020) aprobó las Normas Ecuatorianas para el Buen Gobierno Corporativo, que constituyen una referencia para fortalecer la dirección, supervisión y transparencia de las compañías. Estas normas pueden ser adoptadas total o parcialmente por las empresas bajo su control y adquieren carácter obligatorio cuando su aplicación se incorpora expresamente en el estatuto de la compañía. En el caso de las empresas familiares medianas, su adopción es voluntaria y puede contribuir a formalizar la toma de decisiones y fortalecer la confianza de clientes, entidades financieras, socios y otros grupos de interés.</p><p>Las referencias nacionales e internacionales coinciden en algunos elementos fundamentales. Entre ellos se encuentran la necesidad de definir con claridad las funciones del directorio, asegurar que sus miembros dispongan de información suficiente para supervisar los principales riesgos de la organización e incorporar mecanismos que favorezcan una toma de decisiones más objetiva. En este sentido, la participación de miembros independientes puede aportar criterios externos y reducir la concentración de las decisiones en la familia propietaria o en la gerencia. De igual manera, la transparencia requiere que la empresa comunique información relevante sobre su desempeño, incluyendo progresivamente aspectos financieros y no financieros.</p><p>Estas recomendaciones no se limitan a las grandes empresas o a aquellas que cotizan en los mercados de valores. Su aplicación puede adaptarse al tamaño, estructura y características de cada organización. Para una empresa mediana, fortalecer el gobierno corporativo puede comenzar con acciones relativamente sencillas, como definir responsabilidades, mejorar la información que recibe el directorio, documentar las decisiones adoptadas e incorporar de manera periódica la revisión de riesgos económicos, sociales y ambientales.</p><p>Otro aspecto relevante es la evaluación del propio directorio. Así como este órgano supervisa el desempeño de la gerencia, también resulta conveniente revisar periódicamente su funcionamiento. Esta evaluación puede considerar si las reuniones abordan los asuntos estratégicos de mayor importancia, si los miembros reciben información suficiente y oportuna, si cuentan con los conocimientos requeridos para enfrentar los desafíos de la empresa y si existe seguimiento sobre las decisiones adoptadas. Este ejercicio permite identificar oportunidades de mejora sin necesidad de introducir cambios complejos en la estructura de gobierno.</p></div><div class="hint fu"><i>👆</i><span><b>Pasa la lupa.</b> Esta es la ficha de un directorio. Pulsa <b>Pasar la lupa</b> y toca cada frase resaltada para descubrir qué brecha de gobierno revela.</span></div><div class="fu" data-lupa="[&quot;&lt;b&gt;Pocas reuniones:&lt;/b&gt; con dos sesiones al año es difícil supervisar los riesgos a tiempo.&quot;, &quot;&lt;b&gt;Sin miembros independientes:&lt;/b&gt; faltan contrapesos y conocimientos especializados, por ejemplo en riesgos ambientales o derechos laborales.&quot;, &quot;&lt;b&gt;Agenda solo comercial:&lt;/b&gt; sin información social y ambiental, el directorio no ve esos riesgos.&quot;, &quot;&lt;b&gt;Sin seguimiento:&lt;/b&gt; la autoevaluación del directorio debería revisar si se da seguimiento a lo decidido.&quot;]" data-k="a4" data-sello="lupa"><div class="empaque"><p class="mono">Ficha simulada · ejemplo del apartado</p><p class="empaque-t">Ficha del directorio</p><p>El directorio <mark>se reúne dos veces al año</mark>, está <mark>conformado exclusivamente por familiares</mark> y <mark>concentra sus sesiones en ventas y precios</mark>. <mark>No hay seguimiento de las decisiones</mark> adoptadas.</p></div><div class="lupa-pie"><button type="button" class="btn-oro b-lupa">🔍 Pasar la lupa</button></div><p class="lupa-d" aria-live="polite">Las frases que revelan una brecha aparecerán resaltadas.</p><p class="act-cierre">✓ Estas brechas no implican una mala gestión comercial, pero sí la necesidad de fortalecer la estructura de gobierno.</p></div><div class="lect fu"><p>Este marco constituye un punto de referencia útil para identificar brechas en la estructura y funcionamiento del gobierno corporativo de una empresa. Por ejemplo, una organización cuyo directorio se reúne únicamente dos veces al año, está conformado exclusivamente por familiares y concentra sus sesiones en la revisión de ventas y precios puede presentar limitaciones para supervisar otros asuntos relevantes. La ausencia de miembros independientes, mecanismos de seguimiento o información sobre riesgos sociales y ambientales no implica necesariamente una gestión comercial deficiente, pero sí puede evidenciar la necesidad de fortalecer su estructura de gobierno para responder de mejor manera a los desafíos que afectan la continuidad y sostenibilidad de la organización.</p></div><h3 class="lect-h fu"><strong>Organización del gobierno de la sostenibilidad</strong></h3><div class="lect fu"><p>Gobernar la sostenibilidad implica definir con claridad quién supervisa estos asuntos, quién es responsable de su gestión y cómo se informa sobre los avances alcanzados. En una empresa mediana, esta estructura puede organizarse en distintos niveles, cada uno con funciones específicas y mecanismos de seguimiento, como se muestra en la Tabla 3.</p></div><div class="hint fu"><i>👆</i><span><b>Recorre los niveles.</b> Toca cada nivel para ver su función, un ejemplo de decisión y la evidencia de que funciona.</span></div><div class="caja fu niveles" data-niveles="[[&quot;Nivel&quot;, &quot;Función principal&quot;, &quot;Ejemplo de decisión&quot;, &quot;Evidencia de que funciona&quot;], [&quot;Directorio&quot;, &quot;Supervisar y aprobar&quot;, &quot;Aprobar la política de sostenibilidad y las metas&quot;, &quot;Actas con discusión de asuntos de sostenibilidad&quot;], [&quot;Comité del directorio&quot;, &quot;Analizar y recomendar&quot;, &quot;Revisar los principales riesgos e impactos&quot;, &quot;Informes periódicos al directorio&quot;], [&quot;Gerencia general&quot;, &quot;Integrar en la gestión&quot;, &quot;Asignar responsables y recursos a las áreas&quot;, &quot;Metas de sostenibilidad en los planes de cada área&quot;], [&quot;Responsable de sostenibilidad&quot;, &quot;Coordinar y medir&quot;, &quot;Recopilar datos y preparar informes&quot;, &quot;Indicadores actualizados y verificables&quot;], [&quot;Áreas operativas&quot;, &quot;Ejecutar&quot;, &quot;Aplicar criterios en compras, producción y talento humano&quot;, &quot;Cumplimiento de procedimientos y metas&quot;]]" data-k="a4-niv"><div class="nv-esc"><button type="button" class="nv" data-i="1" style="--w:58.0%"><span>1</span>Directorio</button><button type="button" class="nv" data-i="2" style="--w:68.5%"><span>2</span>Comité del directorio</button><button type="button" class="nv" data-i="3" style="--w:79.0%"><span>3</span>Gerencia general</button><button type="button" class="nv" data-i="4" style="--w:89.5%"><span>4</span>Responsable de sostenibilidad</button><button type="button" class="nv" data-i="5" style="--w:100.0%"><span>5</span>Áreas operativas</button></div><div class="nv-panel"><p class="mono">Tabla 3. Niveles del gobierno de la sostenibilidad</p><p>Toca un nivel para ver su función, un ejemplo de decisión y la evidencia de que funciona.</p></div></div><details class="tabla-det fu"><summary>Ver la Tabla 3 completa</summary><div class="tabla fu"><h4>Tabla 3. Niveles del gobierno de la sostenibilidad</h4><div class="tabla-s"><table><thead><tr><th>Nivel</th><th>Función principal</th><th>Ejemplo de decisión</th><th>Evidencia de que funciona</th></tr></thead><tbody><tr><td>Directorio</td><td>Supervisar y aprobar</td><td>Aprobar la política de sostenibilidad y las metas</td><td>Actas con discusión de asuntos de sostenibilidad</td></tr><tr><td>Comité del directorio</td><td>Analizar y recomendar</td><td>Revisar los principales riesgos e impactos</td><td>Informes periódicos al directorio</td></tr><tr><td>Gerencia general</td><td>Integrar en la gestión</td><td>Asignar responsables y recursos a las áreas</td><td>Metas de sostenibilidad en los planes de cada área</td></tr><tr><td>Responsable de sostenibilidad</td><td>Coordinar y medir</td><td>Recopilar datos y preparar informes</td><td>Indicadores actualizados y verificables</td></tr><tr><td>Áreas operativas</td><td>Ejecutar</td><td>Aplicar criterios en compras, producción y talento humano</td><td>Cumplimiento de procedimientos y metas</td></tr></tbody></table></div><p class=fuente>Fuente: elaboración propia a partir de OCDE (2023) y SCVS (2020)</p></div></details><div class="lect fu"><p>En la Tabla 3 se observa que cada nivel cumple una función específica dentro del gobierno de la sostenibilidad. Sin embargo, la estructura solo resulta efectiva cuando existe una adecuada articulación entre ellos y la información fluye hacia los niveles donde se toman las decisiones. En este sentido, una empresa puede contar con un responsable de sostenibilidad, pero si este no dispone de mecanismos para informar al directorio, los asuntos relevantes difícilmente serán incorporados en la toma de decisiones estratégicas.</p><p>La composición del directorio también influye en este proceso. En una empresa familiar, un directorio conformado únicamente por miembros de la familia puede facilitar la toma de decisiones, pero también puede limitar la existencia de contrapesos y la incorporación de conocimientos especializados en temas como riesgos ambientales, derechos laborales o mercados internacionales. Por esta razón, la participación de miembros independientes o la creación de un comité encargado de revisar los asuntos de sostenibilidad puede contribuir a fortalecer la supervisión y mejorar la calidad de las decisiones.</p><p>Para una empresa familiar mediana, esta estructura puede desarrollarse de manera gradual. Un primer paso consiste en que el directorio defina una política de sostenibilidad en la que se establezcan los principales compromisos y prioridades de la organización. Posteriormente, puede asignarse la supervisión de estos asuntos a un comité nuevo o existente, designar un responsable encargado de coordinar la gestión y establecer mecanismos para que la información relevante llegue periódicamente al directorio. De manera paralela, las metas de sostenibilidad pueden incorporarse progresivamente en los planes de las diferentes áreas y acompañarse de indicadores que permitan evaluar los avances alcanzados.</p><p>Volviendo al caso de Alimentos del Valle, el cuestionario del cliente plantea precisamente quién es responsable de supervisar la sostenibilidad dentro de la empresa. La respuesta no puede limitarse a señalar a la fundación o a un área específica. La organización necesita demostrar que estos asuntos forman parte de su estructura de gobierno, que existen responsables claramente definidos y que el directorio recibe información para supervisar su cumplimiento. No obstante, esta estructura requiere también principios que orienten las decisiones y mecanismos que aseguren una conducta coherente dentro de la organización, aspectos que se abordan en el siguiente apartado.</p></div><div class="navy-box fu"><p class="mono">Idea clave</p><p>Gobernar la sostenibilidad es definir <strong>quién supervisa, quién gestiona y cómo se informa</strong>. La estructura solo funciona si la información fluye hasta donde se toman las decisiones.</p></div><div class="alarma fu"><p class="mono">Punto de atención</p><p>Tener un responsable de sostenibilidad no basta: si no hay un mecanismo para que informe al directorio, los asuntos relevantes no llegarán a las decisiones estratégicas.</p></div><details class="pensar fu"><summary><i>?</i><span>¿Por dónde puede empezar una empresa mediana a fortalecer su gobierno?</span><em>Ver respuesta</em></summary><div class="pensar-r"><p>Con acciones sencillas: definir responsabilidades, mejorar la información que recibe el directorio, documentar las decisiones y revisar periódicamente los riesgos económicos, sociales y ambientales.</p></div></details><div class="fin"><button type="button" class="btn-fin" data-sec="a4">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="arena" id="lab" data-sec><div class="wrap"><div class="sh fu"><div class="sh-n">★<span>LABORATORIO</span></div><div><p class="mono">Recurso interactivo</p><h2>Laboratorio <em>de gobierno</em></h2><p class=sh-meta>5 min</p></div></div>
+      <p class="lab-intro fu">Pon a prueba lo que sabes sobre los mecanismos de la empresa familiar y sobre quién hace qué en el gobierno de la sostenibilidad.</p><h3 class="lab-h fu">Tres mecanismos para ordenar la empresa familiar</h3><div class="hint fu"><i>👆</i><span><b>Gira las tarjetas.</b> Intenta recordar para qué sirve cada mecanismo y luego tócalo para comprobarlo.</span></div><div class="flips fu" data-k="lab0"><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="mono">Mecanismo 1</span><span class="flip-t">Protocolo familiar</span><span class="flip-h">Toca para girar ↻</span></span><span class="flip-b"><b>Protocolo familiar</b>Establece acuerdos sobre la relación entre la familia, la propiedad y la empresa.</span></span></button><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="mono">Mecanismo 2</span><span class="flip-t">Consejo de familia</span><span class="flip-h">Toca para girar ↻</span></span><span class="flip-b"><b>Consejo de familia</b>Permite tratar los asuntos propios de la familia sin trasladarlos directamente a la gestión empresarial.</span></span></button><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="mono">Mecanismo 3</span><span class="flip-t">Directores independientes</span><span class="flip-h">Toca para girar ↻</span></span><span class="flip-b"><b>Directores independientes</b>Aportan una perspectiva externa y criterios objetivos, y reducen la concentración de las decisiones.</span></span></button></div><h3 class="lab-h fu">¿A qué nivel le corresponde?</h3><div class="hint fu"><i>👆</i><span><b>Clasifica cada decisión.</b> Lee la tarjeta y toca el nivel de gobierno al que le corresponde. La tarjeta del nivel correcto se ilumina. Son cinco decisiones, todas de la Tabla 3.</span></div><div class="caja fu cxc" data-cxc="[[&quot;Aprobar la política de sostenibilidad y las metas&quot;, 0], [&quot;Recopilar datos y preparar informes&quot;, 3], [&quot;Aplicar criterios en compras, producción y talento humano&quot;, 4], [&quot;Revisar los principales riesgos e impactos&quot;, 1], [&quot;Asignar responsables y recursos a las áreas&quot;, 2]]" data-k="lab1" data-sello="lab"><div class="cxc-card"><p class="mono cxc-n"></p><p class="cxc-t"></p></div><p class="cxc-q mono">¿A qué nivel le corresponde?</p><div class="cxc-cats"><button type="button" data-c="0">Directorio</button><button type="button" data-c="1">Comité</button><button type="button" data-c="2">Gerencia general</button><button type="button" data-c="3">Responsable de sostenibilidad</button><button type="button" data-c="4">Áreas operativas</button></div><p class="fb" aria-live="polite"></p><button type="button" class="btn-l cxc-re" style="display:none">↺ Volver a intentarlo</button></div><div class="fin"><button type="button" class="btn-fin" data-sec="lab">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="cuadricula" id="palabras" data-sec><div class="wrap"><div class="sh fu"><div class="sh-n">◆<span>VOCABULARIO</span></div><div><p class="mono">Palabras clave del subtema</p><h2>El mapa <em>de las palabras</em></h2></div></div>
+      <div class="hint fu"><i>👆</i><span><b>Explora el mapa.</b> Toca cada término para leer su definición. Cuando leas todos, se desbloquea la adivinanza.</span></div>
+      <div class="kwmap fu" data-kwmap="[[&quot;Gobierno corporativo&quot;, &quot;Conjunto de órganos, reglas y relaciones mediante el cual se dirige y controla una empresa.&quot;], [&quot;Directorio&quot;, &quot;Define la orientación estratégica y supervisa a la gerencia.&quot;], [&quot;Grupos de interés&quot;, &quot;Personas o grupos que pueden afectar a la empresa o verse afectados por ella.&quot;], [&quot;Protocolo familiar&quot;, &quot;Acuerdos sobre la relación entre la familia, la propiedad y la empresa.&quot;], [&quot;Director independiente&quot;, &quot;Miembro externo que aporta criterios objetivos y reduce la concentración de decisiones.&quot;], [&quot;Resiliencia&quot;, &quot;Capacidad de una organización para anticipar, absorber y adaptarse a las crisis.&quot;]]"><div class="kw-red"></div><div class="kw-ficha"><p class="mono kw-n"></p><b class="kw-t">Toca un término del mapa</b><p class="kw-d">Te sugerimos empezar por el del centro.</p><button type="button" class="kw-lock">🔒 Adivinanza bloqueada</button></div></div>
+      <div id="adivina" class="bloq fu"><div class="hint fu"><i>🧩</i><span><b>¿Qué término soy?</b> La primera pista vale 3 puntos y cada pista extra resta uno. Elige el término cuando lo sepas.</span></div>
+      <div class="caja adv" data-adv="[{&quot;pistas&quot;: [&quot;Es un conjunto de órganos, reglas y relaciones.&quot;, &quot;Responde quién decide, con qué información y ante quién.&quot;, &quot;La OCDE y la SCVS tienen principios y normas sobre él.&quot;], &quot;respuesta&quot;: &quot;Gobierno corporativo&quot;, &quot;opciones&quot;: [&quot;Gobierno corporativo&quot;, &quot;Protocolo familiar&quot;, &quot;Resiliencia&quot;]}, {&quot;pistas&quot;: [&quot;Aporta una mirada externa a las decisiones.&quot;, &quot;Reduce la concentración del poder en la familia o la gerencia.&quot;, &quot;No pertenece a la familia propietaria.&quot;], &quot;respuesta&quot;: &quot;Director independiente&quot;, &quot;opciones&quot;: [&quot;Consejo de familia&quot;, &quot;Director independiente&quot;, &quot;Grupos de interés&quot;]}]"><p class="mono adv-n"></p><p class="adv-sub"><b class="adv-pts">3</b> puntos posibles</p><div class="adv-p"></div>
+        <div class="fila"><button type="button" class="btn-l adv-r">🔓 Otra pista (−1)</button><button type="button" class="btn-oro adv-sig" style="display:none">Siguiente adivinanza →</button></div><div class="chips adv-o"></div><p class="fb" aria-live="polite"></p></div>
+      <p class="bloq-msg">🔒 Lee todos los términos del mapa para desbloquear la adivinanza.</p></div><div class="fin"><button type="button" class="btn-fin" data-sec="palabras">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="arena" id="nota" data-sec><div class="wrap"><div class="sh fu"><div class="sh-n">✎<span>ENTREGABLE</span></div><div><p class="mono">Aplica lo aprendido al caso</p><h2>Tu respuesta <em>al cliente</em></h2></div></div>
+      <p class="p fu" style="max-width:760px">Ahora eres quien asesora al directorio de Alimentos del Valle. Prepara la respuesta a la primera pregunta del cliente usando las tres preguntas del buen gobierno.</p><div class="hint fu"><i>✍️</i><span><b>Completa la respuesta.</b> Lo que escribas se guarda solo en este navegador. Al terminar, guárdala como PDF o cópiala.</span></div>
+      <div class="nota fu"><div class="nota-hoja" data-nota data-sello="nota"><div class="nota-head mono"><span>Alimentos del Valle S.A. · Directorio</span><span class="nota-n">0/4</span></div><h4>Respuesta del directorio al cliente</h4><div class="nota-campos"><label><span>Quién toma las decisiones sobre sostenibilidad</span><textarea rows="2" data-l="Quién toma las decisiones sobre sostenibilidad" placeholder="Ej.: el directorio aprueba la política y las metas…"></textarea></label><label><span>Con qué información se toman</span><textarea rows="2" data-l="Con qué información se toman" placeholder="Ej.: informe trimestral de riesgos sociales y ambientales…"></textarea></label><label><span>Ante quién se responde por los resultados</span><textarea rows="2" data-l="Ante quién se responde por los resultados" placeholder="Ej.: el responsable informa al comité y este al directorio…"></textarea></label><label><span>Primer paso que propones</span><textarea rows="2" data-l="Primer paso que propones" placeholder="Ej.: incorporar un miembro independiente…"></textarea></label></div></div>
+      <div class="nota-side"><p class="tip">Recuerda la Tabla 3: cada nivel con su función y su evidencia. La respuesta no puede limitarse a la fundación ni a un área.</p><button type="button" class="btn-oro btn-pdf">🖨 Guardar como PDF</button><button type="button" class="btn-l nota-copiar">Copiar el texto</button></div></div><div class="fin"><button type="button" class="btn-fin" data-sec="nota">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section class="cuadricula" id="cierre" data-sec><div class="wrap"><div class="sh fu"><div class="sh-n">✓<span>CHEQUEO</span></div><div><p class="mono">Conclusiones y autochequeo</p><h2>Antes de <em>cerrar el subtema</em></h2></div></div>
+      <p class="cierre-t fu">El gobierno corporativo convierte la sostenibilidad en una responsabilidad de la estructura de la empresa: define quién decide, con qué información y ante quién se responde. En las empresas familiares ecuatorianas, este reto pasa por ordenar la relación entre familia, propiedad y empresa, y por traducir los compromisos en reglas que sobrevivan a la sucesión.</p><div class="hint fu"><i>👆</i><span><b>Repasa las ideas clave.</b> Toca la tarjeta para revelar la idea y usa <b>Siguiente</b> para pasar a la próxima.</span></div>
+      <div class="fu"><button type="button" class="carta" id="carta"><span class="mono" id="carta-k"></span><span class="carta-t" id="carta-t"></span><span class="carta-b" id="carta-b"></span></button>
+      <div class="mazo-nav"><button type="button" class="btn-l" id="mazo-prev">Anterior</button><span id="mazo-n"></span><button type="button" class="btn-l" id="mazo-next">Siguiente</button></div></div>
+      <div class="hint fu"><i>✓</i><span><b>Marca cada criterio</b> que puedas afirmar con honestidad. Es solo para ti: nadie lo revisa.</span></div>
+      <div class="crit fu"><label><input type="checkbox"><span>¿Puedo explicar las tres preguntas que responde un buen gobierno corporativo?</span></label><label><input type="checkbox"><span>¿Distingo el enfoque de accionistas del enfoque de grupos de interés con un ejemplo?</span></label><label><input type="checkbox"><span>¿Sé nombrar dos mecanismos para ordenar el gobierno de una empresa familiar?</span></label><label><input type="checkbox"><span>¿Mi respuesta al cliente indica responsables, información y rendición de cuentas?</span></label><div class="crit-p"><i><em id="crit-b"></em></i><span id="crit-n"></span></div></div><div class="fin"><button type="button" class="btn-fin" data-sec="cierre">Marcar sección como completada</button><span>+10 XP</span></div></div></section><section id="desafio" data-sec><div class="wrap"><div class="sh fu"><div class="sh-n">?<span>DESAFÍO</span></div><div><p class="mono">Desafío final</p><h2>Pon a prueba <em>lo aprendido</em></h2></div></div>
+      <div class="hint fu"><i>👆</i><span><b>Cómo funciona:</b> lee cada pregunta y toca la respuesta que creas correcta. Verás al momento si acertaste, con una breve explicación. Tu puntaje aparece después de la quinta pregunta.</span></div>
+      <div class="quiz fu"><div class="ring"><svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" id="ring-fg" cx="70" cy="70" r="60"/></svg><b id="ring-n">0</b><small class="mono" style="color:var(--soft)">aciertos</small></div><div id="qz-body"></div></div>
+      <div class="sig" id="sig"><p class="mono">Clase 1 · Bitácora de impacto</p><h3>Siguiente: <em>Subtema 3</em>.</h3><p>Ética, integridad y toma de decisiones responsables.</p><p class="trofeo" id="trofeo"></p></div></div></section>
+
+<footer><div class="wrap"><span>RSC-C1-S2 · Responsabilidad Social Corporativa · Clase 1: Gobernanza y sostenibilidad organizacional</span><span>EIG Business School · UIDE</span></div></footer>
+
+<div class="copi">
+  <div class="copi-bur" id="copi-bur" role="status"><p class="mono">Vale · tu copiloto</p><b id="copi-t">¡Hola! Soy Vale</b><span id="copi-d">Te acompaño en esta bitácora. Tócame cuando quieras una pista sobre la sección en la que estás.</span></div>
+  <button type="button" class="copi-btn" id="copi-btn" aria-label="Pedir una pista a Vale, tu copiloto" aria-controls="copi-bur">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#EAAA00"/><path d="M20 9c3-5 9-5 11-3-4 0-7 2-9 5z" fill="#00A885"/><circle cx="15.5" cy="21" r="2" fill="#0A1D3D"/><circle cx="24.5" cy="21" r="2" fill="#0A1D3D"/><path d="M15 26c3 3 7 3 10 0" stroke="#0A1D3D" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+  </button>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<canvas id="confeti"></canvas>
+
+<script type="application/json" id="cfg">{"clave": "RSC-c1s2-v1", "sellos": {"caso": ["🔎", "Analista", "Elegiste la mejor respuesta para el cliente"], "cadena": ["⛓️", "Ojo de auditor", "Seguiste la cadena hasta el final"], "juicio": ["⚖️", "Juez justo", "Clasificaste los seis testimonios"], "juego": ["🃏", "Criterio familiar", "Superaste el juego de ventajas y riesgos"], "lupa": ["🔍", "Detector de brechas", "Encontraste las cuatro brechas del directorio"], "lab": ["🧪", "Arquitecto de gobierno", "Completaste el laboratorio"], "palabras": ["🔑", "Vocabulario", "Leíste todas las palabras clave"], "nota": ["📝", "Asesor del directorio", "Escribiste la respuesta al cliente"], "quiz": ["🏅", "Mente crítica", "Lograste 4 o más aciertos en el desafío"]}, "ideas": [["Las tres preguntas", "Quién decide, con qué información y ante quién se responde: si lo social y ambiental no llegan al directorio, se gestionan tarde."], ["Dos enfoques que se complementan", "El valor para los accionistas depende de la calidad de las relaciones con los grupos de interés."], ["La empresa familiar", "Profesionalizar el gobierno es convertir valores en reglas que se mantengan después de la sucesión."], ["Niveles con evidencia", "Directorio, comité, gerencia, responsable y áreas: cada uno con su función y la información fluyendo hacia arriba."]], "quiz": [{"q": "¿Qué define al gobierno corporativo?", "o": ["La forma en que una empresa es dirigida y controlada.", "El conjunto de donaciones que hace una empresa.", "El área encargada de la publicidad."], "c": 0, "e": "Es el conjunto de órganos, reglas y relaciones con que se dirige y controla una empresa."}, {"q": "¿Quién define la orientación estratégica y supervisa a la gerencia?", "o": ["La junta de accionistas.", "El directorio.", "Las áreas operativas."], "c": 1, "e": "La junta representa a los propietarios; la gerencia dirige las operaciones cotidianas."}, {"q": "Según el enfoque de grupos de interés, la empresa responde ante…", "o": ["Solo sus propietarios.", "Solo las autoridades.", "Trabajadores, clientes, proveedores, comunidades y autoridades, además de sus propietarios."], "c": 2, "e": "Incluye a quienes pueden verse afectados por sus decisiones o influir en su desempeño."}, {"q": "¿Para qué sirve el consejo de familia?", "o": ["Para tratar asuntos de la familia sin trasladarlos a la gestión empresarial.", "Para reemplazar al directorio.", "Para aprobar los estados financieros."], "c": 0, "e": "Separa los asuntos de la familia de los de la empresa."}, {"q": "¿Cuándo son obligatorias las Normas Ecuatorianas para el Buen Gobierno Corporativo (SCVS, 2020)?", "o": ["Siempre, para todas las empresas.", "Cuando su aplicación se incorpora expresamente en el estatuto de la compañía.", "Nunca: son solo recomendaciones."], "c": 1, "e": "Para las empresas familiares medianas su adopción es voluntaria."}], "pistas": {"inicio": ["Pista del reto", "El cliente no pregunta cuánto dona la empresa: pregunta quién supervisa la sostenibilidad y con qué evidencia."], "a1": ["Pista de la cadena", "Fíjate en el eslabón que falla: la información existe, pero no llega a quien decide."], "a2": ["Pista del juicio", "Pregúntate a quién protege cada declaración: ¿solo a los propietarios o también a otros grupos?"], "a3": ["Pista del juego", "Una ventaja fortalece la continuidad; un riesgo concentra el poder o mezcla familia y empresa."], "a4": ["Pista de la lupa", "Piensa en lo que el directorio no puede ver con esa agenda y esa composición."], "lab": ["Pista del laboratorio", "Directorio aprueba, comité analiza, gerencia integra, responsable mide y áreas ejecutan."], "palabras": ["Pista de vocabulario", "Lee los seis términos del mapa: al terminarlos se desbloquea la adivinanza."], "nota": ["Pista para tu respuesta", "Usa las tres preguntas del buen gobierno y propone un primer paso concreto."], "cierre": ["Pista de cierre", "Si un criterio te cuesta, vuelve a la idea clave de ese apartado antes del desafío."], "desafio": ["Pista del desafío", "Puedes repetir el desafío las veces que quieras. Con 4 aciertos ganas el sello «Mente crítica»."]}}</script>
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = x => JSON.parse(x);
+const CFG = P(document.getElementById("cfg").textContent);
+const SECS = $$("section[data-sec]").map(s => s.id);
+const NIVELES = [[0, "Practicante"], [70, "Analista"], [160, "Consultor"], [260, "Consultor sénior"]];
+let st = { xp: 0, hechas: [], sellos: [], premios: [], txt: {} };
+try { Object.assign(st, JSON.parse(localStorage.getItem(CFG.clave) || "{}")); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(CFG.clave, JSON.stringify(st)); } catch (e) {} };
+
+/* ================= motor de juego ================= */
+const toast = (ico, t, d) => { const el = document.createElement("div"); el.className = "toast"; el.innerHTML = `<i>${ico}</i><span><b>${t}</b>${d || ""}</span>`;
+  $("#toasts").append(el); setTimeout(() => el.style.opacity = "0", 2800); setTimeout(() => el.remove(), 3200); };
+const nivel = () => { let n = NIVELES[0], sig = null; NIVELES.forEach((x, i) => { if (st.xp >= x[0]) { n = x; sig = NIVELES[i + 1] || null; } }); return [n, sig]; };
+const pintarXP = subio => { $("#xp-n").textContent = st.xp; const [n, sig] = nivel(); $("#nivel-n").textContent = n[1];
+  $("#nivel-b").style.width = sig ? ((st.xp - n[0]) / (sig[0] - n[0]) * 100) + "%" : "100%";
+  $("#cred-sub").textContent = `${n[1]} · ${st.xp} XP` + (sig ? ` · ${sig[0] - st.xp} XP para ${sig[1]}` : "");
+  if (subio) { toast("🎖️", `¡Subiste de nivel: ${n[1]}!`, ""); confeti(120); } };
+const ganar = (k, n, motivo) => { if (!k || st.premios.includes(k)) return; const antes = nivel()[0][1]; st.premios.push(k); st.xp += n; guardar();
+  const x = $("#xp"); x.classList.remove("pulso"); void x.offsetWidth; x.classList.add("pulso"); toast("⭐", `+${n} XP`, motivo ? " · " + motivo : ""); pintarXP(nivel()[0][1] !== antes); };
+const sellar = k => { if (!k || !CFG.sellos[k] || st.sellos.includes(k)) return; st.sellos.push(k); guardar(); pintarSellos();
+  const s = CFG.sellos[k]; setTimeout(() => toast(s[0], `Sello: ${s[1]}`, " · " + s[2]), 450); confeti(70); };
+const pintarSellos = () => { $("#sellos").innerHTML = Object.entries(CFG.sellos).map(([k, [ico, n, d]]) => `<div class="sello${st.sellos.includes(k) ? " ok" : ""}" title="${d}"><i>${ico}</i>${n}</div>`).join("");
+  $("#sel-n").textContent = `${st.sellos.length}/${Object.keys(CFG.sellos).length}`; };
+const pintarProgreso = () => { $$(".rumbo nav a").forEach(a => a.classList.toggle("ok", st.hechas.includes(a.dataset.sec)));
+  $$(".btn-fin").forEach(b => { const h = st.hechas.includes(b.dataset.sec); b.classList.toggle("ok", h); b.textContent = h ? "✓ Sección completada" : "Marcar sección como completada"; });
+  if (st.hechas.length === SECS.length) { $("#sig").classList.add("on"); $("#trofeo").textContent = `🏆 Subtema completado: ${st.xp} XP, nivel ${nivel()[0][1]} y ${st.sellos.length} de ${Object.keys(CFG.sellos).length} sellos.`; } };
+const completar = s => { if (st.hechas.includes(s)) return; st.hechas.push(s); guardar(); ganar("fin-" + s, 10, "sección completada"); pintarProgreso(); if (st.hechas.length === SECS.length) confeti(260); };
+$$(".btn-fin").forEach(b => b.addEventListener("click", () => { completar(b.dataset.sec); const sig = SECS[SECS.indexOf(b.dataset.sec) + 1]; if (sig) setTimeout(() => $("#" + sig).scrollIntoView({ behavior: "smooth" }), 650); }));
+$("#btn-start").addEventListener("click", () => { ganar("inicio", 5, "bienvenida"); $("#" + SECS[0]).scrollIntoView({ behavior: "smooth" }); });
+$$(".btn-pdf").forEach(b => b.addEventListener("click", () => { $$("details").forEach(d => d.open = true); print(); }));
+const bc = $("#btn-cred"), cr = $("#cred");
+bc.addEventListener("click", e => { e.stopPropagation(); const on = cr.classList.toggle("on"); bc.setAttribute("aria-expanded", on); });
+document.addEventListener("click", e => { if (!cr.contains(e.target)) { cr.classList.remove("on"); bc.setAttribute("aria-expanded", false); } });
+
+/* aparición, rumbo, barra de lectura, copiloto */
+const fus = $$(".fu");
+if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) fus.forEach(e => e.classList.add("vis"));
+else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); fus.forEach(e => io.observe(e)); }
+let actual = SECS[0];
+const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { actual = en.target.id;
+  $$(".rumbo nav a").forEach(a => { const on = a.dataset.sec === actual; a.classList.toggle("act", on); if (on) a.scrollIntoView({ block: "nearest", inline: "center" }); }); } }), { rootMargin: "-45% 0px -50% 0px" });
+SECS.forEach(s => ro.observe($("#" + s)));
+addEventListener("scroll", () => { const h = document.documentElement; $("#lprog").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+const cb = $("#copi-bur");
+$("#copi-btn").addEventListener("click", () => { const p = CFG.pistas[actual]; if (p && !cb.classList.contains("on")) { $("#copi-t").textContent = p[0]; $("#copi-d").textContent = p[1]; } cb.classList.toggle("on"); });
+$$("details.pensar").forEach((d, i) => d.addEventListener("toggle", () => { if (d.open) ganar("pensar-" + i, 3, "pregunta revisada"); }));
+
+/* ================= componentes ================= */
+const L = "ABCDEFGH";
+const fb = (el, ok, t) => { el.className = "fb " + (ok ? "ok" : "ko"); el.textContent = t; };
+const sacude = el => { el.classList.remove("ko2"); void el.offsetWidth; el.classList.add("ko2"); };
+const cierre = el => { const c = $(".act-cierre", el); if (c) c.classList.add("on"); };
+
+// opción múltiple
+$$(".mcq").forEach(q => { const f = $(".fb", q), ok = +q.dataset.correct;
+  $$(".op", q).forEach((op, i) => { op.dataset.l = L[i]; op.addEventListener("click", () => { if (q.classList.contains("resuelta")) return;
+    if (+op.dataset.i === ok) { op.classList.add("ok"); q.classList.add("resuelta"); fb(f, true, q.dataset.okt); ganar(q.id, +q.dataset.xp || 15, "respuesta correcta"); sellar(q.dataset.sello); }
+    else { op.classList.remove("ko"); void op.offsetWidth; op.classList.add("ko"); fb(f, false, q.dataset.kot); } }); }); });
+// lista de revisión
+$$(".check").forEach(c => $$("button", c).forEach(b => b.addEventListener("click", () => { b.classList.add("ok"); b.setAttribute("aria-pressed", "true");
+  if ($$("button.ok", c).length === $$("button", c).length) ganar("check-" + c.dataset.k, 10, "lista revisada"); })));
+// cadena causal
+$$("[data-cadena]").forEach(d => { let i = 0; const li = $$("li", d);
+  $(".cn", d).addEventListener("click", () => { if (i < li.length) { li[i++].classList.add("on"); if (i === li.length) { cierre(d); ganar(d.dataset.k, 15, "cadena completa"); sellar(d.dataset.sello); } } });
+  $(".cr", d).addEventListener("click", () => { i = 0; li.forEach(l => l.classList.remove("on")); $(".act-cierre", d)?.classList.remove("on"); }); });
+// emparejar
+$$("[data-emp]").forEach(d => { let sel = null; const [A, B] = $$(".emp-col", d), out = $(".emp-fb", d); let n = 0;
+  $$("button", A).forEach(b => b.addEventListener("click", () => { if (b.classList.contains("ok")) return; $$("button", A).forEach(x => x.classList.remove("sel")); b.classList.add("sel"); sel = b; }));
+  $$("button", B).forEach(b => b.addEventListener("click", () => { if (b.classList.contains("ok")) return; if (!sel) { out.textContent = "Primero toca un elemento de la izquierda."; return; }
+    if (sel.dataset.k === b.dataset.k) { n++; sel.classList.remove("sel"); sel.classList.add("ok"); b.classList.add("ok"); sel.dataset.n = b.dataset.n = n; sel = null; out.textContent = "¡Pareja correcta!";
+      if (!$$("button:not(.ok)", A).length) { out.textContent = "¡Todas las parejas unidas!"; ganar(d.dataset.k, 10, "parejas completas"); } }
+    else { sacude(b); out.textContent = "No es su pareja. Prueba otra."; } })); });
+// juicio a dos bandos
+$$("[data-juicio]").forEach(d => { const T = P(d.dataset.juicio); let i = 0, ok = 0; const c = [0, 0];
+  const pint = () => { $(".j-n", d).textContent = i < T.length ? `Testimonio ${i + 1} de ${T.length}` : "Audiencia terminada"; $(".j-test", d).textContent = i < T.length ? `«${T[i][0]}»` : `${ok} de ${T.length} testimonios bien ubicados.`; };
+  $$(".j-btn", d).forEach(b => b.addEventListener("click", () => { if (i >= T.length) return; const bien = +b.dataset.s === T[i][1]; ok += bien; c[T[i][1]]++; $(`.j-c${T[i][1]}`, d).textContent = c[T[i][1]];
+    fb($(".fb", d), bien, (bien ? "✓ Correcto. " : "✕ No: ese testimonio sostiene el otro enfoque. ") + T[i][2]); i++; pint();
+    if (i === T.length) { $(".fila", d).style.display = "none"; cierre(d); ganar(d.dataset.k, 20, "audiencia completa"); if (ok >= T.length - 1) sellar(d.dataset.sello); } })); pint(); });
+// juego de cartas a dos pilas
+$$("[data-juego]").forEach(d => { const C = P(d.dataset.juego); let i = 0, ok = 0; const card = $(".cartac", d);
+  const pint = () => { if (i >= C.length) { $(".mesa-juego", d).style.display = "none"; $(".mesa-fin", d).style.display = "block"; $(".mesa-res", d).textContent = `${ok} de ${C.length}`;
+      ganar(d.dataset.k, 20, "juego terminado"); if (ok >= C.length - 1) sellar(d.dataset.sello); return; }
+    card.className = "cartac"; $(".cartac-n", d).textContent = `Carta ${i + 1} de ${C.length}`; $(".cartac-t", d).textContent = C[i][0]; };
+  $$(".mesa-btns button", d).forEach(b => b.addEventListener("click", () => { if (i >= C.length) return; const r = b.dataset.r, bien = r === C[i][1]; ok += bien;
+    const li = document.createElement("li"); li.textContent = C[i][0]; if (!bien) li.className = "mal"; $(r === "i" ? ".pila-i" : ".pila-d", d).append(li);
+    $(".mesa-fb", d).textContent = (bien ? "✓ Correcto. " : "✕ No exactamente. ") + C[i][2]; card.classList.add(r === "i" ? "izq" : "der"); i++; setTimeout(pint, 420); }));
+  $(".mesa-re", d).addEventListener("click", () => { i = 0; ok = 0; $$(".pila ul", d).forEach(u => u.innerHTML = ""); $(".mesa-fb", d).textContent = ""; $(".mesa-juego", d).style.display = ""; $(".mesa-fin", d).style.display = "none"; pint(); });
+  pint(); });
+// pasar la lupa
+$$("[data-lupa]").forEach(d => { const N = P(d.dataset.lupa), doc = $(".empaque", d), out = $(".lupa-d", d);
+  $$("mark", doc).forEach((m, i) => { m.dataset.i = i; m.tabIndex = 0; });
+  $(".b-lupa", d).addEventListener("click", () => { doc.classList.add("lupa-on"); out.innerHTML = `<b>Se marcaron ${N.length} frases.</b> Toca cada una para saber qué revela.`; });
+  $$("mark", doc).forEach(m => { const ver = () => { if (!doc.classList.contains("lupa-on")) return; m.classList.add("visto"); out.innerHTML = N[+m.dataset.i];
+    if ($$("mark.visto", doc).length === N.length) { cierre(d); ganar(d.dataset.k, 15, "análisis completo"); sellar(d.dataset.sello); } };
+    m.addEventListener("click", ver); m.addEventListener("keydown", e => { if (e.key === "Enter") ver(); }); }); });
+// niveles (escalera)
+$$("[data-niveles]").forEach(d => { const R = P(d.dataset.niveles), cab = R[0];
+  $$(".nv", d).forEach(b => b.addEventListener("click", () => { $$(".nv", d).forEach(x => x.classList.toggle("on", x === b)); b.classList.add("visto"); const r = R[+b.dataset.i];
+    $(".nv-panel", d).innerHTML = `<p class="mono">${r[0]}</p>` + r.slice(1).map((v, k) => `<p><b>${cab[k + 1]}:</b> ${v}</p>`).join("");
+    if ($$(".nv.visto", d).length === R.length - 1) ganar(d.dataset.k, 10, "niveles recorridos"); })); });
+// tarjetas que giran
+$$(".flips").forEach(g => { const fl = $$(".flip", g); fl.forEach(f => f.addEventListener("click", () => { const on = f.classList.toggle("on"); f.setAttribute("aria-pressed", on); f.dataset.v = 1;
+  if (fl.every(x => x.dataset.v)) ganar(g.dataset.k, 10, "tarjetas descubiertas"); })); });
+// clasificación carta a carta
+$$("[data-cxc]").forEach(d => { const T = P(d.dataset.cxc); let i = 0, ok = 0; const cats = $$(".cxc-cats button", d);
+  const pint = () => { cats.forEach(x => x.classList.remove("on")); if (i >= T.length) { $(".cxc-n", d).textContent = "Resultado"; $(".cxc-t", d).textContent = `${ok} de ${T.length} bien clasificadas. ${ok === T.length ? "¡Perfecto!" : "Repasa la Tabla 3 y vuelve a intentarlo."}`;
+      $(".cxc-re", d).style.display = "inline-flex"; ganar(d.dataset.k, 15, "clasificación terminada"); if (ok >= T.length - 1) sellar(d.dataset.sello); return; }
+    $(".cxc-n", d).textContent = `Decisión ${i + 1} de ${T.length}`; $(".cxc-t", d).textContent = T[i][0]; };
+  cats.forEach(b => b.addEventListener("click", () => { if (i >= T.length) return; const bien = +b.dataset.c === T[i][1]; ok += bien; cats[T[i][1]].classList.add("on");
+    fb($(".fb", d), bien, bien ? "✓ Correcto." : `✕ Le corresponde a: ${cats[T[i][1]].textContent}.`); i++; setTimeout(pint, 1200); }));
+  $(".cxc-re", d).addEventListener("click", () => { i = 0; ok = 0; $(".cxc-re", d).style.display = "none"; $(".fb", d).textContent = ""; pint(); }); pint(); });
+// mapa de palabras clave + adivinanza desbloqueable
+$$("[data-kwmap]").forEach(d => { const T = P(d.dataset.kwmap), red = $(".kw-red", d), vis = new Set(st.txt.kw || []);
+  const desbloq = () => { const adv = $("#adivina"); adv.classList.remove("bloq"); $(".kw-lock", d).classList.add("ok"); $(".kw-lock", d).textContent = "🔓 Adivinanza desbloqueada ↓"; };
+  T.forEach((t, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0]; if (!i) b.classList.add("c");
+    const a = i ? (i - 1) / (T.length - 1) * 2 * Math.PI - Math.PI / 2 : 0; b.style.left = i ? (50 + 37 * Math.cos(a)) + "%" : "50%"; b.style.top = i ? (50 + 38 * Math.sin(a)) + "%" : "50%";
+    if (vis.has(i)) b.classList.add("v");
+    b.addEventListener("click", () => { vis.add(i); st.txt.kw = [...vis]; guardar(); b.classList.add("v"); $(".kw-t", d).textContent = t[0]; $(".kw-d", d).textContent = t[1]; $(".kw-n", d).textContent = `${vis.size} / ${T.length} leídas`;
+      if (vis.size === T.length) { desbloq(); ganar("kwmap", 15, "vocabulario completo"); sellar("palabras"); } }); red.append(b); });
+  $(".kw-n", d).textContent = `${vis.size} / ${T.length} leídas`; if (vis.size === T.length) desbloq();
+  $(".kw-lock", d).addEventListener("click", () => { if (vis.size === T.length) $("#adivina").scrollIntoView({ behavior: "smooth", block: "center" }); }); });
+$$("[data-adv]").forEach(d => { const A = P(d.dataset.adv); let j = 0, k = 1, fin = false, pts = 0;
+  const pint = () => { const a = A[j]; fin = false; k = 1; $(".adv-n", d).textContent = `Adivinanza ${j + 1} de ${A.length}`; $(".adv-sig", d).style.display = "none"; $(".fb", d).textContent = "";
+    const pistas = () => { $(".adv-p", d).innerHTML = a.pistas.slice(0, k).map((p, i) => `<p><b>Pista ${i + 1}.</b> ${p}</p>`).join(""); $(".adv-pts", d).textContent = 4 - k; }; pistas();
+    $(".adv-r", d).onclick = () => { if (k < 3 && !fin) { k++; pistas(); } };
+    $(".adv-o", d).innerHTML = a.opciones.map(o => `<button type="button">${o}</button>`).join("");
+    $$(".adv-o button", d).forEach(b => b.addEventListener("click", () => { if (fin) return; const bien = b.textContent === a.respuesta; b.classList.add(bien ? "ok" : "ko");
+      if (bien) { fin = true; pts += 4 - k; fb($(".fb", d), true, `¡Correcto! Ganas ${4 - k} puntos. Llevas ${pts}.`); ganar("adv-" + j, 4 - k + 2, "adivinanza resuelta"); if (j < A.length - 1) $(".adv-sig", d).style.display = "inline-flex"; }
+      else fb($(".fb", d), false, "No es ese término. Pide otra pista si la necesitas."); })); };
+  $(".adv-sig", d).addEventListener("click", () => { j++; pint(); }); pint(); });
+// cifras que se animan
+const contar = el => { const n = parseFloat(el.dataset.cuenta.replace(",", ".")), dec = el.dataset.cuenta.includes(",") ? 1 : 0, t0 = performance.now();
+  const f = t => { const p = Math.min(1, (t - t0) / 1300); el.textContent = (n * (1 - Math.pow(1 - p, 3))).toFixed(dec).replace(".", ","); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+const ioc = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { contar(e.target); ioc.unobserve(e.target); } })); $$("[data-cuenta]").forEach(el => ioc.observe(el));
+// entregable
+$$("[data-nota]").forEach(d => { const ins = $$("textarea", d), n = $(".nota-n", d);
+  const cuenta = () => { const c = ins.filter(x => x.value.trim().length > 3).length; n.textContent = `${c}/${ins.length}`; return c; };
+  ins.forEach((c, i) => { c.value = st.txt["n" + i] || ""; c.addEventListener("input", () => { st.txt["n" + i] = c.value; guardar(); if (cuenta() === ins.length) { ganar("nota", 20, "respuesta completa"); sellar(d.dataset.sello); } }); });
+  cuenta();
+  $(".nota-copiar", d.parentElement).addEventListener("click", async () => { const t = $(".nota-hoja h4", d).textContent + "\n\n" + ins.map(c => `${c.dataset.l}:\n${c.value.trim()}`).join("\n\n");
+    try { await navigator.clipboard.writeText(t); toast("📋", "Respuesta copiada", ""); } catch (e) { toast("⚠️", "No se pudo copiar", " · selecciona el texto a mano"); } }); });
+// autochequeo
+const crits = $$(".crit input");
+crits.forEach((c, i) => { c.checked = !!st.txt["c" + i]; c.addEventListener("change", () => { st.txt["c" + i] = c.checked; guardar(); pintarCrit(); }); });
+const pintarCrit = () => { if (!crits.length) return; const n = crits.filter(c => c.checked).length; $("#crit-b").style.width = (n / crits.length * 100) + "%"; $("#crit-n").textContent = `${n} de ${crits.length} criterios marcados`;
+  if (n === crits.length) ganar("crit", 10, "autochequeo completo"); };
+pintarCrit();
+// mazo de ideas
+const IDEAS = CFG.ideas, ct = $("#carta"); let ci = 0;
+if (ct) { const pintarIdea = () => { ct.classList.remove("on"); $("#carta-k").textContent = `Idea clave ${ci + 1} de ${IDEAS.length}`; $("#carta-t").textContent = IDEAS[ci][0]; $("#carta-b").textContent = IDEAS[ci][1]; $("#mazo-n").textContent = `${ci + 1} / ${IDEAS.length}`; };
+  const vistas = new Set(); ct.addEventListener("click", () => { ct.classList.add("on"); vistas.add(ci); if (vistas.size === IDEAS.length) ganar("mazo", 10, "ideas clave repasadas"); });
+  $("#mazo-prev").addEventListener("click", () => { ci = (ci + IDEAS.length - 1) % IDEAS.length; pintarIdea(); }); $("#mazo-next").addEventListener("click", () => { ci = (ci + 1) % IDEAS.length; pintarIdea(); }); pintarIdea(); }
+// desafío final
+const Q = CFG.quiz, qb = $("#qz-body"), C = 2 * Math.PI * 60; let qi = 0, res = [], intento = 1;
+$("#ring-fg").style.strokeDasharray = C;
+const anillo = () => { const n = res.filter(Boolean).length; $("#ring-n").textContent = n; $("#ring-fg").style.strokeDashoffset = C * (1 - n / Q.length); };
+const pintarQuiz = () => { anillo(); const barra = `<div class="qz-barra">${Q.map((_, i) => `<i class="${res[i] === true ? "ok" : res[i] === false ? "ko" : i === qi ? "act" : ""}"></i>`).join("")}</div>`;
+  if (qi >= Q.length) { const n = res.filter(Boolean).length; const [t, m] = n === Q.length ? (intento === 1 ? ["¡Excelente: las cinco al primer intento!", "Dominas el subtema."] : ["¡Puntaje perfecto!", "Lo lograste con algún reintento: así también se aprende."]) : n >= 3 ? ["Buen trabajo", "Vuelve a las ideas clave en las que dudaste e inténtalo otra vez."] : ["Sigue practicando", "Repasa los apartados y vuelve a intentarlo: no pierdes nada de lo ganado."];
+    qb.innerHTML = barra + `<div class="qz-res"><h4>${t}</h4><p>${n} de ${Q.length} respuestas correctas. ${m}</p><button type="button" class="btn-l" id="qz-re">Intentar de nuevo</button></div>`;
+    completar("desafio"); if (n >= 4) { ganar("quiz", 30, "desafío superado"); sellar("quiz"); }
+    $("#qz-re").addEventListener("click", () => { qi = 0; res = []; intento++; pintarQuiz(); }); return; }
+  const q = Q[qi];
+  qb.innerHTML = barra + `<p class="mcq-q">${qi + 1}. ${q.q}</p><div class="ops">${q.o.map((o, i) => `<button type="button" class="op" data-l="${L[i]}" data-i="${i}">${o}</button>`).join("")}</div><p class="fb" aria-live="polite"></p>`;
+  $$(".op", qb).forEach(op => op.addEventListener("click", () => { if (res[qi] !== undefined) return; const ok = +op.dataset.i === q.c; res[qi] = ok; op.classList.add(ok ? "ok" : "ko");
+    if (!ok) $$(".op", qb)[q.c].classList.add("ok"); anillo(); fb($(".fb", qb), ok, (ok ? "Correcto. " : "No es esa. ") + q.e); setTimeout(() => { qi++; pintarQuiz(); }, 2300); })); };
+pintarQuiz();
+
+/* confeti */
+const cv = $("#confeti"), cx = cv.getContext("2d"); let pz = [], an = null; const COL = ["#EAAA00", "#002D72", "#13926F", "#2F63B8", "#910048"];
+function confeti(n) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; cv.width = innerWidth; cv.height = innerHeight;
+  for (let i = 0; i < n; i++) pz.push({ x: innerWidth / 2 + (Math.random() - .5) * 240, y: innerHeight * .4, vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4, r: Math.random() * 6 + 4, c: COL[i % 5], a: Math.random() * 6, va: (Math.random() - .5) * .3, v: 150 });
+  if (!an) an = requestAnimationFrame(tick); }
+function tick() { cx.clearRect(0, 0, cv.width, cv.height); pz.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += p.va; p.v--; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 3, p.r, p.r / 1.6); cx.restore(); });
+  pz = pz.filter(p => p.v > 0 && p.y < cv.height + 20); an = pz.length ? requestAnimationFrame(tick) : (cx.clearRect(0, 0, cv.width, cv.height), null); }
+
+pintarXP(false); pintarSellos(); pintarProgreso();
+})();
+
+</script>
+</body>
+</html>
